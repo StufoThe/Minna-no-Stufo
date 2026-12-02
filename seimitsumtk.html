@@ -90,7 +90,7 @@
             Seimitsu Math Mastery
           </h1>
           <p class="truncate text-xs text-slate-400">
-            Jalur Tunggal 3-Langkah • SSW <ruby>精密<rt>せいみつ</rt></ruby> Manufaktur
+            Jalur Tunggal 12 Modul • Matematika, Bentuk &amp; Diagram <ruby>機械金属加工<rt>きかいきんぞくかこう</rt></ruby>
           </p>
         </div>
       </div>
@@ -111,10 +111,10 @@
     <div class="border-t border-slate-800/70 bg-slate-900/50">
       <div class="mx-auto max-w-4xl px-4 py-2.5">
         <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
-          <span id="trackProgressLabel" class="font-medium text-slate-300">Progres Jalur: 0 / 6 Modul Selesai</span>
+          <span id="trackProgressLabel" class="font-medium text-slate-300">Progres Jalur: 0 / 12 Modul Selesai</span>
           <span id="trackPercent" class="font-mono text-sky-400 font-semibold">0%</span>
         </div>
-        <div id="moduleRail" class="grid grid-cols-6 gap-1.5 sm:gap-2"></div>
+        <div id="moduleRail" class="grid grid-cols-4 sm:grid-cols-6 gap-1.5"></div>
       </div>
     </div>
   </header>
@@ -194,6 +194,47 @@
               <div>vc = (3,14 × Dm × n) ÷ 1000</div>
               <div>f = l ÷ n &nbsp;|&nbsp; Tc = lm ÷ (n × f)</div>
               <div><ruby>不良率<rt>ふりょうりつ</rt></ruby> = (NG ÷ Total) × 100%</div>
+            </div>
+          </div>
+          <div class="rounded-xl border border-cyan-500/25 bg-slate-950/70 p-3.5">
+            <div class="text-xs font-semibold uppercase tracking-wider text-cyan-400 mb-1">5. Bangun Datar (<ruby>平面図形<rt>へいめんずけい</rt></ruby>)</div>
+            <div class="font-mono text-xs text-slate-200 space-y-1">
+              <div>Persegi: L = s×s | K = 4×s</div>
+              <div>P. Panjang: L = p×l | K = 2×(p+l)</div>
+              <div>Segitiga: L = (a×t) ÷ 2</div>
+              <div>Trapesium: L = ((a+b)×t) ÷ 2</div>
+              <div>Lingkaran: L = 3,14×r×r | K = 3,14×d</div>
+            </div>
+          </div>
+          <div class="rounded-xl border border-rose-500/25 bg-slate-950/70 p-3.5">
+            <div class="text-xs font-semibold uppercase tracking-wider text-rose-400 mb-1">6. Bangun Ruang &amp; Pythagoras</div>
+            <div class="font-mono text-xs text-slate-200 space-y-1">
+              <div>Kubus: V = s³ | LP = 6×s²</div>
+              <div>Balok: V = p×l×t | LP = 2(pl+pt+lt)</div>
+              <div>Tabung: V = 3,14×r²×t</div>
+              <div>Kerucut: V = (3,14×r²×t) ÷ 3</div>
+              <div>Bola: V = 4/3×3,14×r³ | LP = 4×3,14×r²</div>
+              <div>Pythagoras: c² = a² + b² (3-4-5, 5-12-13)</div>
+            </div>
+          </div>
+          <div class="rounded-xl border border-teal-500/25 bg-slate-950/70 p-3.5">
+            <div class="text-xs font-semibold uppercase tracking-wider text-teal-400 mb-1">7. QC7つ<ruby>道具<rt>どうぐ</rt></ruby> (Diagram Kualitas)</div>
+            <div class="font-mono text-xs text-slate-200 space-y-1">
+              <div>パレート図: Batang urut + garis akumulasi %</div>
+              <div>特性要因図: Tulang ikan (4M) cari sebab</div>
+              <div>ヒストグラム: Sebaran data (ばらつき)</div>
+              <div>管理図: Garis waktu + 上限/下限管理線</div>
+              <div>散布図: Hubungan 2 variabel (相関関係)</div>
+            </div>
+          </div>
+          <div class="rounded-xl border border-indigo-500/25 bg-slate-950/70 p-3.5">
+            <div class="text-xs font-semibold uppercase tracking-wider text-indigo-400 mb-1">8. <ruby>製図<rt>せいず</rt></ruby> (Gambar Teknik JIS)</div>
+            <div class="font-mono text-xs text-slate-200 space-y-1">
+              <div>第三角法: Kanan di kanan, Atas di atas</div>
+              <div>尺度: 1:1 現尺 | 2:1 倍尺 | 1:2 縮尺</div>
+              <div>記号: φ=直径 | R=半径 | t=板厚 | C=45°面取</div>
+              <div>公差: 大文字=穴 | 小文字=軸 | 30h6 &lt; 30h9</div>
+              <div>溶接: Bawah garis=sisi panah | Atas=sebaliknya</div>
             </div>
           </div>
         </div>
@@ -626,6 +667,425 @@
             explain: '100 ÷ 200 = 0,5 menit → 0,5 × 60 detik = <strong>30 detik</strong>.'
           }
         ]
+      },
+      {
+        id: 'bangun_datar',
+        num: 7,
+        shortTitle: '2D Datar',
+        title: 'Bangun Datar: Cukup Hafal 2 Induk (Kotak & Lingkaran)',
+        subtitle: 'Kuasai semua rumus luas & keliling persegi, persegi panjang, segitiga, trapesium, dan lingkaran dalam 20 menit.',
+        jpTag: '<ruby>平面図形<rt>へいめんずけい</rt></ruby> (<ruby>面積<rt>めんせき</rt></ruby>・<ruby>円周<rt>えんしゅう</rt></ruby>)',
+        analogyTitle: 'Rahasia Anti-Hafalan: Semua Bangun Datar Cuma Turunan Kotak & Lingkaran!',
+        analogyBody: 'Kalau kamu merasa "minus matematika", jangan hafalkan 6 rumus terpisah! Ingat <strong>2 induk saja</strong>: (1) <strong>Kotak = Panjang × Lebar</strong>. Dari sini, <strong>Segitiga</strong> cuma kotak yang dibelah dua (÷ 2), <strong>Jajar Genjang</strong> cuma kotak yang didorong miring (tetap a × t), dan <strong>Trapesium</strong> cuma kotak yang lebarnya dirata-rata dulu ((a + b) ÷ 2 × t). (2) <strong>Lingkaran</strong>: ingat jurus anti ketuker — <strong>Keliling pakai Diameter (3,14 × d)</strong>, sedangkan <strong>Luas pakai Jari-jari kembar (3,14 × r × r)</strong>!',
+        rules: [
+          { label: 'Keluarga Kotak (Persegi, P.Panjang, Segitiga)', formula: 'Kotak = p × l  |  Segitiga = (a × t) ÷ 2', example: 'a=10, t=6 → (10×6)÷2 = 30 cm²' },
+          { label: 'Trapesium & Jajar Genjang (台形・平行四辺形)', formula: 'Trapesium = ((a + b) × t) ÷ 2  |  J.Genjang = a × t', example: 'a=4, b=6, t=5 → (10×5)÷2 = 25 cm²' },
+          { label: 'Lingkaran (円) — Anti Ketuker!', formula: 'Keliling = 3,14 × d  |  Luas = 3,14 × r × r', example: 'r=10 (d=20) → K=62,8 | L=314' }
+        ],
+        vocab: [
+          { jp: '<ruby>面積<rt>めんせき</rt></ruby> / <ruby>円周<rt>えんしゅう</rt></ruby>', id: 'Luas / Keliling lingkaran' },
+          { jp: '<ruby>半径<rt>はんけい</rt></ruby> (r) / <ruby>直径<rt>ちょっけい</rt></ruby> (d)', id: 'Jari-jari (setengah) / Diameter (penuh)' },
+          { jp: '<ruby>正方形<rt>せいほうけい</rt></ruby> / <ruby>三角形<rt>さんかくけい</rt></ruby>', id: 'Persegi / Segitiga' }
+        ],
+        simType: 'shape2d',
+        examples: [
+          {
+            question: 'Soal Mensetsu: Sebuah pelat logam berbentuk <strong>lingkaran</strong> memiliki <strong>diameter d = 20 cm</strong>. Hitung <strong>Keliling</strong> dan <strong>Luasnya</strong> (π = 3,14)!',
+            steps: [
+              'Cari <strong>jari-jari (r)</strong> dulu: r = setengah dari diameter = 20 ÷ 2 = <strong>10 cm</strong>.',
+              'Hitung <strong>Keliling</strong> (pakai diameter!): 3,14 × 20 = <strong>62,8 cm</strong>.',
+              'Hitung <strong>Luas</strong> (pakai r × r!): 3,14 × 10 × 10 = 3,14 × 100 → geser koma 2 langkah = <strong>314 cm²</strong>!'
+            ],
+            answer: 'Keliling = 62,8 cm | Luas = 314 cm²'
+          },
+          {
+            question: 'Soal Mensetsu: Pelat berbentuk <strong>trapesium</strong> punya sisi atas <strong>a = 6 cm</strong>, sisi bawah <strong>b = 10 cm</strong>, dan tinggi <strong>t = 5 cm</strong>. Berapa luasnya?',
+            steps: [
+              'Jumlahkan sisi atas + bawah: 6 + 10 = <strong>16 cm</strong>.',
+              'Bagi 2 dulu biar angkanya kecil (rata-rata): 16 ÷ 2 = <strong>8 cm</strong>.',
+              'Kalikan tinggi: 8 × 5 = <strong>40 cm²</strong>.'
+            ],
+            answer: '40 cm²'
+          }
+        ],
+        drills: [
+          {
+            q: 'Sebuah pelat <strong>segitiga</strong> memiliki alas <strong>a = 12 cm</strong> dan tinggi <strong>t = 5 cm</strong>. Berapa luasnya?',
+            hint: 'Segitiga = setengahnya kotak → (12 × 5) ÷ 2. Atau bagi 2 dulu: 6 × 5.',
+            options: ['30 cm²', '60 cm²', '17 cm²', '34 cm²'],
+            correct: 0,
+            explain: '(12 × 5) ÷ 2 = 60 ÷ 2 = <strong>30 cm²</strong>.'
+          },
+          {
+            q: 'Sebuah pipa bundar berjari-jari <strong>r = 10 cm</strong>. Berapa <strong>luas lingkaran</strong> penampangnya (π = 3,14)?',
+            hint: 'Luas lingkaran = 3,14 × r × r = 3,14 × 10 × 10 (geser koma 2 langkah ke kanan).',
+            options: ['31,4 cm²', '62,8 cm²', '314 cm²', '628 cm²'],
+            correct: 2,
+            explain: '3,14 × 10 × 10 = 3,14 × 100 = <strong>314 cm²</strong>.'
+          },
+          {
+            q: 'Hati-hati jebakan mensetsu! Lingkaran punya <strong>diameter d = 10 cm</strong>. Berapa <strong>kelilingnya</strong> (π = 3,14)?',
+            hint: 'Keliling langsung pakai diameter: 3,14 × d (geser koma 1 langkah ke kanan).',
+            options: ['15,7 cm', '31,4 cm', '78,5 cm', '314 cm'],
+            correct: 1,
+            explain: 'Keliling = 3,14 × d = 3,14 × 10 = <strong>31,4 cm</strong>.'
+          },
+          {
+            q: 'Sebuah <strong>trapesium</strong> memiliki sisi sejajar <strong>a = 8 cm</strong>, <strong>b = 12 cm</strong>, dan tinggi <strong>t = 4 cm</strong>. Berapa luasnya?',
+            hint: 'Tambahkan atas+bawah (8+12=20), bagi 2 jadi 10, lalu kalikan tinggi 4.',
+            options: ['32 cm²', '40 cm²', '48 cm²', '80 cm²'],
+            correct: 1,
+            explain: '((8 + 12) × 4) ÷ 2 = (20 × 4) ÷ 2 = <strong>40 cm²</strong>.'
+          }
+        ]
+      },
+      {
+        id: 'bangun_ruang',
+        num: 8,
+        shortTitle: '3D Ruang',
+        title: 'Bangun Ruang 3D: 1 Rumus Ajaib "Alas × Tinggi"',
+        subtitle: 'Kuasai volume & luas permukaan kubus, balok, tabung, kerucut, dan bola tanpa pusing.',
+        jpTag: '<ruby>立体図形<rt>りったいずけい</rt></ruby> (<ruby>体積<rt>たいせき</rt></ruby>・<ruby>表面積<rt>ひょうめんせき</rt></ruby>)',
+        analogyTitle: 'Analogi Tumpukan Koin — Semua Bangun 3D Cuma 2 Aturan!',
+        analogyBody: 'Bayangkan kamu menumpuk kertas atau koin ke atas sampai tinggi tertentu. Itulah <strong>Volume (<ruby>体積<rt>たいせき</rt></ruby>)</strong>! Cukup ingat <strong>2 aturan sakti</strong>: (1) Jika bentuknya <strong>lurus rata dari bawah ke atas</strong> (Kubus, Balok, Tabung/Silinder poros pabrik), rumusnya SELALU <strong>Luas Alas × Tinggi</strong>. (2) Jika puncaknya <strong>lancip</strong> (Kerucut & Limas), rumusnya sama persis cuma <strong>dibagi 3 (÷ 3)</strong>! Khusus <strong>Bola</strong>, luas kulitnya persis 4 lingkaran (4 × 3,14 × r²) dan volumenya (4/3) × 3,14 × r³.',
+        rules: [
+          { label: 'Kubus (立方体) & Balok (直方体)', formula: 'Kubus: V = s×s×s | LP = 6×s×s  •  Balok: V = p×l×t', example: 'Kubus s=4 → V=64 | LP=6×16=96' },
+          { label: 'Tabung (円柱) & Kerucut (円錐)', formula: 'Tabung = 3,14×r×r×t  •  Kerucut = Tabung ÷ 3', example: 'r=10, t=6 → Tabung=1.884 | Kerucut=628' },
+          { label: 'Bola (球) — Kulit = 4 Lingkaran', formula: 'LP = 4×3,14×r²  •  V = (4 × 3,14 × r³) ÷ 3', example: 'r=3 → V = 4×3,14×9 = 113,04' }
+        ],
+        vocab: [
+          { jp: '<ruby>体積<rt>たいせき</rt></ruby> / <ruby>表面積<rt>ひょうめんせき</rt></ruby>', id: 'Volume / Luas permukaan' },
+          { jp: '<ruby>立方体<rt>りっぽうたい</rt></ruby> / <ruby>直方体<rt>ちょくほうたい</rt></ruby>', id: 'Kubus / Balok' },
+          { jp: '<ruby>円柱<rt>えんちゅう</rt></ruby> / <ruby>円錐<rt>えんすい</rt></ruby>', id: 'Tabung (silinder) / Kerucut' }
+        ],
+        simType: 'shape3d',
+        examples: [
+          {
+            question: 'Soal Mensetsu: Sebuah <strong>kubus</strong> besi punya sisi <strong>s = 5 cm</strong>. Hitung <strong>Volume</strong> dan <strong>Luas Permukaannya</strong>!',
+            steps: [
+              '<strong>Volume</strong> = s × s × s = 5 × 5 × 5 = 25 × 5 = <strong>125 cm³</strong>.',
+              '<strong>Luas Permukaan</strong>: Ingat dadu punya <strong>6 sisi</strong> yang sama! Luas 1 sisi = 5 × 5 = 25 cm².',
+              'Kalikan 6 sisi: 6 × 25 = <strong>150 cm²</strong>.'
+            ],
+            answer: 'Volume = 125 cm³ | Luas Permukaan = 150 cm²'
+          },
+          {
+            question: 'Soal Mensetsu Pabrik: Sebuah poros baja berbentuk <strong>tabung (<ruby>円柱<rt>えんちゅう</rt></ruby>)</strong> punya jari-jari <strong>r = 10 cm</strong> dan tinggi <strong>t = 5 cm</strong>. Berapa volumenya?',
+            steps: [
+              'Hitung <strong>Luas Alas</strong> (lingkaran): 3,14 × 10 × 10 = <strong>314 cm²</strong>.',
+              'Kalikan <strong>Tinggi</strong>: 314 × 5 = <strong>1.570 cm³</strong>.',
+              '(Bonus: kalau bentuknya <strong>kerucut</strong> dengan ukuran sama, tinggal bagi 3!)'
+            ],
+            answer: '1.570 cm³'
+          }
+        ],
+        drills: [
+          {
+            q: 'Sebuah <strong>balok</strong> (<ruby>直方体<rt>ちょくほうたい</rt></ruby>) punya panjang <strong>p = 10 cm</strong>, lebar <strong>l = 4 cm</strong>, dan tinggi <strong>t = 3 cm</strong>. Berapa volumenya?',
+            hint: 'Volume balok = p × l × t. Kalikan 4 × 3 = 12, lalu kalikan 10.',
+            options: ['17 cm³', '80 cm³', '120 cm³', '164 cm³'],
+            correct: 2,
+            explain: '10 × 4 × 3 = <strong>120 cm³</strong>.'
+          },
+          {
+            q: 'Sebuah <strong>kubus</strong> (<ruby>立方体<rt>りっぽうたい</rt></ruby>) memiliki sisi <strong>s = 3 cm</strong>. Berapa <strong>Luas Permukaan</strong> seluruh sisinya?',
+            hint: 'Dadu punya 6 sisi persegi. Luas 1 sisi = 3 × 3 = 9. Lalu kalikan 6.',
+            options: ['27 cm²', '36 cm²', '54 cm²', '72 cm²'],
+            correct: 2,
+            explain: 'Luas Permukaan Kubus = 6 × (3 × 3) = 6 × 9 = <strong>54 cm²</strong>. (Hati-hati: 27 itu Volume, bukan Luas Permukaan!)'
+          },
+          {
+            q: 'Sebuah <strong>kerucut</strong> (<ruby>円錐<rt>えんすい</rt></ruby>) punya luas alas <strong>30 cm²</strong> dan tinggi <strong>t = 6 cm</strong>. Berapa volumenya?',
+            hint: 'Puncaknya lancip → SELALU bagi 3! (Luas Alas × Tinggi) ÷ 3.',
+            options: ['60 cm³', '90 cm³', '180 cm³', '36 cm³'],
+            correct: 0,
+            explain: '(30 × 6) ÷ 3 = 180 ÷ 3 = <strong>60 cm³</strong> (atau bagi 3 dulu: 30 × 2 = 60).'
+          },
+          {
+            q: 'Sebuah <strong>tabung</strong> (<ruby>円柱<rt>えんちゅう</rt></ruby>) punya jari-jari <strong>r = 10 cm</strong> dan tinggi <strong>t = 2 cm</strong>. Berapa volumenya (π = 3,14)?',
+            hint: 'Luas alas = 3,14 × 10 × 10 = 314. Lalu kalikan tinggi 2.',
+            options: ['62,8 cm³', '314 cm³', '628 cm³', '1.256 cm³'],
+            correct: 2,
+            explain: '3,14 × 10 × 10 × 2 = 314 × 2 = <strong>628 cm³</strong>.'
+          }
+        ]
+      },
+      {
+        id: 'pythagoras_sudut',
+        num: 9,
+        shortTitle: 'Pythagoras',
+        title: 'Pythagoras, Sudut & Berat Logam (Jurus Cepat Mensetsu)',
+        subtitle: 'Trik pasangan emas 3-4-5, aturan sudut 180°/360°, dan menghitung berat benda logam tanpa kalkulator.',
+        jpTag: '<ruby>三平方<rt>さんへいほう</rt></ruby>の<ruby>定理<rt>ていり</rt></ruby>・<ruby>角度<rt>かくど</rt></ruby>',
+        analogyTitle: 'Trik Pasangan Emas 3-4-5 — Soal Pythagoras Selesai dalam 3 Detik!',
+        analogyBody: 'Di tes mensetsu seimitsu (tanpa kalkulator), pewawancara hampir selalu memakai <strong>Segitiga Siku-siku Pasangan Emas</strong>: <strong>3 - 4 - 5</strong> (beserta kelipatannya seperti <strong>6 - 8 - 10</strong>, <strong>9 - 12 - 15</strong>, <strong>30 - 40 - 50</strong>) dan <strong>5 - 12 - 13</strong>! Kalau 2 sisi tegaknya 6 dan 8, sisi miringnya otomatis <strong>10</strong> tanpa hitung akar! Untuk <strong>Sudut</strong>, cukup ingat: semua sudut segitiga kalau dijumlah pasti <strong>180°</strong>, dan sudut siku-siku (L) selalu <strong>90°</strong>.',
+        rules: [
+          { label: 'Pythagoras (三平方の定理)', formula: 'c² = a² + b²  •  Pasangan Emas: (3,4,5) (6,8,10) (5,12,13)', example: 'a=6, b=8 → c = 10 (kelipatan 2× dari 3-4-5)' },
+          { label: 'Aturan Sudut (角度)', formula: 'Segitiga = 180°  |  Garis Lurus = 180°  |  Siku = 90°', example: 'Segitiga siku + sudut 30° → sisa = 60°' },
+          { label: 'Berat Logam (重さ = Volume × Massa Jenis)', formula: 'Berat (g) = Volume (cm³) × Massa Jenis (g/cm³)', example: 'Besi 100 cm³ × 7,85 = 785 g' }
+        ],
+        vocab: [
+          { jp: '<ruby>直角<rt>ちょっかく</rt></ruby> (90°)', id: 'Sudut siku-siku (90 derajat)' },
+          { jp: '<ruby>斜辺<rt>しゃへん</rt></ruby> (c)', id: 'Sisi miring (sisi terpanjang segitiga siku)' },
+          { jp: '<ruby>比重<rt>ひじゅう</rt></ruby> / <ruby>密度<rt>みつど</rt></ruby>', id: 'Massa jenis (Besi ≈7,85 | Alum ≈2,7)' }
+        ],
+        simType: 'pythagoras',
+        examples: [
+          {
+            question: 'Soal Mensetsu: Sebuah segitiga siku-siku punya sisi alas <strong>a = 6 cm</strong> dan tinggi <strong>b = 8 cm</strong>. Berapa panjang sisi miringnya (<strong>c</strong>)?',
+            steps: [
+              '<strong>Cara Cepat (3 detik):</strong> 6 dan 8 adalah 2× dari <strong>3 dan 4</strong> → maka sisi miringnya pasti 2× dari 5 = <strong>10 cm</strong>!',
+              '<strong>Cara Cek Rumus:</strong> c² = 6² + 8² = 36 + 64 = 100 → akar dari 100 = <strong>10 cm</strong>.'
+            ],
+            answer: '10 cm'
+          },
+          {
+            question: 'Soal Mensetsu: Sebuah segitiga siku-siku memiliki satu sudut <strong>35°</strong>. Berapa besar sudut ketiga?',
+            steps: [
+              'Total 3 sudut segitiga selalu <strong>180°</strong>.',
+              'Karena siku-siku, salah satu sudut sudah pasti <strong>90°</strong>. Jadi sisa dua sudut lancipnya pasti <strong>90°</strong>!',
+              'Cukup kurangkan: 90° − 35° = <strong>55°</strong>.'
+            ],
+            answer: '55°'
+          }
+        ],
+        drills: [
+          {
+            q: 'Segitiga siku-siku punya sisi tegak <strong>a = 30 mm</strong> dan <strong>b = 40 mm</strong>. Berapa panjang sisi miring (<strong>c</strong>)?',
+            hint: 'Ini kelipatan 10× dari Pasangan Emas 3 - 4 - 5!',
+            options: ['45 mm', '50 mm', '60 mm', '70 mm'],
+            correct: 1,
+            explain: 'Kelipatan 10× dari (3, 4, 5) = <strong>50 mm</strong> (cek: 30² + 40² = 900 + 1600 = 2500 = 50²).'
+          },
+          {
+            q: 'Segitiga siku-siku punya sisi tegak <strong>a = 5 cm</strong> dan <strong>b = 12 cm</strong>. Berapa panjang sisi miring (<strong>c</strong>)?',
+            hint: 'Hitung 5² + 12² = 25 + 144 = 169, atau ingat Pasangan Emas kedua: 5 - 12 - 13!',
+            options: ['13 cm', '14 cm', '15 cm', '17 cm'],
+            correct: 0,
+            explain: '5² + 12² = 25 + 144 = 169 → √169 = <strong>13 cm</strong>.'
+          },
+          {
+            q: 'Dalam sebuah segitiga, dua sudutnya adalah <strong>40°</strong> dan <strong>65°</strong>. Berapa besar sudut ketiganya?',
+            hint: 'Total semua sudut segitiga = 180°. Jumlahkan 40 + 65 dulu, lalu kurangkan dari 180.',
+            options: ['65°', '70°', '75°', '85°'],
+            correct: 2,
+            explain: '180° − (40° + 65°) = 180° − 105° = <strong>75°</strong>.'
+          },
+          {
+            q: 'Sebuah balok aluminium punya volume <strong>100 cm³</strong>. Jika massa jenis aluminium adalah <strong>2,7 g/cm³</strong>, berapa beratnya?',
+            hint: 'Berat = Volume × Massa Jenis = 100 × 2,7 (geser koma 2 langkah ke kanan).',
+            options: ['27 gram', '270 gram', '2.700 gram', '785 gram'],
+            correct: 1,
+            explain: '100 × 2,7 = <strong>270 gram</strong>.'
+          }
+        ]
+      },
+      {
+        id: 'qc7_diagram',
+        num: 10,
+        shortTitle: 'QC 7 Diagram',
+        title: 'QC7つ道具: Menguasai 7 Diagram Kualitas & Soal Jepangnya',
+        subtitle: 'Pahami 7 diagram resmi Bab 3 buku 機械金属加工教材 lengkap dengan kata kunci soal ujian Jepang.',
+        jpTag: '第3章 QC7つ<ruby>道具<rt>どうぐ</rt></ruby> (7 Alat Diagram QC)',
+        analogyTitle: 'Cara Kilat Bedakan 7 Diagram — Cukup Tangkap 1 Kata Kunci Jepang!',
+        analogyBody: 'Di ujian SSW(i) Jepang, kamu tidak perlu menggambar diagram — kamu cukup <strong>menjodohkan kata kunci Jepang dengan nama diagramnya</strong>! Hafalkan pasangan instannya: ada <strong><ruby>累積比率<rt>るいせきひりつ</rt></ruby></strong> (persen kumulatif) = <strong>パレート図</strong>; ada <strong><ruby>魚<rt>さかな</rt></ruby>の<ruby>骨<rt>ほね</rt></ruby> / 4M</strong> = <strong><ruby>特性要因図<rt>とくせいよういんず</rt></ruby></strong>; ada <strong>ばらつき / <ruby>分布<rt>ぶんぷ</rt></ruby></strong> (sebaran) = <strong>ヒストグラム</strong>; ada <strong><ruby>上限<rt>じょうげん</rt></ruby>・<ruby>下限管理線<rt>かげんかんりせん</rt></ruby></strong> = <strong><ruby>管理図<rt>かんりず</rt></ruby></strong>; ada <strong>2つの<ruby>変数<rt>へんすう</rt></ruby> / <ruby>相関<rt>そうかん</rt></ruby></strong> = <strong><ruby>散布図<rt>さんぷず</rt></ruby></strong>!',
+        rules: [
+          { label: 'パレート図 vs ヒストグラム', formula: 'パレート図 = Urut terbesar + garis % akumulasi  |  ヒストグラム = Sebaran (ばらつき)', example: 'Cari prioritas NG → パレート図' },
+          { label: '特性要因図 vs 管理図', formula: '特性要因図 = Tulang ikan (4M)  |  管理図 = Garis waktu + batas atas/bawah', example: 'Deteksi anomali cepat → 管理図' },
+          { label: '散布図 & チェックシート', formula: '散布図 = Titik korelasi 2 variabel  |  チェックシート = Tabel tally catat data', example: 'Hubungan waktu vs NG → 散布図' }
+        ],
+        vocab: [
+          { jp: '<ruby>累積比率<rt>るいせきひりつ</rt></ruby>', id: 'Rasio kumulatif (kata kunci パレート図)' },
+          { jp: 'ばらつき・<ruby>分布<rt>ぶんぷ</rt></ruby>', id: 'Sebaran / distribusi (kata kunci ヒストグラム)' },
+          { jp: '<ruby>相関関係<rt>そうかんかんけい</rt></ruby>', id: 'Hubungan korelasi 2 variabel (kata kunci 散布図)' }
+        ],
+        simType: 'qc7',
+        examples: [
+          {
+            question: 'Soal Resmi Buku (練習問題 3-2 ①): 「<strong>2つの<ruby>異<rt>こと</rt></ruby>なる<ruby>変数<rt>へんすう</rt></ruby>の<ruby>関係<rt>かんけい</rt></ruby>を、<ruby>分<rt>わ</rt></ruby>かりやすく<ruby>見<rt>み</rt></ruby>せる。</strong>」<br><span class="text-xs text-slate-400">(Arti: Memperlihatkan hubungan antara 2 variabel yang berbeda dengan mudah dipahami.)</span>',
+            steps: [
+              'Tangkap kata kunci Jepang: <strong>2つの<ruby>異<rt>こと</rt></ruby>なる<ruby>変数<rt>へんすう</rt></ruby></strong> (2 variabel berbeda) dan <strong><ruby>関係<rt>かんけい</rt></ruby></strong> (hubungan).',
+              'Diagram yang memakai sumbu X dan Y untuk melihat hubungan 2 variabel (misal: waktu kerja vs jumlah NG) adalah <strong><ruby>散布図<rt>さんぷず</rt></ruby> (Scatter Plot)</strong>.'
+            ],
+            answer: '散布図 (さんぷず)'
+          },
+          {
+            question: 'Soal Resmi Buku (練習問題 3-2 ③): 「<strong><ruby>不良<rt>ふりょう</rt></ruby>の<ruby>内訳<rt>うちわけ</rt></ruby>を<ruby>件数<rt>けんすう</rt></ruby>の<ruby>順<rt>じゅん</rt></ruby>に<ruby>棒<rt>ぼう</rt></ruby>グラフで<ruby>示<rt>しめ</rt></ruby>し、<ruby>累積比率<rt>るいせきひりつ</rt></ruby>を<ruby>折<rt>お</rt></ruby>れ<ruby>線<rt>せん</rt></ruby>で<ruby>書<rt>か</rt></ruby>く。</strong>」<br><span class="text-xs text-slate-400">(Arti: Menampilkan rincian NG berurutan dengan grafik batang dan persentase kumulatif dengan garis.)</span>',
+            steps: [
+              'Tangkap kata kunci: <strong><ruby>件数<rt>けんすう</rt></ruby>の<ruby>順<rt>じゅん</rt></ruby></strong> (urut jumlah) + <strong><ruby>累積比率<rt>るいせきひりつ</rt></ruby></strong> (persen kumulatif).',
+              'Gabungan batang + garis kumulatif selalu = <strong>パレート図 (Diagram Pareto)</strong>.'
+            ],
+            answer: 'パレート図'
+          }
+        ],
+        drills: [
+          {
+            q: '[Soal Buku 練習問題 3-2 ②] 「データの<ruby>個数<rt>こすう</rt></ruby>を<ruby>棒<rt>ぼう</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さで<ruby>表<rt>あらわ</rt></ruby>して、データの<strong>ばらつき</strong>の<ruby>状態<rt>じょうたい</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>す。」Ini adalah penjelasan untuk:',
+            hint: 'Kata kunci: ばらつき (sebaran data) dalam bentuk grafik batang.',
+            options: ['ヒストグラム (Histogram)', 'パレート図 (Pareto)', '管理図 (Control Chart)', '散布図 (Scatter Plot)'],
+            correct: 0,
+            explain: 'Grafik batang yang menunjukkan sebaran data (<strong>ばらつき</strong>) dan bentuk distribusi adalah <strong>ヒストグラム</strong>.'
+          },
+          {
+            q: '「<ruby>魚<rt>さかな</rt></ruby>の<ruby>骨<rt>ほね</rt></ruby>のような<ruby>形<rt>かたち</rt></ruby>に<ruby>整理<rt>せいり</rt></ruby>し、4Mの<ruby>視点<rt>してん</rt></ruby>から<ruby>原因<rt>げんいん</rt></ruby>を<ruby>掘<rt>ほ</rt></ruby>り<ruby>下<rt>さ</rt></ruby>げる<ruby>図<rt>ず</rt></ruby>」adalah:',
+            hint: '魚の骨 = tulang ikan, 4M = Man, Machine, Material, Method.',
+            options: ['チェックシート', '特性要因図 (とくせいよういんず)', 'パレート図', '管理図'],
+            correct: 1,
+            explain: 'Diagram tulang ikan (<strong>魚の骨</strong>) untuk mencari akar penyebab dari sudut pandang 4M adalah <strong>特性要因図</strong>.'
+          },
+          {
+            q: '「<ruby>上限管理線<rt>じょうげんかんりせん</rt></ruby>、<ruby>下限管理線<rt>かげんかんりせん</rt></ruby>を<ruby>設定<rt>せってい</rt></ruby>し、<ruby>異常<rt>いじょう</rt></ruby>を<ruby>早期<rt>そうき</rt></ruby>に<ruby>発見<rt>はっけん</rt></ruby>する<ruby>時系列<rt>じけいれつ</rt></ruby>グラフ」adalah:',
+            hint: 'Ada garis batas atas (上限) dan batas bawah (下限) untuk memantau proses stabil atau tidak.',
+            options: ['散布図', 'ヒストグラム', '管理図 (かんりず)', '円グラフ'],
+            correct: 2,
+            explain: 'Grafik garis berdasarkan waktu dengan garis batas kendali atas & bawah adalah <strong>管理図 (Control Chart)</strong>.'
+          },
+          {
+            q: '[Soal Buku 練習問題 3-2 ①] 「2つの<ruby>異<rt>こと</rt></ruby>なる<ruby>変数<rt>へんすう</rt></ruby>の<ruby>関係<rt>かんけい</rt></ruby>を、<ruby>分<rt>わ</rt></ruby>かりやすく<ruby>見<rt>み</rt></ruby>せる」adalah:',
+            hint: '2 variabel berbeda di sumbu vertikal & horizontal untuk cek korelasi (相関).',
+            options: ['散布図 (さんぷず)', 'パレート図', 'チェックシート', '特性要因図'],
+            correct: 0,
+            explain: '<strong>散布図 (さんぷず)</strong> dipakai untuk menganalisis hubungan korelasi antara 2 variabel berbeda.'
+          }
+        ]
+      },
+      {
+        id: 'seizu_dasar',
+        num: 11,
+        shortTitle: '製図 Dasar',
+        title: 'Gambar Teknik (製図): Jenis Garis, Skala & 第三角法',
+        subtitle: 'Kuasai aturan resmi JIS Bab 7 (garis, skala 2:1 vs 1:2, proyeksi sudut ketiga, dan penampang) + soal A/B Jepang.',
+        jpTag: '第7章 <ruby>製図<rt>せいず</rt></ruby> (<ruby>線<rt>せん</rt></ruby>・<ruby>尺度<rt>しゃくど</rt></ruby>・<ruby>第三角法<rt>だいさんかくほう</rt></ruby>)',
+        analogyTitle: 'Aturan Simpel Gambar Teknik Jepang: "Lihat dari Kanan → Taruh di Kanan!"',
+        analogyBody: 'Di Jepang (standar JIS), gambar teknik SELALU memakai <strong><ruby>第三角法<rt>だいさんかくほう</rt></ruby> (Proyeksi Sudut Ketiga)</strong> — jangan tertipu jebakan ujian "第一角法"! Cara ingatnya super gampang: <strong>Apa yang dilihat dari KANAN ditaruh di KANAN, apa yang dilihat dari ATAS ditaruh di ATAS</strong>. Untuk <strong><ruby>尺度<rt>しゃくど</rt></ruby> (Skala)</strong>, ingat: <strong>angka depan = ukuran di gambar</strong>. Jadi <strong>2:1 (<ruby>倍尺<rt>ばいしゃく</rt></ruby>)</strong> artinya gambarnya 2× lebih besar dari benda asli, sedangkan <strong>1:2 (<ruby>縮尺<rt>しゅくしゃく</rt></ruby>)</strong> artinya diperkecil setengahnya!',
+        rules: [
+          { label: '尺度 (Skala — Angka Depan = Gambar)', formula: '1:1 = 現尺 (Asli)  |  2:1 = 倍尺 (2× Besar)  |  1:2 = 縮尺 (½ Kecil)', example: 'Jebakan ujian: 2:1 BUKAN setengah!' },
+          { label: 'Garis Wajib (表7-1)', formula: '太い実線 = 外形線 (Bentuk terlihat)  |  細い実線 = 寸法線  |  破線 = 隠れ線', example: '一点鎖線 = 中心線 | 二点鎖線 = 想像線' },
+          { label: '第三角法 & 断面図 (Potongan)', formula: 'Jepang = 第三角法  |  断面図 = potong bagian dalam, arsir ハッチング', example: 'Jangan potong semua komponen tanpa guna!' }
+        ],
+        vocab: [
+          { jp: '<ruby>外形線<rt>がいけいせん</rt></ruby> / <ruby>隠<rt>かく</rt></ruby>れ<ruby>線<rt>せん</rt></ruby>', id: 'Garis benda (tebal) / Garis tersembunyi (putus-putus)' },
+          { jp: '<ruby>第三角法<rt>だいさんかくほう</rt></ruby>', id: 'Proyeksi sudut ketiga (standar JIS Jepang)' },
+          { jp: '<ruby>断面図<rt>だんめんず</rt></ruby> / ハッチング', id: 'Gambar potongan / Garis arsiran penampang' }
+        ],
+        simType: 'seizu_basic',
+        examples: [
+          {
+            question: 'Soal Resmi Buku (練習問題 7-1 ① — Pilih A Benar / B Salah): 「<strong><ruby>尺度<rt>しゃくど</rt></ruby>の 2:1 とは、<ruby>実物<rt>じつぶつ</rt></ruby>を<ruby>半分<rt>はんぶん</rt></ruby>の<ruby>大<rt>おお</rt></ruby>きさで<ruby>作図<rt>さくず</rt></ruby>することである。</strong>」<br><span class="text-xs text-slate-400">(Arti: Skala 2:1 artinya menggambar benda setengah dari ukuran aslinya.)</span>',
+            steps: [
+              'Cek angka depan pada <strong>2 : 1</strong> → angka depan 2 berarti <strong>diperbesar 2 kali (<ruby>倍尺<rt>ばいしゃく</rt></ruby>)</strong>.',
+              'Karena soal mengatakan "<ruby>半分<rt>はんぶん</rt></ruby>" (setengah, yang seharusnya 1:2), maka pernyataan ini <strong>SALAH (B)</strong>.'
+            ],
+            answer: 'B (Salah — 2:1 adalah 倍尺 / 2× lebih besar)'
+          },
+          {
+            question: 'Soal Resmi Buku (練習問題 7-2 ① — Pilih A Benar / B Salah): 「<strong><ruby>日本<rt>にほん</rt></ruby>の<ruby>機械製図<rt>きかいせいず</rt></ruby>は<ruby>第一角法<rt>だいいちかくほう</rt></ruby>で<ruby>描<rt>か</rt></ruby>く。</strong>」<br><span class="text-xs text-slate-400">(Arti: Gambar teknik mesin di Jepang digambar dengan proyeksi sudut pertama.)</span>',
+            steps: [
+              'Ingat standar JIS Jepang: selalu <strong><ruby>第三角法<rt>だいさんかくほう</rt></ruby> (Sudut Ketiga)</strong>, bukan 第一角法!',
+              'Maka jawabannya pasti <strong>B (Salah)</strong>.'
+            ],
+            answer: 'B (Salah — Jepang memakai 第三角法)'
+          }
+        ],
+        drills: [
+          {
+            q: '[Soal Buku 練習問題 7-1 ②] 「<ruby>細<rt>ほそ</rt></ruby>い<ruby>実線<rt>じっせん</rt></ruby>は、<ruby>対象物<rt>たいしょうぶつ</rt></ruby>の<ruby>見<rt>み</rt></ruby>える<ruby>部分<rt>ぶぶん</rt></ruby>の<ruby>形状<rt>けいじょう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す。」<br><span class="text-xs text-slate-400">(Garis lurus tipis menyatakan bentuk bagian benda yang terlihat.)</span>',
+            hint: 'Bagian benda yang terlihat (外形線) memakai garis lurus TEBAL (太い実線), bukan tipis!',
+            options: ['A — Benar (正しい)', 'B — Salah (間違っている)'],
+            correct: 1,
+            explain: '<strong>B (Salah)</strong>. Bentuk luar yang terlihat memakai <strong>太い実線 (garis lurus tebal)</strong>. Garis tipis dipakai untuk 寸法線 (garis ukuran).'
+          },
+          {
+            q: '[Soal Buku 練習問題 7-1 ①] 「<ruby>尺度<rt>しゃくど</rt></ruby>の 2:1 とは、<ruby>実物<rt>じつぶつ</rt></ruby>を<ruby>半分<rt>はんぶん</rt></ruby>の<ruby>大<rt>おお</rt></ruby>きさで<ruby>作図<rt>さくず</rt></ruby>することである。」',
+            hint: 'Angka depan = gambar. 2:1 berarti 2× lebih besar (倍尺).',
+            options: ['A — Benar (正しい)', 'B — Salah (間違っている)'],
+            correct: 1,
+            explain: '<strong>B (Salah)</strong>. 2:1 adalah <strong>倍尺 (ばいしゃく)</strong> = diperbesar 2 kali lipat.'
+          },
+          {
+            q: '[Soal Buku 練習問題 7-2 ①] 「<ruby>日本<rt>にほん</rt></ruby>の<ruby>機械製図<rt>きかいせいず</rt></ruby>は<ruby>第一角法<rt>だいいちかくほう</rt></ruby>で<ruby>描<rt>か</rt></ruby>く。」',
+            hint: 'Perhatikan angkanya: 第一 (1) atau 第三 (3)?',
+            options: ['A — Benar (正しい)', 'B — Salah (間違っている)'],
+            correct: 1,
+            explain: '<strong>B (Salah)</strong>. Standar JIS Jepang adalah <strong>第三角法 (だいさんかくほう)</strong>.'
+          },
+          {
+            q: '[Soal Buku 練習問題 7-2 ②] 「<ruby>断面図<rt>だんめんず</rt></ruby>を<ruby>描<rt>か</rt></ruby>くときは、すべての<ruby>部品<rt>ぶひん</rt></ruby>を<ruby>断面<rt>だんめん</rt></ruby>にする<ruby>必要<rt>ひつよう</rt></ruby>がある。」<br><span class="text-xs text-slate-400">(Saat menggambar penampang, semua komponen wajib dipotong.)</span>',
+            hint: 'Di buku halaman 85: komponen yang tidak ada artinya jika dipotong atau malah membingungkan, TIDAK dipotong.',
+            options: ['A — Benar (正しい)', 'B — Salah (間違っている)'],
+            correct: 1,
+            explain: '<strong>B (Salah)</strong>. Bagian yang tidak perlu dipotong atau justru mengganggu pemahaman (seperti poros padat/baut) tidak dibuat penampang.'
+          }
+        ]
+      },
+      {
+        id: 'seizu_simbol',
+        num: 12,
+        shortTitle: 'Simbol 図面',
+        title: 'Simbol Gambar Teknik: φ, R, 公差, 幾何公差, Ra & 溶接',
+        subtitle: 'Membaca semua simbol inti di gambar kerja Jepang (Bab 7.3–7.4) lengkap dengan soal resmi buku.',
+        jpTag: '第7章 <ruby>寸法記号<rt>すんぽうきごう</rt></ruby>・<ruby>幾何公差<rt>きかこうさ</rt></ruby>・<ruby>溶接<rt>ようせつ</rt></ruby>',
+        analogyTitle: 'Kunci Anti-Tertukar 5 Grup Simbol Gambar Kerja Jepang',
+        analogyBody: 'Di lapangan pabrik & ujian SSW, ada 5 grup simbol wajib yang sering ditanyakan: (1) <strong>Angka ukuran di gambar TIDAK pernah ditulis "mm"</strong> (sudah otomatis mm!). (2) <strong>φ = Diameter (<ruby>直径<rt>ちょっけい</rt></ruby>)</strong>, <strong>R = Jari-jari (<ruby>半径<rt>はんけい</rt></ruby>)</strong>, <strong>t = Tebal pelat (<ruby>板厚<rt>いたあつ</rt></ruby>)</strong>, <strong>↧ = Kedalaman lubang (<ruby>穴深<rt>あなふか</rt></ruby>さ)</strong>. (3) <strong>はめあい公差 (contoh 30h6 vs 30h9)</strong>: Huruf BESAR = Lubang (<ruby>穴<rt>あな</rt></ruby>), huruf kecil = Poros (<ruby>軸<rt>じく</rt></ruby>), dan <strong>angka makin kecil = toleransi makin ketat/kecil</strong>! (4) <strong><ruby>幾何公差<rt>きかこうさ</rt></ruby></strong> kotak 3 kolom: <code>[Simbol | Nilai | Datum A]</code>. (5) <strong><ruby>溶接<rt>ようせつ</rt></ruby> (Las)</strong>: simbol di BAWAH garis = las di sisi panah; simbol di ATAS garis = las di sisi <strong>SEBALIKNYA (<ruby>反対側<rt>はんたいがわ</rt></ruby>)</strong>!',
+        rules: [
+          { label: 'Simbol Ukuran (表7-2)', formula: 'φ=Diameter | R=Jari-jari | t=Tebal | C=Chamfer 45° | ↧=Dalam lubang', example: 'Satuan mm TIDAK ditulis di gambar!' },
+          { label: 'はめあい & 幾何公差 (表7-3)', formula: '30h6 lebih ketat dari 30h9  •  // 0.1 A = Sejajar 0,1 terhadap Datum A', example: '平面度 ▱ = kerataan (termasuk 幾何公差)' },
+          { label: '表面性状 (Ra) & 溶接 (Las)', formula: 'Ra 3.1 = kekasaran rata-rata ≤3,1 μm  •  Las di ATAS garis = sisi sebaliknya!', example: 'Jebakan ujian: atas garis = 反対側' }
+        ],
+        vocab: [
+          { jp: '<ruby>幾何公差<rt>きかこうさ</rt></ruby> / データム', id: 'Toleransi geometris / Bidang acuan (Datum A)' },
+          { jp: '<ruby>表面性状<rt>ひょうめんせいじょう</rt></ruby> (Ra・Rz)', id: 'Kekasaran permukaan (makin kecil makin halus)' },
+          { jp: '<ruby>溶接記号<rt>ようせつきごう</rt></ruby> / <ruby>基線<rt>きせん</rt></ruby>', id: 'Simbol pengelasan / Garis dasar referensi' }
+        ],
+        simType: 'seizu_symbols',
+        examples: [
+          {
+            question: 'Soal Resmi Buku (練習問題 7-3 ② — A Benar / B Salah): 「<strong>『30h9』と『30h6』を<ruby>比<rt>くら</rt></ruby>べると、30h6 の<ruby>方<rt>ほう</rt></ruby>が、<ruby>公差<rt>こうさ</rt></ruby>が<ruby>小<rt>ちい</rt></ruby>さい。</strong>」<br><span class="text-xs text-slate-400">(Arti: Dibanding 30h9 dan 30h6, 30h6 memiliki toleransi yang lebih kecil/ketat.)</span>',
+            steps: [
+              'Ingat aturan angka grade ISO: <strong>makin kecil angkanya, makin kecil/ketat toleransinya</strong>.',
+              'Karena 6 lebih kecil dari 9, maka 30h6 memang lebih kecil toleransinya → <strong>A (Benar)</strong>.'
+            ],
+            answer: 'A (Benar — angka lebih kecil = toleransi lebih kecil)'
+          },
+          {
+            question: 'Soal Resmi Buku (練習問題 7-5 ② — A Benar / B Salah): 「<strong><ruby>溶接<rt>ようせつ</rt></ruby>の<ruby>基本記号<rt>きほんきごう</rt></ruby>が、<ruby>基線<rt>きせん</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<ruby>配置<rt>はいち</rt></ruby>されている<ruby>場合<rt>ばあい</rt></ruby>は、<ruby>矢<rt>や</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じ<ruby>位置<rt>いち</rt></ruby>を<ruby>溶接<rt>ようせつ</rt></ruby>する。</strong>」<br><span class="text-xs text-slate-400">(Arti: Jika simbol las ditaruh di ATAS garis dasar, kita mengelas di posisi yang sama dengan panah.)</span>',
+            steps: [
+              'Ingat aturan JIS (図7-20): Di <strong>bawah</strong> garis = sisi panah; di <strong>atas</strong> garis = <strong>sisi sebaliknya (<ruby>反対側<rt>はんたいがわ</rt></ruby>)</strong>!',
+              'Maka pernyataan soal ini <strong>B (Salah)</strong>.'
+            ],
+            answer: 'B (Salah — di atas garis = mengelas sisi sebaliknya)'
+          }
+        ],
+        drills: [
+          {
+            q: '[Soal Buku 練習問題 7-3 ①] 「<ruby>寸法<rt>すんぽう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すときは、mm の<ruby>記号<rt>きごう</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>である。」<br><span class="text-xs text-slate-400">(Saat menuliskan ukuran dimensi di gambar teknik, simbol "mm" wajib ditulis.)</span>',
+            hint: 'Lihat aturan 3.3 halaman 86: satuan mm tidak perlu ditulis!',
+            options: ['A — Benar (正しい)', 'B — Salah (間違っている)'],
+            correct: 1,
+            explain: '<strong>B (Salah)</strong>. Ukuran memang dalam milimeter, tetapi <strong>simbol "mm" tidak ditulis</strong> pada gambar teknik.'
+          },
+          {
+            q: '[Soal Buku 練習問題 7-4 ①] 「<ruby>半径<rt>はんけい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>記号<rt>きごう</rt></ruby>は <strong>φ</strong> である。」<br><span class="text-xs text-slate-400">(Simbol untuk menyatakan jari-jari adalah φ.)</span>',
+            hint: 'Jangan ketuker! R = Radius (半径), φ = Diameter (直径).',
+            options: ['A — Benar (正しい)', 'B — Salah (間違っている)'],
+            correct: 1,
+            explain: '<strong>B (Salah)</strong>. Jari-jari (<ruby>半径<rt>はんけい</rt></ruby>) memakai <strong>R</strong>, sedangkan <strong>φ</strong> adalah diameter (<ruby>直径<rt>ちょっけい</rt></ruby>).'
+          },
+          {
+            q: '[Soal Buku 練習問題 7-4 ②] 「<ruby>板厚<rt>いたあつ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>記号<rt>きごう</rt></ruby>は <strong>↧</strong> である。」<br><span class="text-xs text-slate-400">(Simbol untuk menyatakan tebal pelat adalah ↧.)</span>',
+            hint: 'Tebal pelat = t (thickness), sedangkan ↧ adalah kedalaman lubang (穴深さ).',
+            options: ['A — Benar (正しい)', 'B — Salah (間違っている)'],
+            correct: 1,
+            explain: '<strong>B (Salah)</strong>. Tebal pelat (<ruby>板厚<rt>いたあつ</rt></ruby>) adalah <strong>t</strong>; simbol <strong>↧</strong> adalah kedalaman lubang (<ruby>穴深<rt>あなふか</rt></ruby>さ).'
+          },
+          {
+            q: '[Soal Buku 練習問題 7-5 ①] 「<ruby>平面度<rt>へいめんど</rt></ruby>は<ruby>幾何公差<rt>きかこうさ</rt></ruby>の<ruby>一種<rt>いっしゅ</rt></ruby>である。」<br><span class="text-xs text-slate-400">(Kerataan / 平面度 adalah salah satu jenis toleransi geometris.)</span>',
+            hint: 'Cek 表7-3: 平面度 (▱) ada di baris ke-2 tabel 幾何公差!',
+            options: ['A — Benar (正しい)', 'B — Salah (間違っている)'],
+            correct: 0,
+            explain: '<strong>A (Benar)</strong>. 平面度 (▱) adalah salah satu simbol 幾何公差 (toleransi geometris).'
+          }
+        ]
       }
     ];
 
@@ -653,7 +1113,20 @@
         vernierVal: 14.35,
         cncActual: 20.015,
         cutDm: 60,
-        cutN: 500
+        cutN: 500,
+        shape2dType: 'lingkaran',
+        s2dA: 10,
+        s2dB: 6,
+        s2dH: 5,
+        shape3dType: 'kubus',
+        s3dA: 5,
+        s3dB: 4,
+        s3dH: 6,
+        pythA: 3,
+        pythB: 4,
+        qc7Tab: 'pareto',
+        seizuTab: 'lines',
+        symTab: 'dim'
       }
     };
 
@@ -687,8 +1160,8 @@
     }
 
     function isModuleUnlocked(idx) {
-      if (idx === 0) return true;
-      return state.completedModules.includes(idx - 1) || state.completedModules.includes(idx);
+      // Semua 9 modul dapat diakses langsung dari bilah atas agar fleksibel untuk latihan 1 jam mensetsu
+      return idx >= 0 && idx < MODULES.length;
     }
 
     function resetDrill() {
@@ -835,6 +1308,346 @@
       // Visual spin duration inversely proportional to n (clamped for smooth animation)
       const dur = Math.max(0.25, Math.min(4.0, 900 / Math.max(100, n))).toFixed(2);
       const radius = Math.max(22, Math.min(58, (dm / 120) * 58));
+    function renderShape2DSVG(type, a, b, h) {
+      let inner = '';
+      if (type === 'persegi') {
+        inner = `
+          <rect x="75" y="35" width="110" height="110" rx="4" fill="#0ea5e9" fill-opacity="0.18" stroke="#38bdf8" stroke-width="2.5" />
+          <text x="130" y="164" fill="#38bdf8" font-size="12" font-family="JetBrains Mono, monospace" text-anchor="middle">s = ${a} cm</text>
+          <text x="202" y="94" fill="#38bdf8" font-size="12" font-family="JetBrains Mono, monospace">s = ${a}</text>
+        `;
+      } else if (type === 'persegi_panjang') {
+        inner = `
+          <rect x="45" y="45" width="170" height="90" rx="4" fill="#0ea5e9" fill-opacity="0.18" stroke="#38bdf8" stroke-width="2.5" />
+          <text x="130" y="155" fill="#38bdf8" font-size="12" font-family="JetBrains Mono, monospace" text-anchor="middle">p = ${a} cm</text>
+          <text x="223" y="94" fill="#34d399" font-size="12" font-family="JetBrains Mono, monospace">l = ${b}</text>
+        `;
+      } else if (type === 'segitiga') {
+        inner = `
+          <polygon points="50,140 210,140 130,36" fill="#10b981" fill-opacity="0.18" stroke="#34d399" stroke-width="2.5" />
+          <line x1="130" y1="36" x2="130" y2="140" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="4,3" />
+          <text x="130" y="160" fill="#34d399" font-size="12" font-family="JetBrains Mono, monospace" text-anchor="middle">alas a = ${a} cm</text>
+          <text x="140" y="95" fill="#fbbf24" font-size="12" font-family="JetBrains Mono, monospace">t = ${h}</text>
+        `;
+      } else if (type === 'trapesium') {
+        inner = `
+          <polygon points="75,42 185,42 220,140 40,140" fill="#f59e0b" fill-opacity="0.16" stroke="#fbbf24" stroke-width="2.5" />
+          <line x1="85" y1="42" x2="85" y2="140" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4,3" />
+          <text x="130" y="32" fill="#fbbf24" font-size="12" font-family="JetBrains Mono, monospace" text-anchor="middle">a = ${b} cm</text>
+          <text x="130" y="160" fill="#fbbf24" font-size="12" font-family="JetBrains Mono, monospace" text-anchor="middle">b = ${a} cm</text>
+          <text x="94" y="96" fill="#38bdf8" font-size="12" font-family="JetBrains Mono, monospace">t = ${h}</text>
+        `;
+      } else {
+        // lingkaran
+        inner = `
+          <circle cx="130" cy="90" r="56" fill="#8b5cf6" fill-opacity="0.18" stroke="#a78bfa" stroke-width="2.5" />
+          <line x1="130" y1="90" x2="186" y2="90" stroke="#34d399" stroke-width="2.2" />
+          <circle cx="130" cy="90" r="3.5" fill="#34d399" />
+          <text x="158" y="82" fill="#34d399" font-size="12" font-family="JetBrains Mono, monospace" text-anchor="middle">r=${a}</text>
+          <text x="130" y="166" fill="#a78bfa" font-size="11.5" font-family="JetBrains Mono, monospace" text-anchor="middle">d = ${a * 2} cm</text>
+        `;
+      }
+      return `<svg viewBox="0 0 260 180" class="w-full max-w-[260px] mx-auto h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Diagram Bangun Datar">${inner}</svg>`;
+    }
+
+    function renderShape3DSVG(type, a, b, h) {
+      let inner = '';
+      if (type === 'kubus') {
+        inner = `
+          <polygon points="85,60 165,60 165,140 85,140" fill="#0ea5e9" fill-opacity="0.2" stroke="#38bdf8" stroke-width="2.2" />
+          <polygon points="85,60 115,35 195,35 165,60" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="2" />
+          <polygon points="165,60 195,35 195,115 165,140" fill="#0284c7" fill-opacity="0.25" stroke="#38bdf8" stroke-width="2" />
+          <text x="125" y="162" fill="#38bdf8" font-size="12" font-family="JetBrains Mono, monospace" text-anchor="middle">s = ${a} cm (6 sisi)</text>
+        `;
+      } else if (type === 'balok') {
+        inner = `
+          <polygon points="55,70 175,70 175,140 55,140" fill="#0ea5e9" fill-opacity="0.2" stroke="#38bdf8" stroke-width="2.2" />
+          <polygon points="55,70 85,42 205,42 175,70" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="2" />
+          <polygon points="175,70 205,42 205,112 175,140" fill="#0284c7" fill-opacity="0.25" stroke="#38bdf8" stroke-width="2" />
+          <text x="115" y="160" fill="#38bdf8" font-size="11.5" font-family="JetBrains Mono, monospace" text-anchor="middle">p=${a}  l=${b}  t=${h}</text>
+        `;
+      } else if (type === 'tabung') {
+        inner = `
+          <path d="M80,48 L80,132 A50,16 0 0,0 180,132 L180,48" fill="#10b981" fill-opacity="0.18" stroke="#34d399" stroke-width="2.2" />
+          <ellipse cx="130" cy="48" rx="50" ry="16" fill="#34d399" fill-opacity="0.25" stroke="#34d399" stroke-width="2.2" />
+          <line x1="130" y1="48" x2="180" y2="48" stroke="#fbbf24" stroke-width="2" />
+          <text x="155" y="42" fill="#fbbf24" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="middle">r=${a}</text>
+          <text x="195" y="95" fill="#34d399" font-size="12" font-family="JetBrains Mono, monospace">t=${h}</text>
+        `;
+      } else if (type === 'kerucut') {
+        inner = `
+          <polygon points="130,28 75,135 185,135" fill="#f59e0b" fill-opacity="0.18" stroke="#fbbf24" stroke-width="2.2" />
+          <ellipse cx="130" cy="135" rx="55" ry="14" fill="#fbbf24" fill-opacity="0.22" stroke="#fbbf24" stroke-width="2" />
+          <line x1="130" y1="28" x2="130" y2="135" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4,3" />
+          <text x="142" y="88" fill="#38bdf8" font-size="11.5" font-family="JetBrains Mono, monospace">t=${h}</text>
+          <text x="130" y="168" fill="#fbbf24" font-size="11.5" font-family="JetBrains Mono, monospace" text-anchor="middle">r=${a} (Lancip = ÷3)</text>
+        `;
+      } else {
+        inner = `
+          <circle cx="130" cy="90" r="56" fill="#8b5cf6" fill-opacity="0.2" stroke="#a78bfa" stroke-width="2.4" />
+          <ellipse cx="130" cy="90" rx="56" ry="18" fill="none" stroke="#a78bfa" stroke-width="1.4" stroke-dasharray="4,3" />
+          <line x1="130" y1="90" x2="186" y2="90" stroke="#34d399" stroke-width="2.2" />
+          <text x="158" y="82" fill="#34d399" font-size="12" font-family="JetBrains Mono, monospace" text-anchor="middle">r=${a}</text>
+          <text x="130" y="166" fill="#a78bfa" font-size="11.5" font-family="JetBrains Mono, monospace" text-anchor="middle">Bola (球) r = ${a} cm</text>
+        `;
+      }
+      return `<svg viewBox="0 0 260 180" class="w-full max-w-[260px] mx-auto h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Diagram Bangun Ruang 3D">${inner}</svg>`;
+    }
+
+    function renderQC7SVG(tab) {
+      if (tab === 'pareto') {
+        return `
+          <svg viewBox="0 0 360 185" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Diagram Pareto">
+            <line x1="38" y1="22" x2="38" y2="150" stroke="#64748b" stroke-width="1.5" />
+            <line x1="38" y1="150" x2="322" y2="150" stroke="#64748b" stroke-width="1.5" />
+            <line x1="322" y1="22" x2="322" y2="150" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3,2" />
+            <rect x="52" y="54" width="38" height="96" fill="#0ea5e9" fill-opacity="0.75" rx="3" />
+            <rect x="102" y="96" width="38" height="54" fill="#0ea5e9" fill-opacity="0.6" rx="3" />
+            <rect x="152" y="118" width="38" height="32" fill="#0ea5e9" fill-opacity="0.45" rx="3" />
+            <rect x="202" y="132" width="38" height="18" fill="#0ea5e9" fill-opacity="0.35" rx="3" />
+            <rect x="252" y="140" width="38" height="10" fill="#0ea5e9" fill-opacity="0.25" rx="3" />
+            <polyline points="71,62 121,40 171,30 221,25 271,22" fill="none" stroke="#fbbf24" stroke-width="2.5" />
+            <circle cx="71" cy="62" r="3.5" fill="#fbbf24" /><circle cx="121" cy="40" r="3.5" fill="#fbbf24" />
+            <circle cx="171" cy="30" r="3.5" fill="#fbbf24" /><circle cx="221" cy="25" r="3.5" fill="#fbbf24" /><circle cx="271" cy="22" r="3.5" fill="#fbbf24" />
+            <text x="330" y="26" fill="#fbbf24" font-size="10" font-family="JetBrains Mono, monospace">100%</text>
+            <text x="71" y="165" fill="#cbd5e1" font-size="10" text-anchor="middle">B</text>
+            <text x="121" y="165" fill="#cbd5e1" font-size="10" text-anchor="middle">A</text>
+            <text x="171" y="165" fill="#cbd5e1" font-size="10" text-anchor="middle">D</text>
+            <text x="221" y="165" fill="#cbd5e1" font-size="10" text-anchor="middle">C</text>
+            <text x="271" y="165" fill="#cbd5e1" font-size="10" text-anchor="middle">他</text>
+            <text x="180" y="180" fill="#fbbf24" font-size="10" text-anchor="middle">Batang urut terbesar + Garis 累積比率 (%)</text>
+          </svg>
+        `;
+      }
+      if (tab === 'fishbone') {
+        return `
+          <svg viewBox="0 0 360 185" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Diagram Tulang Ikan">
+            <line x1="25" y1="92" x2="265" y2="92" stroke="#38bdf8" stroke-width="2.6" />
+            <polygon points="265,86 277,92 265,98" fill="#38bdf8" />
+            <rect x="280" y="64" width="68" height="56" rx="6" fill="#f43f5e" fill-opacity="0.2" stroke="#fb7185" stroke-width="1.8" />
+            <text x="314" y="88" fill="#fda4af" font-size="11" font-weight="700" text-anchor="middle">問題</text>
+            <text x="314" y="104" fill="#cbd5e1" font-size="9.5" text-anchor="middle">(特性)</text>
+            <line x1="75" y1="34" x2="115" y2="92" stroke="#34d399" stroke-width="2" />
+            <line x1="175" y1="34" x2="215" y2="92" stroke="#34d399" stroke-width="2" />
+            <line x1="75" y1="150" x2="115" y2="92" stroke="#fbbf24" stroke-width="2" />
+            <line x1="175" y1="150" x2="215" y2="92" stroke="#fbbf24" stroke-width="2" />
+            <text x="72" y="25" fill="#34d399" font-size="11" font-weight="700" text-anchor="middle">機械 (Machine)</text>
+            <text x="175" y="25" fill="#34d399" font-size="11" font-weight="700" text-anchor="middle">材料 (Material)</text>
+            <text x="72" y="168" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="middle">作業者 (Man)</text>
+            <text x="175" y="168" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="middle">方法 (Method)</text>
+          </svg>
+        `;
+      }
+      if (tab === 'histogram') {
+        return `
+          <svg viewBox="0 0 360 185" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Histogram">
+            <line x1="36" y1="22" x2="36" y2="148" stroke="#64748b" stroke-width="1.5" />
+            <line x1="36" y1="148" x2="330" y2="148" stroke="#64748b" stroke-width="1.5" />
+            <line x1="78" y1="26" x2="78" y2="148" stroke="#fb7185" stroke-width="1.4" stroke-dasharray="4,3" />
+            <line x1="286" y1="26" x2="286" y2="148" stroke="#fb7185" stroke-width="1.4" stroke-dasharray="4,3" />
+            <rect x="85" y="132" width="26" height="16" fill="#38bdf8" fill-opacity="0.45" />
+            <rect x="113" y="106" width="26" height="42" fill="#38bdf8" fill-opacity="0.6" />
+            <rect x="141" y="64" width="26" height="84" fill="#38bdf8" fill-opacity="0.75" />
+            <rect x="169" y="40" width="26" height="108" fill="#38bdf8" fill-opacity="0.9" />
+            <rect x="197" y="68" width="26" height="80" fill="#38bdf8" fill-opacity="0.75" />
+            <rect x="225" y="110" width="26" height="38" fill="#38bdf8" fill-opacity="0.6" />
+            <rect x="253" y="134" width="26" height="14" fill="#38bdf8" fill-opacity="0.45" />
+            <text x="78" y="20" fill="#fb7185" font-size="9.5" text-anchor="middle">規格下限</text>
+            <text x="286" y="20" fill="#fb7185" font-size="9.5" text-anchor="middle">規格上限</text>
+            <text x="182" y="170" fill="#38bdf8" font-size="10.5" text-anchor="middle">Sebaran / Distribusi Data (ばらつき・分布)</text>
+          </svg>
+        `;
+      }
+      if (tab === 'control') {
+        return `
+          <svg viewBox="0 0 360 185" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Control Chart">
+            <line x1="36" y1="24" x2="36" y2="152" stroke="#64748b" stroke-width="1.5" />
+            <line x1="36" y1="152" x2="332" y2="152" stroke="#64748b" stroke-width="1.5" />
+            <line x1="36" y1="44" x2="332" y2="44" stroke="#fb7185" stroke-width="1.6" stroke-dasharray="5,3" />
+            <line x1="36" y1="90" x2="332" y2="90" stroke="#34d399" stroke-width="1.2" stroke-dasharray="2,2" />
+            <line x1="36" y1="134" x2="332" y2="134" stroke="#fb7185" stroke-width="1.6" stroke-dasharray="5,3" />
+            <polyline points="55,88 92,70 129,105 166,82 203,112 240,68 277,32 314,86" fill="none" stroke="#38bdf8" stroke-width="2.2" />
+            <circle cx="277" cy="32" r="5" fill="#fb7185" stroke="#fff" stroke-width="1.5" />
+            <text x="290" y="34" fill="#fb7185" font-size="10" font-weight="700">異常!</text>
+            <text x="42" y="39" fill="#fb7185" font-size="9.5">上限管理線 (UCL)</text>
+            <text x="42" y="146" fill="#fb7185" font-size="9.5">下限管理線 (LCL)</text>
+            <text x="184" y="172" fill="#cbd5e1" font-size="10" text-anchor="middle">Pantau kestabilan proses per waktu (時系列)</text>
+          </svg>
+        `;
+      }
+      if (tab === 'scatter') {
+        return `
+          <svg viewBox="0 0 360 185" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Scatter Plot">
+            <line x1="46" y1="22" x2="46" y2="148" stroke="#64748b" stroke-width="1.5" />
+            <line x1="46" y1="148" x2="326" y2="148" stroke="#64748b" stroke-width="1.5" />
+            <line x1="65" y1="132" x2="305" y2="38" stroke="#34d399" stroke-width="1.4" stroke-dasharray="4,3" opacity="0.7" />
+            <circle cx="80" cy="128" r="4" fill="#38bdf8" /><circle cx="105" cy="116" r="4" fill="#38bdf8" />
+            <circle cx="122" cy="122" r="4" fill="#38bdf8" /><circle cx="150" cy="98" r="4" fill="#38bdf8" />
+            <circle cx="176" cy="90" r="4" fill="#38bdf8" /><circle cx="204" cy="76" r="4" fill="#38bdf8" />
+            <circle cx="235" cy="68" r="4" fill="#38bdf8" /><circle cx="268" cy="52" r="4" fill="#38bdf8" />
+            <circle cx="292" cy="44" r="4" fill="#38bdf8" />
+            <text x="20" y="90" fill="#94a3b8" font-size="10" transform="rotate(-90 20 90)" text-anchor="middle">変数 Y</text>
+            <text x="186" y="170" fill="#34d399" font-size="10.5" text-anchor="middle">変数 X — Hubungan 2 Variabel (相関関係)</text>
+          </svg>
+        `;
+      }
+      // checksheet
+      return `
+        <svg viewBox="0 0 360 185" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Check Sheet">
+          <rect x="30" y="20" width="300" height="135" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1.5" />
+          <line x1="30" y1="48" x2="330" y2="48" stroke="#475569" stroke-width="1.2" />
+          <line x1="30" y1="84" x2="330" y2="84" stroke="#334155" stroke-width="1" />
+          <line x1="30" y1="120" x2="330" y2="120" stroke="#334155" stroke-width="1" />
+          <line x1="145" y1="20" x2="145" y2="155" stroke="#475569" stroke-width="1.2" />
+          <text x="88" y="38" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">不良項目</text>
+          <text x="238" y="38" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">チェック (Tally)</text>
+          <text x="88" y="70" fill="#e2e8f0" font-size="11" text-anchor="middle">割れ (Retak)</text>
+          <text x="238" y="70" fill="#fb7185" font-size="12" font-family="JetBrains Mono, monospace" text-anchor="middle">////  ///  (8)</text>
+          <text x="88" y="106" fill="#e2e8f0" font-size="11" text-anchor="middle">キズ (Gores)</text>
+          <text x="238" y="106" fill="#fbbf24" font-size="12" font-family="JetBrains Mono, monospace" text-anchor="middle">////  (4)</text>
+          <text x="88" y="142" fill="#e2e8f0" font-size="11" text-anchor="middle">汚れ (Kotor)</text>
+          <text x="238" y="142" fill="#34d399" font-size="12" font-family="JetBrains Mono, monospace" text-anchor="middle">//  (2)</text>
+          <text x="180" y="174" fill="#94a3b8" font-size="10" text-anchor="middle">Tabel pengumpulan data cepat (データ収集)</text>
+        </svg>
+      `;
+    }
+
+    function renderSeizuBasicSVG(tab) {
+      if (tab === 'lines') {
+        return `
+          <svg viewBox="0 0 380 185" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Jenis Garis Gambar Teknik">
+            <text x="18" y="30" fill="#38bdf8" font-size="11" font-weight="700">外形線 (太い実線)</text>
+            <line x1="150" y1="26" x2="355" y2="26" stroke="#f8fafc" stroke-width="3.2" />
+            <text x="18" y="62" fill="#94a3b8" font-size="11">寸法線 (細い実線)</text>
+            <line x1="150" y1="58" x2="355" y2="58" stroke="#cbd5e1" stroke-width="1.2" />
+            <text x="18" y="94" fill="#fbbf24" font-size="11">隠れ線 (破線)</text>
+            <line x1="150" y1="90" x2="355" y2="90" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="8,5" />
+            <text x="18" y="126" fill="#34d399" font-size="11">中心線 (一点鎖線)</text>
+            <line x1="150" y1="122" x2="355" y2="122" stroke="#34d399" stroke-width="1.5" stroke-dasharray="18,4,3,4" />
+            <text x="18" y="158" fill="#a78bfa" font-size="11">想像線 (二点鎖線)</text>
+            <line x1="150" y1="154" x2="355" y2="154" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="18,4,3,4,3,4" />
+          </svg>
+        `;
+      }
+      if (tab === 'third_angle') {
+        return `
+          <svg viewBox="0 0 380 185" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Simbol dan Tata Letak 第三角法">
+            <!-- Left: Official Symbol (図7-2) -->
+            <text x="95" y="24" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">記号 第三角法 (図7-2)</text>
+            <line x1="20" y1="92" x2="178" y2="92" stroke="#64748b" stroke-width="1" stroke-dasharray="10,3,2,3" />
+            <line x1="58" y1="56" x2="58" y2="128" stroke="#64748b" stroke-width="1" stroke-dasharray="10,3,2,3" />
+            <circle cx="58" cy="92" r="24" fill="none" stroke="#f8fafc" stroke-width="2" />
+            <circle cx="58" cy="92" r="12" fill="none" stroke="#38bdf8" stroke-width="2" />
+            <polygon points="104,80 162,68 162,116 104,104" fill="#38bdf8" fill-opacity="0.18" stroke="#f8fafc" stroke-width="2" />
+            <text x="95" y="156" fill="#94a3b8" font-size="10" text-anchor="middle">Lingkaran di KIRI • Trapesium di KANAN</text>
+            <!-- Right: Layout -->
+            <line x1="196" y1="20" x2="196" y2="165" stroke="#334155" stroke-width="1" />
+            <rect x="242" y="28" width="52" height="34" rx="4" fill="#10b981" fill-opacity="0.2" stroke="#34d399" stroke-width="1.6" />
+            <text x="268" y="49" fill="#34d399" font-size="10" text-anchor="middle">平面図(上)</text>
+            <rect x="242" y="74" width="52" height="44" rx="4" fill="#0ea5e9" fill-opacity="0.25" stroke="#38bdf8" stroke-width="2" />
+            <text x="268" y="100" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">正面図</text>
+            <rect x="306" y="74" width="52" height="44" rx="4" fill="#f59e0b" fill-opacity="0.2" stroke="#fbbf24" stroke-width="1.6" />
+            <text x="332" y="100" fill="#fbbf24" font-size="10" text-anchor="middle">右側面図</text>
+            <text x="290" y="156" fill="#cbd5e1" font-size="10" text-anchor="middle">Atas di Atas • Kanan di Kanan</text>
+          </svg>
+        `;
+      }
+      // scale
+      return `
+        <svg viewBox="0 0 380 185" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Perbandingan Skala 尺度">
+          <rect x="26" y="64" width="44" height="44" rx="4" fill="#10b981" fill-opacity="0.25" stroke="#34d399" stroke-width="2" />
+          <text x="48" y="90" fill="#34d399" font-size="11" font-weight="700" text-anchor="middle">1:1</text>
+          <text x="48" y="132" fill="#cbd5e1" font-size="10.5" text-anchor="middle">現尺 (Asli)</text>
+
+          <rect x="115" y="34" width="88" height="88" rx="4" fill="#0ea5e9" fill-opacity="0.25" stroke="#38bdf8" stroke-width="2.2" />
+          <text x="159" y="82" fill="#38bdf8" font-size="14" font-weight="700" text-anchor="middle">2:1</text>
+          <text x="159" y="142" fill="#38bdf8" font-size="10.5" font-weight="700" text-anchor="middle">倍尺 (2× Lebih Besar)</text>
+
+          <rect x="282" y="76" width="22" height="22" rx="3" fill="#f59e0b" fill-opacity="0.25" stroke="#fbbf24" stroke-width="2" />
+          <text x="293" y="124" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="middle">1:2</text>
+          <text x="293" y="142" fill="#fbbf24" font-size="10.5" text-anchor="middle">縮尺 (½ Kecil)</text>
+
+          <text x="190" y="172" fill="#94a3b8" font-size="10" text-anchor="middle">Ingat: Angka DEPAN = ukuran di gambar</text>
+        </svg>
+      `;
+    }
+
+    function renderSeizuSymbolsSVG(tab) {
+      if (tab === 'geo') {
+        return `
+          <svg viewBox="0 0 380 175" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Kotak Toleransi Geometris">
+            <text x="190" y="26" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">図7-13 幾何公差の指示 (Toleransi Geometris)</text>
+            <rect x="75" y="42" width="76" height="48" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+            <rect x="151" y="42" width="78" height="48" fill="#0f172a" stroke="#34d399" stroke-width="2" />
+            <rect x="229" y="42" width="76" height="48" fill="#0f172a" stroke="#fbbf24" stroke-width="2" />
+            <text x="113" y="74" fill="#38bdf8" font-size="24" font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">//</text>
+            <text x="190" y="74" fill="#34d399" font-size="22" font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">0.1</text>
+            <text x="267" y="74" fill="#fbbf24" font-size="24" font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">A</text>
+            <text x="113" y="110" fill="#38bdf8" font-size="10" text-anchor="middle">1. Simbol (平行度)</text>
+            <text x="190" y="110" fill="#34d399" font-size="10" text-anchor="middle">2. Nilai (0,1 mm)</text>
+            <text x="267" y="110" fill="#fbbf24" font-size="10" text-anchor="middle">3. Datum (基準 A)</text>
+            <text x="190" y="148" fill="#cbd5e1" font-size="10.5" text-anchor="middle">Simbol Wajib: — 真直度 | ▱ 平面度 | ○ 真円度 | ⊥ 直角度</text>
+          </svg>
+        `;
+      }
+      if (tab === 'weld') {
+        return `
+          <svg viewBox="0 0 380 175" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Simbol Pengelasan">
+            <text x="95" y="24" fill="#34d399" font-size="11" font-weight="700" text-anchor="middle">BAWAH Garis = Sisi Panah</text>
+            <line x1="40" y1="68" x2="150" y2="68" stroke="#f8fafc" stroke-width="2" />
+            <line x1="40" y1="68" x2="22" y2="106" stroke="#f8fafc" stroke-width="2" />
+            <polygon points="84,68 84,92 108,68" fill="#34d399" fill-opacity="0.35" stroke="#34d399" stroke-width="2" />
+            <text x="95" y="138" fill="#34d399" font-size="10.5" text-anchor="middle">矢と同じ側を溶接</text>
+
+            <line x1="190" y1="20" x2="190" y2="155" stroke="#334155" stroke-width="1" />
+
+            <text x="285" y="24" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="middle">ATAS Garis = Sisi Sebaliknya!</text>
+            <line x1="230" y1="88" x2="340" y2="88" stroke="#f8fafc" stroke-width="2" />
+            <line x1="230" y1="88" x2="212" y2="122" stroke="#f8fafc" stroke-width="2" />
+            <polygon points="274,88 274,64 298,88" fill="#fbbf24" fill-opacity="0.35" stroke="#fbbf24" stroke-width="2" />
+            <text x="285" y="138" fill="#fbbf24" font-size="10.5" font-weight="700" text-anchor="middle">矢の反対側を溶接 (Jebakan!)</text>
+          </svg>
+        `;
+      }
+      // dim + Ra
+      return `
+        <svg viewBox="0 0 380 175" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Simbol Dimensi dan Kekasaran Ra">
+          <rect x="20" y="20" width="160" height="135" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+          <text x="100" y="42" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">表7-2 Simbol Dimensi</text>
+          <text x="34" y="66" fill="#e2e8f0" font-size="12" font-family="JetBrains Mono, monospace">φ = 直径 (Diameter)</text>
+          <text x="34" y="88" fill="#e2e8f0" font-size="12" font-family="JetBrains Mono, monospace">R = 半径 (Jari-jari)</text>
+          <text x="34" y="110" fill="#e2e8f0" font-size="12" font-family="JetBrains Mono, monospace">t = 板厚 (Tebal)</text>
+          <text x="34" y="132" fill="#fbbf24" font-size="12" font-family="JetBrains Mono, monospace">↧ = 穴深さ (Dalam)</text>
+
+          <rect x="200" y="20" width="160" height="135" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+          <text x="280" y="42" fill="#34d399" font-size="11" font-weight="700" text-anchor="middle">図7-17 表面性状 (Ra)</text>
+          <polyline points="222,78 238,112 266,58 342,58" fill="none" stroke="#34d399" stroke-width="2.2" />
+          <line x1="222" y1="78" x2="255" y2="78" stroke="#34d399" stroke-width="2" />
+          <text x="304" y="84" fill="#fff" font-size="16" font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">Ra 3.1</text>
+          <text x="280" y="136" fill="#94a3b8" font-size="10" text-anchor="middle">Kekasaran ≤ 3,1 μm</text>
+        </svg>
+      `;
+    }
+
+    function renderPythagorasSVG(a, b) {
+      const c = Math.sqrt(a * a + b * b);
+      const cStr = Number.isInteger(c) ? String(c) : formatId(c, 2);
+      const maxDim = Math.max(a, b, 1);
+      const wPx = Math.max(55, Math.round((a / maxDim) * 145));
+      const hPx = Math.max(45, Math.round((b / maxDim) * 110));
+      const x0 = 55;
+      const y0 = 148;
+      return `
+        <svg viewBox="0 0 260 180" class="w-full max-w-[260px] mx-auto h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Diagram Segitiga Pythagoras">
+          <polygon points="${x0},${y0} ${x0 + wPx},${y0} ${x0},${y0 - hPx}" fill="#0ea5e9" fill-opacity="0.18" stroke="#38bdf8" stroke-width="2.5" />
+          <rect x="${x0}" y="${y0 - 14}" width="14" height="14" fill="none" stroke="#fbbf24" stroke-width="1.8" />
+          <text x="${x0 + wPx / 2}" y="${y0 + 18}" fill="#38bdf8" font-size="12" font-family="JetBrains Mono, monospace" text-anchor="middle">a = ${a}</text>
+          <text x="${x0 - 10}" y="${y0 - hPx / 2 + 4}" fill="#34d399" font-size="12" font-family="JetBrains Mono, monospace" text-anchor="end">b = ${b}</text>
+          <text x="${x0 + wPx / 2 + 16}" y="${y0 - hPx / 2 - 4}" fill="#fbbf24" font-size="13" font-family="JetBrains Mono, monospace" font-weight="700">c = ${cStr}</text>
+        </svg>
+      `;
+    }
+
       return `
         <svg viewBox="0 0 260 180" class="w-full max-w-[260px] mx-auto h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Visualisasi Putaran Spindel">
           <!-- Rotating workpiece -->
@@ -1042,6 +1855,233 @@
             </div>
             <input id="simCncSlider" type="range" min="19.950" max="20.050" step="0.005" value="${actual}" class="w-full" />
             <p id="cncHintOut" class="mt-2.5 text-xs font-medium text-slate-300">${statusMsg}</p>
+          </div>
+        `;
+      }
+
+      if (mod.simType === 'shape2d') {
+        const t = state.sim.shape2dType;
+        const a = state.sim.s2dA;
+        const b = state.sim.s2dB;
+        const h = state.sim.s2dH;
+        const calc2D = () => {
+          if (t === 'persegi') return { title: 'Persegi (正方形)', luas: `${a} × ${a} = ${a * a} cm²`, kel: `4 × ${a} = ${4 * a} cm`, l1: 'Sisi (s)', showB: false, showH: false };
+          if (t === 'persegi_panjang') return { title: 'Persegi Panjang (長方形)', luas: `${a} × ${b} = ${a * b} cm²`, kel: `2 × (${a} + ${b}) = ${2 * (a + b)} cm`, l1: 'Panjang (p)', l2: 'Lebar (l)', showB: true, showH: false };
+          if (t === 'segitiga') return { title: 'Segitiga (三角形)', luas: `(${a} × ${h}) ÷ 2 = ${formatId((a * h) / 2, 1)} cm²`, kel: 'Jumlah 3 sisinya', l1: 'Alas (a)', showB: false, showH: true };
+          if (t === 'trapesium') return { title: 'Trapesium (台形)', luas: `((${b} + ${a}) × ${h}) ÷ 2 = ${formatId(((a + b) * h) / 2, 1)} cm²`, kel: 'Jumlah 4 sisinya', l1: 'Bawah (b)', l2: 'Atas (a)', showB: true, showH: true };
+          return { title: 'Lingkaran (円)', luas: `3,14 × ${a} × ${a} = ${formatId(3.14 * a * a, 2)} cm²`, kel: `3,14 × ${a * 2} = ${formatId(3.14 * a * 2, 2)} cm`, l1: 'Jari-jari (r)', showB: false, showH: false };
+        };
+        const info = calc2D();
+        const tabs = [
+          { id: 'lingkaran', lbl: 'Lingkaran' },
+          { id: 'persegi', lbl: 'Persegi' },
+          { id: 'persegi_panjang', lbl: 'P. Panjang' },
+          { id: 'segitiga', lbl: 'Segitiga' },
+          { id: 'trapesium', lbl: 'Trapesium' }
+        ];
+        return `
+          <div class="rounded-2xl border border-cyan-500/30 bg-slate-900 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h4 class="text-sm font-bold text-cyan-300">🎛️ Simulator Bangun Datar (Pilih Bentuk &amp; Geser)</h4>
+            </div>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              ${tabs.map((tb) => `<button type="button" data-s2d-type="${tb.id}" class="s2d-tab rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${t === tb.id ? 'border-cyan-400 bg-cyan-500/20 text-cyan-200' : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-slate-200'}">${tb.lbl}</button>`).join('')}
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4 items-center">
+              <div id="s2dSvgWrap">${renderShape2DSVG(t, a, b, h)}</div>
+              <div class="space-y-3">
+                <div>
+                  <div class="flex justify-between text-xs mb-1"><span class="text-slate-300">${info.l1}</span><span id="s2dAVal" class="font-mono text-sky-300 font-bold">${a} cm</span></div>
+                  <input id="simS2dA" type="range" min="2" max="20" step="1" value="${a}" class="w-full" />
+                </div>
+                ${info.showB ? `
+                  <div>
+                    <div class="flex justify-between text-xs mb-1"><span class="text-slate-300">${info.l2}</span><span id="s2dBVal" class="font-mono text-emerald-300 font-bold">${b} cm</span></div>
+                    <input id="simS2dB" type="range" min="2" max="20" step="1" value="${b}" class="w-full" />
+                  </div>` : ''}
+                ${info.showH ? `
+                  <div>
+                    <div class="flex justify-between text-xs mb-1"><span class="text-slate-300">Tinggi (t)</span><span id="s2dHVal" class="font-mono text-amber-300 font-bold">${h} cm</span></div>
+                    <input id="simS2dH" type="range" min="2" max="20" step="1" value="${h}" class="w-full" />
+                  </div>` : ''}
+                <div class="rounded-xl bg-slate-950 border border-slate-800 p-3 font-mono text-xs space-y-1.5">
+                  <div><span class="text-slate-400">Luas:</span> <span id="s2dLuasOut" class="text-emerald-300 font-bold">${info.luas}</span></div>
+                  <div><span class="text-slate-400">Keliling:</span> <span id="s2dKelOut" class="text-sky-300 font-bold">${info.kel}</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (mod.simType === 'shape3d') {
+        const t = state.sim.shape3dType;
+        const a = state.sim.s3dA;
+        const b = state.sim.s3dB;
+        const h = state.sim.s3dH;
+        const calc3D = () => {
+          if (t === 'kubus') return { vol: `${a}×${a}×${a} = ${a * a * a} cm³`, lp: `6×${a}×${a} = ${6 * a * a} cm²`, l1: 'Sisi (s)', showB: false, showH: false };
+          if (t === 'balok') return { vol: `${a}×${b}×${h} = ${a * b * h} cm³`, lp: `2×(${a * b}+${a * h}+${b * h}) = ${2 * (a * b + a * h + b * h)} cm²`, l1: 'Panjang (p)', showB: true, showH: true };
+          if (t === 'tabung') return { vol: `3,14×${a}²×${h} = ${formatId(3.14 * a * a * h, 1)} cm³`, lp: `Alas×Tinggi (lurus)`, l1: 'Jari-jari (r)', showB: false, showH: true };
+          if (t === 'kerucut') return { vol: `(3,14×${a}²×${h}) ÷ 3 = ${formatId((3.14 * a * a * h) / 3, 1)} cm³`, lp: `Tabung ÷ 3 (lancip!)`, l1: 'Jari-jari (r)', showB: false, showH: true };
+          return { vol: `(4/3)×3,14×${a}³ = ${formatId((4 / 3) * 3.14 * a * a * a, 1)} cm³`, lp: `4×3,14×${a}² = ${formatId(4 * 3.14 * a * a, 1)} cm²`, l1: 'Jari-jari (r)', showB: false, showH: false };
+        };
+        const info = calc3D();
+        const tabs = [
+          { id: 'kubus', lbl: 'Kubus' },
+          { id: 'balok', lbl: 'Balok' },
+          { id: 'tabung', lbl: 'Tabung' },
+          { id: 'kerucut', lbl: 'Kerucut' },
+          { id: 'bola', lbl: 'Bola' }
+        ];
+        return `
+          <div class="rounded-2xl border border-rose-500/30 bg-slate-900 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h4 class="text-sm font-bold text-rose-300">🎛️ Simulator Bangun Ruang 3D (Volume &amp; Luas Permukaan)</h4>
+            </div>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              ${tabs.map((tb) => `<button type="button" data-s3d-type="${tb.id}" class="s3d-tab rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${t === tb.id ? 'border-rose-400 bg-rose-500/20 text-rose-200' : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-slate-200'}">${tb.lbl}</button>`).join('')}
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4 items-center">
+              <div id="s3dSvgWrap">${renderShape3DSVG(t, a, b, h)}</div>
+              <div class="space-y-3">
+                <div>
+                  <div class="flex justify-between text-xs mb-1"><span class="text-slate-300">${info.l1}</span><span id="s3dAVal" class="font-mono text-sky-300 font-bold">${a} cm</span></div>
+                  <input id="simS3dA" type="range" min="2" max="15" step="1" value="${a}" class="w-full" />
+                </div>
+                ${info.showB ? `
+                  <div>
+                    <div class="flex justify-between text-xs mb-1"><span class="text-slate-300">Lebar (l)</span><span id="s3dBVal" class="font-mono text-emerald-300 font-bold">${b} cm</span></div>
+                    <input id="simS3dB" type="range" min="2" max="15" step="1" value="${b}" class="w-full" />
+                  </div>` : ''}
+                ${info.showH ? `
+                  <div>
+                    <div class="flex justify-between text-xs mb-1"><span class="text-slate-300">Tinggi (t)</span><span id="s3dHVal" class="font-mono text-amber-300 font-bold">${h} cm</span></div>
+                    <input id="simS3dH" type="range" min="2" max="15" step="1" value="${h}" class="w-full" />
+                  </div>` : ''}
+                <div class="rounded-xl bg-slate-950 border border-slate-800 p-3 font-mono text-xs space-y-1.5">
+                  <div><span class="text-slate-400">Volume:</span> <span id="s3dVolOut" class="text-emerald-300 font-bold">${info.vol}</span></div>
+                  <div><span class="text-slate-400">Permukaan / Pola:</span> <span id="s3dLpOut" class="text-amber-300 font-bold">${info.lp}</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (mod.simType === 'pythagoras') {
+        const a = state.sim.pythA;
+        const b = state.sim.pythB;
+        const sqSum = a * a + b * b;
+        const c = Math.sqrt(sqSum);
+        const cStr = Number.isInteger(c) ? String(c) : formatId(c, 2);
+        return `
+          <div class="rounded-2xl border border-amber-500/30 bg-slate-900 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h4 class="text-sm font-bold text-amber-300">🎛️ Simulator Pythagoras &amp; Pasangan Emas</h4>
+              <div class="flex gap-1.5">
+                <button type="button" data-pyth="3,4" class="pyth-preset rounded-lg border border-slate-700 bg-slate-800 px-2 py-0.5 text-xs text-amber-200 hover:border-amber-400">3-4-5</button>
+                <button type="button" data-pyth="6,8" class="pyth-preset rounded-lg border border-slate-700 bg-slate-800 px-2 py-0.5 text-xs text-amber-200 hover:border-amber-400">6-8-10</button>
+                <button type="button" data-pyth="5,12" class="pyth-preset rounded-lg border border-slate-700 bg-slate-800 px-2 py-0.5 text-xs text-amber-200 hover:border-amber-400">5-12-13</button>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4 items-center">
+              <div id="pythSvgWrap">${renderPythagorasSVG(a, b)}</div>
+              <div class="space-y-3">
+                <div>
+                  <div class="flex justify-between text-xs mb-1"><span class="text-slate-300">Sisi Alas (a)</span><span id="pythAVal" class="font-mono text-sky-300 font-bold">${a}</span></div>
+                  <input id="simPythA" type="range" min="1" max="15" step="1" value="${a}" class="w-full" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1"><span class="text-slate-300">Sisi Tegak (b)</span><span id="pythBVal" class="font-mono text-emerald-300 font-bold">${b}</span></div>
+                  <input id="simPythB" type="range" min="1" max="15" step="1" value="${b}" class="w-full" />
+                </div>
+                <div id="pythCalcBox" class="rounded-xl bg-slate-950 border border-slate-800 p-3 font-mono text-xs text-slate-300 space-y-1">
+                  <div>c² = ${a}² + ${b}² = ${a * a} + ${b * b} = <span class="text-white">${sqSum}</span></div>
+                  <div>c = √${sqSum} = <span class="text-amber-300 font-bold">${cStr}</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (mod.simType === 'qc7') {
+        const t = state.sim.qc7Tab;
+        const tabs = [
+          { id: 'pareto', lbl: 'パレート図', desc: 'Batang urut terbanyak + garis 累積比率 (%). Dipakai menentukan prioritas perbaikan masalah.' },
+          { id: 'fishbone', lbl: '特性要因図', desc: 'Diagram tulang ikan (魚の骨) memakai 4M (Man, Machine, Material, Method) untuk menggali akar penyebab.' },
+          { id: 'histogram', lbl: 'ヒストグラム', desc: 'Grafik batang distribusi data untuk melihat sebaran (ばらつき) terhadap batas spesifikasi.' },
+          { id: 'control', lbl: '管理図', desc: 'Grafik garis berdasarkan waktu (時系列) dengan 上限管理線 & 下限管理線 untuk mendeteksi anomali dini.' },
+          { id: 'scatter', lbl: '散布図', desc: 'Plot titik X-Y untuk mengecek hubungan korelasi (相関関係) antara 2 variabel berbeda.' },
+          { id: 'checksheet', lbl: 'チェックシート', desc: 'Tabel tally siap pakai untuk mengumpulkan dan merapikan data jenis/jumlah NG dengan cepat.' }
+        ];
+        const activeInfo = tabs.find((x) => x.id === t) || tabs[0];
+        return `
+          <div class="rounded-2xl border border-teal-500/30 bg-slate-900 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h4 class="text-sm font-bold text-teal-300">🎛️ Penjelajah Visual QC7つ道具 (Klik Tiap Diagram)</h4>
+            </div>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              ${tabs.map((tb) => `<button type="button" data-qc7-tab="${tb.id}" class="qc7-tab rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${t === tb.id ? 'border-teal-400 bg-teal-500/20 text-teal-200' : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-slate-200'}">${tb.lbl}</button>`).join('')}
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4 items-center">
+              <div>${renderQC7SVG(t)}</div>
+              <div class="rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-2">
+                <div class="text-sm font-bold text-teal-300">${activeInfo.lbl}</div>
+                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${activeInfo.desc}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (mod.simType === 'seizu_basic') {
+        const t = state.sim.seizuTab;
+        const tabs = [
+          { id: 'lines', lbl: 'Jenis Garis (表7-1)', desc: '外形線 (tebal) = bentuk terlihat; 寸法線 (tipis) = ukuran; 隠れ線 (putus) = tersembunyi; 中心線 (titik-garis) = sumbu; 想像線 (2 titik-garis) = referensi.' },
+          { id: 'third_angle', lbl: '第三角法 (図7-1/7-2)', desc: 'Standar JIS Jepang! Pandangan dari kanan ditaruh di kanan, pandangan dari atas ditaruh di atas. Hafalkan simbol lingkarannya di sebelah KIRI.' },
+          { id: 'scale', lbl: '尺度 / Skala', desc: 'Angka depan = ukuran di gambar. 1:1 = 現尺 (asli), 2:1 = 倍尺 (2× lebih besar), 1:2 = 縮尺 (½ lebih kecil).' }
+        ];
+        const activeInfo = tabs.find((x) => x.id === t) || tabs[0];
+        return `
+          <div class="rounded-2xl border border-indigo-500/30 bg-slate-900 p-4 sm:p-5">
+            <h4 class="text-sm font-bold text-indigo-300 mb-3">🎛️ Penjelajah Visual 製図 Dasar (Klik Tab)</h4>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              ${tabs.map((tb) => `<button type="button" data-seizu-tab="${tb.id}" class="seizu-tab rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${t === tb.id ? 'border-indigo-400 bg-indigo-500/20 text-indigo-200' : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-slate-200'}">${tb.lbl}</button>`).join('')}
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4 items-center">
+              <div>${renderSeizuBasicSVG(t)}</div>
+              <div class="rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-2">
+                <div class="text-sm font-bold text-indigo-300">${activeInfo.lbl}</div>
+                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${activeInfo.desc}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (mod.simType === 'seizu_symbols') {
+        const t = state.sim.symTab;
+        const tabs = [
+          { id: 'dim', lbl: 'Simbol Ukuran & Ra', desc: 'φ = Diameter, R = Jari-jari, t = Tebal pelat, ↧ = Kedalaman lubang. Satuan mm tidak ditulis. Ra 3.1 berarti kekasaran rata-rata maksimal 3,1 μm.' },
+          { id: 'geo', lbl: '幾何公差 (図7-13)', desc: 'Kotak 3 kolom berurutan: [Simbol] → [Nilai mm] → [Datum A]. Contoh "// | 0.1 | A" artinya sejajar dalam batas 0,1 mm terhadap bidang acuan A.' },
+          { id: 'weld', lbl: '溶接記号 (図7-20)', desc: 'Aturan jebakan ujian! Simbol di BAWAH garis dasar = las sisi panah. Simbol di ATAS garis dasar = las sisi SEBALIKNYA (矢の反対側).' }
+        ];
+        const activeInfo = tabs.find((x) => x.id === t) || tabs[0];
+        return `
+          <div class="rounded-2xl border border-sky-500/30 bg-slate-900 p-4 sm:p-5">
+            <h4 class="text-sm font-bold text-sky-300 mb-3">🎛️ Penjelajah Simbol Gambar Kerja (Klik Tab)</h4>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              ${tabs.map((tb) => `<button type="button" data-sym-tab="${tb.id}" class="sym-tab rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${t === tb.id ? 'border-sky-400 bg-sky-500/20 text-sky-200' : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-slate-200'}">${tb.lbl}</button>`).join('')}
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4 items-center">
+              <div>${renderSeizuSymbolsSVG(t)}</div>
+              <div class="rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-2">
+                <div class="text-sm font-bold text-sky-300">${activeInfo.lbl}</div>
+                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${activeInfo.desc}</p>
+              </div>
+            </div>
           </div>
         `;
       }
@@ -1259,7 +2299,7 @@
           <div class="rounded-2xl border ${passed ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-amber-500/40 bg-amber-500/10'} p-6 text-center">
             <div class="text-4xl mb-2">${passed ? '🏆' : '💪'}</div>
             <h3 class="text-xl font-extrabold text-white">
-              ${passed ? (isLastModule ? 'Selamat! Semua 6 Modul Seimitsu Tuntas!' : `Modul ${mod.num} Dikuasai!`) : 'Hampir Tuntas — Ayo Ulangi Sebentar'}
+              ${passed ? (isLastModule ? 'Selamat! Semua 12 Modul Matematika, Bentuk &amp; Diagram Tuntas!' : `Modul ${mod.num} Dikuasai!`) : 'Hampir Tuntas — Ayo Ulangi Sebentar'}
             </h3>
             <p class="mt-1.5 text-sm text-slate-300">
               Skor kamu: <span class="font-mono font-bold text-white">${d.correctCount} / ${total}</span> benar.
@@ -1571,6 +2611,126 @@
         simDmSlider.addEventListener('input', updateCutting);
         simNSlider.addEventListener('input', updateCutting);
       }
+
+      // Module 7: 2D Shapes simulator listeners
+      document.querySelectorAll('.s2d-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.sim.shape2dType = btn.getAttribute('data-s2d-type');
+          renderAll();
+        });
+      });
+      const simS2dA = document.getElementById('simS2dA');
+      if (simS2dA) {
+        const updateS2d = () => {
+          state.sim.s2dA = Number(simS2dA.value);
+          const elB = document.getElementById('simS2dB');
+          const elH = document.getElementById('simS2dH');
+          if (elB) state.sim.s2dB = Number(elB.value);
+          if (elH) state.sim.s2dH = Number(elH.value);
+          const { shape2dType: t, s2dA: a, s2dB: b, s2dH: h } = state.sim;
+          document.getElementById('s2dAVal').textContent = `${a} cm`;
+          if (document.getElementById('s2dBVal')) document.getElementById('s2dBVal').textContent = `${b} cm`;
+          if (document.getElementById('s2dHVal')) document.getElementById('s2dHVal').textContent = `${h} cm`;
+          document.getElementById('s2dSvgWrap').innerHTML = renderShape2DSVG(t, a, b, h);
+          let luas = '', kel = '';
+          if (t === 'persegi') { luas = `${a} × ${a} = ${a * a} cm²`; kel = `4 × ${a} = ${4 * a} cm`; }
+          else if (t === 'persegi_panjang') { luas = `${a} × ${b} = ${a * b} cm²`; kel = `2 × (${a} + ${b}) = ${2 * (a + b)} cm`; }
+          else if (t === 'segitiga') { luas = `(${a} × ${h}) ÷ 2 = ${formatId((a * h) / 2, 1)} cm²`; kel = 'Jumlah 3 sisinya'; }
+          else if (t === 'trapesium') { luas = `((${b} + ${a}) × ${h}) ÷ 2 = ${formatId(((a + b) * h) / 2, 1)} cm²`; kel = 'Jumlah 4 sisinya'; }
+          else { luas = `3,14 × ${a} × ${a} = ${formatId(3.14 * a * a, 2)} cm²`; kel = `3,14 × ${a * 2} = ${formatId(3.14 * a * 2, 2)} cm`; }
+          document.getElementById('s2dLuasOut').textContent = luas;
+          document.getElementById('s2dKelOut').textContent = kel;
+        };
+        simS2dA.addEventListener('input', updateS2d);
+        if (document.getElementById('simS2dB')) document.getElementById('simS2dB').addEventListener('input', updateS2d);
+        if (document.getElementById('simS2dH')) document.getElementById('simS2dH').addEventListener('input', updateS2d);
+      }
+
+      // Module 8: 3D Solids simulator listeners
+      document.querySelectorAll('.s3d-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.sim.shape3dType = btn.getAttribute('data-s3d-type');
+          renderAll();
+        });
+      });
+      const simS3dA = document.getElementById('simS3dA');
+      if (simS3dA) {
+        const updateS3d = () => {
+          state.sim.s3dA = Number(simS3dA.value);
+          const elB = document.getElementById('simS3dB');
+          const elH = document.getElementById('simS3dH');
+          if (elB) state.sim.s3dB = Number(elB.value);
+          if (elH) state.sim.s3dH = Number(elH.value);
+          const { shape3dType: t, s3dA: a, s3dB: b, s3dH: h } = state.sim;
+          document.getElementById('s3dAVal').textContent = `${a} cm`;
+          if (document.getElementById('s3dBVal')) document.getElementById('s3dBVal').textContent = `${b} cm`;
+          if (document.getElementById('s3dHVal')) document.getElementById('s3dHVal').textContent = `${h} cm`;
+          document.getElementById('s3dSvgWrap').innerHTML = renderShape3DSVG(t, a, b, h);
+          let vol = '', lp = '';
+          if (t === 'kubus') { vol = `${a}×${a}×${a} = ${a * a * a} cm³`; lp = `6×${a}×${a} = ${6 * a * a} cm²`; }
+          else if (t === 'balok') { vol = `${a}×${b}×${h} = ${a * b * h} cm³`; lp = `2×(${a * b}+${a * h}+${b * h}) = ${2 * (a * b + a * h + b * h)} cm²`; }
+          else if (t === 'tabung') { vol = `3,14×${a}²×${h} = ${formatId(3.14 * a * a * h, 1)} cm³`; lp = 'Alas×Tinggi (lurus)'; }
+          else if (t === 'kerucut') { vol = `(3,14×${a}²×${h}) ÷ 3 = ${formatId((3.14 * a * a * h) / 3, 1)} cm³`; lp = 'Tabung ÷ 3 (lancip!)'; }
+          else { vol = `(4/3)×3,14×${a}³ = ${formatId((4 / 3) * 3.14 * a * a * a, 1)} cm³`; lp = `4×3,14×${a}² = ${formatId(4 * 3.14 * a * a, 1)} cm²`; }
+          document.getElementById('s3dVolOut').textContent = vol;
+          document.getElementById('s3dLpOut').textContent = lp;
+        };
+        simS3dA.addEventListener('input', updateS3d);
+        if (document.getElementById('simS3dB')) document.getElementById('simS3dB').addEventListener('input', updateS3d);
+        if (document.getElementById('simS3dH')) document.getElementById('simS3dH').addEventListener('input', updateS3d);
+      }
+
+      // Module 9: Pythagoras simulator listeners
+      const simPythA = document.getElementById('simPythA');
+      const simPythB = document.getElementById('simPythB');
+      if (simPythA && simPythB) {
+        const updatePyth = () => {
+          const a = Number(simPythA.value);
+          const b = Number(simPythB.value);
+          state.sim.pythA = a;
+          state.sim.pythB = b;
+          const sqSum = a * a + b * b;
+          const c = Math.sqrt(sqSum);
+          const cStr = Number.isInteger(c) ? String(c) : formatId(c, 2);
+          document.getElementById('pythAVal').textContent = String(a);
+          document.getElementById('pythBVal').textContent = String(b);
+          document.getElementById('pythSvgWrap').innerHTML = renderPythagorasSVG(a, b);
+          document.getElementById('pythCalcBox').innerHTML = `
+            <div>c² = ${a}² + ${b}² = ${a * a} + ${b * b} = <span class="text-white">${sqSum}</span></div>
+            <div>c = √${sqSum} = <span class="text-amber-300 font-bold">${cStr}</span></div>
+          `;
+        };
+        simPythA.addEventListener('input', updatePyth);
+        simPythB.addEventListener('input', updatePyth);
+        document.querySelectorAll('.pyth-preset').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const [pa, pb] = btn.getAttribute('data-pyth').split(',').map(Number);
+            simPythA.value = pa;
+            simPythB.value = pb;
+            updatePyth();
+          });
+        });
+      }
+
+      // Modules 10, 11, 12 diagram explorer tab listeners
+      document.querySelectorAll('.qc7-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.sim.qc7Tab = btn.getAttribute('data-qc7-tab');
+          renderAll();
+        });
+      });
+      document.querySelectorAll('.seizu-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.sim.seizuTab = btn.getAttribute('data-seizu-tab');
+          renderAll();
+        });
+      });
+      document.querySelectorAll('.sym-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.sim.symTab = btn.getAttribute('data-sym-tab');
+          renderAll();
+        });
+      });
     }
 
     // =========================================================================
