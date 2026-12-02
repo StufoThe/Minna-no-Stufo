@@ -90,7 +90,7 @@
             Seimitsu Math Mastery
           </h1>
           <p class="truncate text-xs text-slate-400">
-            Jalur Tunggal 12 Modul • Matematika, Bentuk &amp; Diagram <ruby>機械金属加工<rt>きかいきんぞくかこう</rt></ruby>
+            Jalur Tunggal 15 Modul (M0–M14) • Sangu Nol, Matematika, Bentuk &amp; Diagram <ruby>機械金属加工<rt>きかいきんぞくかこう</rt></ruby>
           </p>
         </div>
       </div>
@@ -111,10 +111,10 @@
     <div class="border-t border-slate-800/70 bg-slate-900/50">
       <div class="mx-auto max-w-4xl px-4 py-2.5">
         <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
-          <span id="trackProgressLabel" class="font-medium text-slate-300">Progres Jalur: 0 / 12 Modul Selesai</span>
+          <span id="trackProgressLabel" class="font-medium text-slate-300">Progres Jalur: 0 / 15 Modul Selesai</span>
           <span id="trackPercent" class="font-mono text-sky-400 font-semibold">0%</span>
         </div>
-        <div id="moduleRail" class="grid grid-cols-4 sm:grid-cols-6 gap-1.5"></div>
+        <div id="moduleRail" class="grid grid-cols-3 sm:grid-cols-5 gap-1.5"></div>
       </div>
     </div>
   </header>
@@ -125,7 +125,7 @@
     <section class="mb-5 rounded-2xl border border-slate-800 bg-slate-900/80 p-4 sm:p-5">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <span id="moduleBadge" class="inline-flex items-center gap-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 px-3 py-0.5 text-xs font-semibold text-sky-300">
-          Modul 1 dari 6
+          Modul 0 (Sangu Dasar) • 1 dari 15
         </span>
         <span id="moduleJpTag" class="text-xs text-slate-400 font-medium"></span>
       </div>
@@ -162,6 +162,17 @@
         </div>
 
         <div class="grid gap-3 sm:grid-cols-2">
+          <div class="rounded-xl border border-emerald-500/30 bg-slate-950/70 p-3.5 sm:col-span-2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-1">0. Sangu Dasar Nol Matematika (Wajib Kuasai Dulu!)</div>
+            <div class="font-mono text-xs text-slate-200 grid sm:grid-cols-2 gap-x-4 gap-y-1">
+              <div>Pangkat 2 (²): 5² = 5×5 = 25 (BUKAN 5×2!)</div>
+              <div>Pangkat 3 (³): 5³ = 5×5×5 = 125 (BUKAN 5×3!)</div>
+              <div>Satuan: m = garis | m² = luas lantai | m³ = isi air</div>
+              <div>Akar (√): √25 = 5 karena 5×5 = 25</div>
+              <div>Koma: 0,5 = 0,50 (besar) | 0,05 (kecil banget!)</div>
+              <div>Urutan: (Kurung) → Pangkat → × ÷ → + −</div>
+            </div>
+          </div>
           <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
             <div class="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-1">1. Konversi Mikron</div>
             <div class="font-mono text-xs text-slate-200 space-y-1">
@@ -237,6 +248,17 @@
               <div>溶接: Bawah garis=sisi panah | Atas=sebaliknya</div>
             </div>
           </div>
+          <div class="rounded-xl border border-amber-500/25 bg-slate-950/70 p-3.5 sm:col-span-2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-1">9. Diagram Keselamatan, Listrik &amp; Alat Ukur (Bab 2, 3, 6, 9, 10)</div>
+            <div class="font-mono text-xs text-slate-200 grid sm:grid-cols-2 gap-x-4 gap-y-1">
+              <div>ハインリッヒ: 1 Besar : 29 Kecil : 300 ヒヤリ・ハット</div>
+              <div>QCDS: Fondasi = 安全 | Atas = 品質 | Tengah = C &amp; D</div>
+              <div>PDCA: Plan(計画) → Do(実行) → Check(評価) → Act(改善)</div>
+              <div>Listrik: V = I × R | 電流計(A)=直列 | 電圧計(V)=並列</div>
+              <div>ダイヤルゲージ: 比較測定 (bukan 直接) | プランジャ平行</div>
+              <div>限界ゲージ: 通り側 masuk + 止り側 berhenti = 合格!</div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -251,7 +273,7 @@
   <!-- Reset Progress Confirmation Modal -->
   <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
     <div class="w-full max-w-sm rounded-2xl border border-slate-700 bg-slate-900 p-5 shadow-2xl">
-      <h3 class="text-base font-bold text-white">Ulangi Progres dari Modul 1?</h3>
+      <h3 class="text-base font-bold text-white">Ulangi Progres dari Modul 0 (Sangu Dasar)?</h3>
       <p class="mt-1.5 text-sm text-slate-400">Semua centang modul selesai akan dikosongkan supaya kamu bisa mengulang jalur dari awal.</p>
       <div class="mt-5 flex justify-end gap-2">
         <button id="btnCancelReset" type="button" class="rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-700">Batal</button>
@@ -265,6 +287,94 @@
     // 1. CURRICULUM DATA (6 SEQUENTIAL MODULES — EXPLAIN FIRST, THEN PRACTICE)
     // =========================================================================
     const MODULES = [
+      {
+        id: 'sangu_dasar',
+        num: 0,
+        shortTitle: 'Sangu Dasar',
+        title: 'Sangu Nol Matematika: Pangkat (², ³), Satuan, Akar & Urutan Hitung',
+        subtitle: 'Fondasi paling dasar sebelum mulai M1–M14! Cocok untuk yang merasa 0 atau minus matematika agar tidak bingung lagi soal m², m³, pangkat, koma, dan akar.',
+        jpTag: '<ruby>基礎数学<rt>きそすうがく</rt></ruby> (Sangu Dasar Wajib)',
+        analogyTitle: 'Tenang! Matematika Pabrik Cuma Butuh 5 Sangu Dasar Ini',
+        analogyBody: 'Banyak orang merasa "gak bakat matematika" bukan karena otaknya kurang, tapi karena belum pernah dijelaskan arti simbol kecil seperti <strong>²</strong>, <strong>³</strong>, <strong>√</strong>, dan <strong>0,05</strong> dengan bahasa sehari-hari! Di modul 0 ini kita bereskan semua sangu dasar itu dalam 5 menit: <strong>5²</strong> bukan 5×2 tapi <strong>5×5</strong>; <strong>m² (persegi)</strong> artinya luas ubin lantai, sedangkan <strong>m³ (kubik)</strong> artinya isi air dalam kotak; <strong>√25</strong> artinya cari angka kembar yang kalau dikali jadi 25 (yaitu 5); dan dalam hitungan, <strong>kurung, pangkat, dan kali/bagi SELALU dikerjakan lebih dulu</strong> sebelum tambah/kurang!',
+        rules: [
+          { label: 'Pangkat 2 (²) & Pangkat 3 (³)', formula: 'a² = a × a (2 kali)  •  a³ = a × a × a (3 kali)', example: '4² = 4×4 = 16 (BUKAN 8!) | 2³ = 2×2×2 = 8' },
+          { label: 'Satuan m vs m² vs m³ & Akar (√)', formula: 'm = panjang tali | m² = luas ubin | m³ = isi air | √ = kebalikan ²', example: '√36 = 6 (karena 6×6 = 36)' },
+          { label: 'Koma (0,5 vs 0,05) & Urutan Hitung', formula: '0,5 = 0,50 (10× lebih besar dari 0,05)  •  Urutan: ( ) → ²³ → × ÷ → + −', example: '2 + 3 × 4 = 2 + 12 = 14 (BUKAN 20!)' }
+        ],
+        vocab: [
+          { jp: '<ruby>二乗<rt>にじょう</rt></ruby> (²) / <ruby>三乗<rt>さんじょう</rt></ruby> (³)', id: 'Pangkat 2 (kuadrat) / Pangkat 3 (kubik)' },
+          { jp: '<ruby>平方<rt>へいほう</rt></ruby> (m²) / <ruby>立方<rt>りっぽう</rt></ruby> (m³)', id: 'Meter persegi (luas) / Meter kubik (volume)' },
+          { jp: '<ruby>平方根<rt>へいほうこん</rt></ruby> (√) / <ruby>小数<rt>しょうすう</rt></ruby>', id: 'Akar kuadrat (√) / Angka koma (desimal)' }
+        ],
+        simType: 'basic_math',
+        examples: [
+          {
+            question: 'Berapakah hasil dari <strong>5²</strong>, dan apa bedanya <strong>cm²</strong> dengan <strong>cm³</strong>?',
+            steps: [
+              'Angka kecil <strong>²</strong> di atas artinya angka itu <strong>dikali dirinya sendiri 2 kali</strong> → <strong>5 × 5 = 25</strong> (AWAS: jangan dikali 2!).',
+              'Satuan <strong>cm² (sentimeter persegi)</strong> dipakai untuk <strong>LUAS</strong> (permukaan datar seperti kertas/lantai).',
+              'Satuan <strong>cm³ (sentimeter kubik)</strong> dipakai untuk <strong>VOLUME</strong> (isi 3D seperti air di dalam kotak/tabung).'
+            ],
+            answer: '5² = 25  |  cm² = Luas, cm³ = Volume (Isi)'
+          },
+          {
+            question: 'Hitung hasil yang benar dari <strong>2 + 3 × 4</strong> dan <strong>√49</strong>!',
+            steps: [
+              'Pada <strong>2 + 3 × 4</strong>, perkalian (×) SELALU lebih kuat dari tambah (+). Jadi hitung <strong>3 × 4 = 12</strong> dulu!',
+              'Baru tambahkan 2 → <strong>2 + 12 = 14</strong> (bukan 5 × 4 = 20!).',
+              'Pada <strong>√49</strong>, tanya: "angka berapa yang kalau dikali dirinya sendiri jadi 49?" → <strong>7 × 7 = 49</strong>, jadi <strong>√49 = 7</strong>!'
+            ],
+            answer: '2 + 3 × 4 = 14  |  √49 = 7'
+          }
+        ],
+        drills: [
+          {
+            q: 'Berapakah hasil dari <strong>6²</strong> (enam pangkat dua)?',
+            svgType: 'basic_math',
+            svgVal: 'power',
+            hint: 'Ingat! Pangkat 2 artinya dikali dirinya sendiri (6 × 6), BUKAN 6 × 2!',
+            options: ['12', '36', '62', '18'],
+            correct: 1,
+            explain: 'Tepat! <strong>6² = 6 × 6 = 36</strong>. Jangan pernah tertipu mengalikan dengan angka 2-nya.'
+          },
+          {
+            q: 'Kamu menghitung <strong>isi / volume</strong> sebuah kotak logam (panjang × lebar × tinggi). Satuan mana yang benar?',
+            svgType: 'basic_math',
+            svgVal: 'units',
+            hint: 'Ada 3 arah (panjang, lebar, tinggi) → pakai angka kecil 3 (kubik)!',
+            options: ['cm (polos)', 'cm² (persegi)', 'cm³ (kubik)', 'μm'],
+            correct: 2,
+            explain: 'Benar! <strong>cm³ (kubik / 立方)</strong> selalu dipakai untuk <strong>volume / isi 3D</strong>, sedangkan cm² untuk luas.'
+          },
+          {
+            q: 'Berapakah hasil dari <strong>√64</strong> (akar kuadrat dari 64)?',
+            svgType: 'basic_math',
+            svgVal: 'root',
+            hint: 'Cari angka kembar yang kalau dikali dirinya sendiri hasilnya 64!',
+            options: ['6', '7', '8', '32'],
+            correct: 2,
+            explain: 'Mantap! Karena <strong>8 × 8 = 64</strong>, maka <strong>√64 = 8</strong>.'
+          },
+          {
+            q: 'Di gambar kerja ada dua angka: <strong>0,5 mm</strong> dan <strong>0,05 mm</strong>. Mana yang LEBIH BESAR?',
+            svgType: 'basic_math',
+            svgVal: 'decimal',
+            hint: 'Samakan jumlah angka di belakang koma: 0,5 = 0,50 (50 sen) vs 0,05 (5 sen)!',
+            options: ['0,5 mm lebih besar (sama dengan 0,50)', '0,05 mm lebih besar karena angkanya lebih panjang', 'Sama besar', 'Tidak bisa dibandingkan'],
+            correct: 0,
+            explain: 'Betul! <strong>0,5 = 0,50</strong> (setengah mm = 500 μm), sedangkan <strong>0,05</strong> hanya 50 μm — jadi 0,5 jauh lebih besar (10× lipat)!'
+          },
+          {
+            q: 'Berapakah hasil yang BENAR dari <strong>10 + 5 × 2</strong>?',
+            svgType: 'basic_math',
+            svgVal: 'order',
+            hint: 'Ingat urutan hitung: Kali (×) dikerjakan DULU sebelum Tambah (+)!',
+            options: ['30', '20', '25', '17'],
+            correct: 1,
+            explain: 'Keren! Hitung <strong>5 × 2 = 10</strong> dulu, baru <strong>10 + 10 = 20</strong> (bukan 15 × 2 = 30!).'
+          }
+        ]
+      },
       {
         id: 'mikron',
         num: 1,
@@ -935,6 +1045,8 @@
           },
           {
             q: '「<ruby>上限管理線<rt>じょうげんかんりせん</rt></ruby>、<ruby>下限管理線<rt>かげんかんりせん</rt></ruby>を<ruby>設定<rt>せってい</rt></ruby>し、<ruby>異常<rt>いじょう</rt></ruby>を<ruby>早期<rt>そうき</rt></ruby>に<ruby>発見<rt>はっけん</rt></ruby>する<ruby>時系列<rt>じけいれつ</rt></ruby>グラフ」adalah:',
+            svgType: 'qc7',
+            svgVal: 'control',
             hint: 'Ada garis batas atas (上限) dan batas bawah (下限) untuk memantau proses stabil atau tidak.',
             options: ['散布図', 'ヒストグラム', '管理図 (かんりず)', '円グラフ'],
             correct: 2,
@@ -942,6 +1054,8 @@
           },
           {
             q: '[Soal Buku 練習問題 3-2 ①] 「2つの<ruby>異<rt>こと</rt></ruby>なる<ruby>変数<rt>へんすう</rt></ruby>の<ruby>関係<rt>かんけい</rt></ruby>を、<ruby>分<rt>わ</rt></ruby>かりやすく<ruby>見<rt>み</rt></ruby>せる」adalah:',
+            svgType: 'qc7',
+            svgVal: 'scatter',
             hint: '2 variabel berbeda di sumbu vertikal & horizontal untuk cek korelasi (相関).',
             options: ['散布図 (さんぷず)', 'パレート図', 'チェックシート', '特性要因図'],
             correct: 0,
@@ -997,6 +1111,8 @@
           },
           {
             q: '[Soal Buku 練習問題 7-1 ①] 「<ruby>尺度<rt>しゃくど</rt></ruby>の 2:1 とは、<ruby>実物<rt>じつぶつ</rt></ruby>を<ruby>半分<rt>はんぶん</rt></ruby>の<ruby>大<rt>おお</rt></ruby>きさで<ruby>作図<rt>さくず</rt></ruby>することである。」',
+            svgType: 'seizu_basic',
+            svgVal: 'scale',
             hint: 'Angka depan = gambar. 2:1 berarti 2× lebih besar (倍尺).',
             options: ['A — Benar (正しい)', 'B — Salah (間違っている)'],
             correct: 1,
@@ -1004,6 +1120,8 @@
           },
           {
             q: '[Soal Buku 練習問題 7-2 ①] 「<ruby>日本<rt>にほん</rt></ruby>の<ruby>機械製図<rt>きかいせいず</rt></ruby>は<ruby>第一角法<rt>だいいちかくほう</rt></ruby>で<ruby>描<rt>か</rt></ruby>く。」',
+            svgType: 'seizu_basic',
+            svgVal: 'third',
             hint: 'Perhatikan angkanya: 第一 (1) atau 第三 (3)?',
             options: ['A — Benar (正しい)', 'B — Salah (間違っている)'],
             correct: 1,
@@ -1080,10 +1198,171 @@
           },
           {
             q: '[Soal Buku 練習問題 7-5 ①] 「<ruby>平面度<rt>へいめんど</rt></ruby>は<ruby>幾何公差<rt>きかこうさ</rt></ruby>の<ruby>一種<rt>いっしゅ</rt></ruby>である。」<br><span class="text-xs text-slate-400">(Kerataan / 平面度 adalah salah satu jenis toleransi geometris.)</span>',
+            svgType: 'seizu_symbols',
+            svgVal: 'geo',
             hint: 'Cek 表7-3: 平面度 (▱) ada di baris ke-2 tabel 幾何公差!',
             options: ['A — Benar (正しい)', 'B — Salah (間違っている)'],
             correct: 0,
             explain: '<strong>A (Benar)</strong>. 平面度 (▱) adalah salah satu simbol 幾何公差 (toleransi geometris).'
+          }
+        ]
+      },
+      {
+        id: 'diagram_qcds_pdca',
+        num: 13,
+        shortTitle: 'QCDS・PDCA',
+        title: 'Diagram Keselamatan, QCDS, PDCA & Rangkaian Listrik',
+        subtitle: 'Kuasai 4 diagram inti Bab 2, 3 & 10 (Hukum Heinrich 1:29:300, Piramida QCDS, Siklus PDCA, dan Hukum Ohm) + soal resmi Jepang.',
+        jpTag: '第2・3・10章 ハインリッヒ・QCDS・PDCA・<ruby>電気回路<rt>でんきかいろ</rt></ruby>',
+        analogyTitle: '4 Diagram Wajib Hafal di Pabrik Jepang (Cukup Lihat Bentuknya!)',
+        analogyBody: 'Selain QC 7 Tools dan gambar teknik, buku resmi 機械金属加工 memuat 4 diagram super sering keluar di ujian: (1) <strong>ハインリッヒの<ruby>法則<rt>ほうそく</rt></ruby></strong> (piramida <strong>1</strong> kecelakaan besar : <strong>29</strong> kecelakaan kecil : <strong>300</strong> <ruby>ヒヤリ・ハット<rt></rt></ruby>/nyaris celaka). (2) <strong>QCDS</strong> (fondasi paling bawah adalah <strong><ruby>安全<rt>あんぜん</rt></ruby>/Safety</strong>, di atasnya Cost &amp; Delivery, puncaknya Quality/<ruby>品質<rt>ひんしつ</rt></ruby>). (3) <strong>PDCAサイクル</strong> (roda berputar terus: <strong>P</strong>lan→<strong>D</strong>o→<strong>C</strong>heck→<strong>A</strong>ct). (4) <strong><ruby>電流計<rt>でんりゅうけい</rt></ruby>・<ruby>電圧計<rt>でんあつけい</rt></ruby> &amp; オームの<ruby>法則<rt>ほうそく</rt></ruby></strong>: Amperemeter (A) dipasang <strong><ruby>直列<rt>ちょくれつ</rt></ruby> (seri)</strong>, Voltmeter (V) dipasang <strong><ruby>並列<rt>へいれつ</rt></ruby> (paralel)</strong>, dengan rumus <strong>V = I × R</strong>.',
+        rules: [
+          { label: 'ハインリッヒの法則 (p.17)', formula: '1 重大事故 : 29 小さな事故 : 300 ヒヤリ・ハット', example: 'Banyak nyaris celaka → kecelakaan besar!' },
+          { label: 'QCDS & PDCA (図3-1, 図3-2)', formula: 'Fondasi QCDS = 安全 (Safety)  •  PDCA = 計画→実行→評価→改善', example: 'Putar PDCA berulang-ulang (何度も回す)' },
+          { label: 'Listrik & Hukum Ohm (図10-1)', formula: 'V = I × R  •  電流計(A) = 直列 (Seri)  |  電圧計(V) = 並列 (Paralel)', example: 'V=電圧, I=電流, R=抵抗' }
+        ],
+        vocab: [
+          { jp: 'ヒヤリ・ハット / <ruby>重大事故<rt>じゅうだいじこ</rt></ruby>', id: 'Kejadian nyaris celaka / Kecelakaan berat' },
+          { jp: '<ruby>品質<rt>ひんしつ</rt></ruby>・<ruby>納期<rt>のうき</rt></ruby>・<ruby>安全<rt>あんぜん</rt></ruby>', id: 'Kualitas (Q) • Tenggat kirim (D) • Keselamatan (S)' },
+          { jp: '<ruby>直列<rt>ちょくれつ</rt></ruby> / <ruby>並列<rt>へいれつ</rt></ruby> / <ruby>抵抗<rt>ていこう</rt></ruby>', id: 'Rangkaian seri / Paralel / Hambatan (R)' }
+        ],
+        simType: 'mgmt_elec',
+        examples: [
+          {
+            question: 'Soal Resmi Buku (練習問題 8-1 ② — A Benar / B Salah): 「<strong><ruby>小<rt>ちい</rt></ruby>さな<ruby>事故<rt>じこ</rt></ruby>や『ヒヤリ・ハット』が<ruby>多<rt>おお</rt></ruby>く<ruby>発生<rt>はっせい</rt></ruby>すると、<ruby>重大事故<rt>じゅうだいじこ</rt></ruby>や<ruby>重大災害<rt>じゅうだいさいがい</rt></ruby>の<ruby>発生<rt>はっせい</rt></ruby>につながる<ruby>法則<rt>ほうそく</rt></ruby>をハインリッヒの<ruby>法則<rt>ほうそく</rt></ruby>という。</strong>」<br><span class="text-xs text-slate-400">(Arti: Hukum bahwa banyaknya kecelakaan kecil dan nyaris celaka akan memicu kecelakaan berat disebut Hukum Heinrich.)</span>',
+            steps: [
+              'Cek piramida 1 : 29 : 300 — di balik 1 kecelakaan berat ada 29 kecelakaan kecil dan 300 ヒヤリ・ハット.',
+              'Artinya kalimat ini 100% sesuai buku halaman 17 &amp; 101 → <strong>A (Benar)</strong>.'
+            ],
+            answer: 'A (Benar — 1 : 29 : 300)'
+          },
+          {
+            question: 'Soal Resmi Buku (練習問題 10-1 — A Benar / B Salah): 「<strong>オームの<ruby>法則<rt>ほうそく</rt></ruby> (V = I × R) では、R は<ruby>抵抗<rt>ていこう</rt></ruby>、V は<ruby>電圧<rt>でんあつ</rt></ruby>、I は<ruby>電流<rt>でんりゅう</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>す。</strong>」<br><span class="text-xs text-slate-400">(Arti: Dalam Hukum Ohm V=I×R, R=hambatan, V=tegangan, I=arus listrik.)</span>',
+            steps: [
+              'Cocokkan hurufnya satu per satu: <strong>V</strong> = Volt = <ruby>電圧<rt>でんあつ</rt></ruby>, <strong>I</strong> = Arus = <ruby>電流<rt>でんりゅう</rt></ruby>, <strong>R</strong> = Resistor = <ruby>抵抗<rt>ていこう</rt></ruby>.',
+              'Semua cocok tepat → <strong>A (Benar)</strong>.'
+            ],
+            answer: 'A (Benar — V=電圧, I=電流, R=抵抗)'
+          }
+        ],
+        drills: [
+          {
+            q: '[Soal Buku 練習問題 8-1 ②] 「<ruby>小<rt>ちい</rt></ruby>さな<ruby>事故<rt>じこ</rt></ruby>や『ヒヤリ・ハット』が<ruby>多<rt>おお</rt></ruby>く<ruby>発生<rt>はっせい</rt></ruby>すると、<ruby>重大事故<rt>じゅうだいじこ</rt></ruby>につながる<ruby>法則<rt>ほうそく</rt></ruby>をハインリッヒの<ruby>法則<rt>ほうそく</rt></ruby>という。」',
+            svgType: 'mgmt_elec',
+            svgVal: 'heinrich',
+            hint: 'Lihat piramida 1 : 29 : 300 di atas! Cocok dengan definisi ハインリッヒの法則?',
+            options: ['A — Benar (正しい)', 'B — Salah (間違っている)'],
+            correct: 0,
+            explain: '<strong>A (Benar)</strong>. Hukum Heinrich (1 : 29 : 300) menegaskan bahwa mengurangi ヒヤリ・ハット mencegah kecelakaan besar.'
+          },
+          {
+            q: '[Soal Buku 練習問題 8-7 ②] 「お<ruby>客様<rt>きゃくさま</rt></ruby>に<ruby>喜<rt>よろこ</rt></ruby>んでいただく<ruby>製品<rt>せいひん</rt></ruby>をつくるために、PDCAサイクルを<ruby>何度<rt>なんど</rt></ruby>も<ruby>回<rt>まわ</rt></ruby>すことが<ruby>大切<rt>たいせつ</rt></ruby>である。」<br><span class="text-xs text-slate-400">(Untuk membuat produk yang memuaskan pelanggan, penting memutar siklus PDCA berulang kali.)</span>',
+            svgType: 'mgmt_elec',
+            svgVal: 'pdca',
+            hint: 'PDCA adalah siklus perbaikan berkelanjutan (計画→実行→評価→改善).',
+            options: ['A — Benar (正しい)', 'B — Salah (間違っている)'],
+            correct: 0,
+            explain: '<strong>A (Benar)</strong>. Memutar PDCA berulang kali terus meningkatkan kualitas (品質向上).'
+          },
+          {
+            q: '[Soal Buku 練習問題 10-1] 「オームの<ruby>法則<rt>ほうそく</rt></ruby> (V = I × R) では、R は<ruby>抵抗<rt>ていこう</rt></ruby>、V は<ruby>電圧<rt>でんあつ</rt></ruby>、I は<ruby>電流<rt>でんりゅう</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>す。」',
+            svgType: 'mgmt_elec',
+            svgVal: 'circuit',
+            hint: 'Ingat: V=Volt(電圧), I=Arus(電流), R=Resistor(抵抗).',
+            options: ['A — Benar (正しい)', 'B — Salah (間違っている)'],
+            correct: 0,
+            explain: '<strong>A (Benar)</strong>. V = <ruby>電圧<rt>でんあつ</rt></ruby> (Volt), I = <ruby>電流<rt>でんりゅう</rt></ruby> (Ampere), R = <ruby>抵抗<rt>ていこう</rt></ruby> (Ohm).'
+          },
+          {
+            q: '[Baca Diagram 図10-1] Berdasarkan diagram rangkaian di bawah, pernyataan mana yang BENAR tentang cara memasang <ruby>電流計<rt>でんりゅうけい</rt></ruby> (A) dan <ruby>電圧計<rt>でんあつけい</rt></ruby> (V)?',
+            svgType: 'mgmt_elec',
+            svgVal: 'circuit',
+            hint: 'Lihat posisi huruf A (satu jalur / 直列) dan huruf V (bercabang mengapit beban / 並列).',
+            options: [
+              '電流計 (A) dipasang 直列 (seri), 電圧計 (V) dipasang 並列 (paralel)',
+              '電流計 (A) dipasang 並列 (paralel), 電圧計 (V) dipasang 直列 (seri)',
+              'Keduanya wajib dipasang 直列 (seri)',
+              'Keduanya wajib dipasang 並列 (paralel)'
+            ],
+            correct: 0,
+            explain: 'Tepat! Sesuai 図10-1 halaman 136: <strong>電流計 (A) = 直列 (seri)</strong> dan <strong>電圧計 (V) = 並列 (paralel)</strong>.'
+          }
+        ]
+      },
+      {
+        id: 'diagram_gauge_mesin',
+        num: 14,
+        shortTitle: 'Gauge & Mesin',
+        title: 'Diagram Alat Ukur (ダイヤル・限界ゲージ), Mesin & Rambu',
+        subtitle: 'Kuasai diagram Bab 6, 9 & 2 (Dial Gauge, Limit Gauge GO/NO-GO, Bubut/Frais/Bor, dan Rambu Keselamatan) + soal resmi buku.',
+        jpTag: '第6・9・2章 ダイヤルゲージ・<ruby>限界<rt>げんかい</rt></ruby>ゲージ・<ruby>工作機械<rt>こうさくきかい</rt></ruby>',
+        analogyTitle: 'Trik Anti-Jebakan Soal Alat Ukur & Mesin di Buku 機械金属加工',
+        analogyBody: 'Di Bab 6 &amp; 9 ada 4 jebakan paling terkenal di soal A/B Jepang: (1) <strong>ダイヤルゲージ</strong> adalah <strong><ruby>比較測定<rt>ひかくそくてい</rt></ruby> (ukur banding)</strong>, BUKAN 直接測定! Plungernya wajib <strong><ruby>平行<rt>へいこう</rt></ruby> (sejajar)</strong> arah ukur. (2) <strong><ruby>限界ゲージ<rt>げんかい</rt></ruby> (GO/NO-GO)</strong>: barang LULUS (<ruby>合格<rt>ごうかく</rt></ruby>) hanya jika <strong><ruby>通り側<rt>とおりがわ</rt></ruby> (GO) MASUK dan <ruby>止り側<rt>とまりがわ</rt></ruby> (NO-GO) BERHENTI</strong> — kalau cuma 通り側 masuk, BELUM tentu lulus! (3) <strong><ruby>旋盤<rt>せんばん</rt></ruby> (Bubut)</strong> = benda kerja yang berputar; <strong>フライス<ruby>盤<rt>ばん</rt></ruby> (Frais)</strong> = pisau yang berputar; <strong>ボール<ruby>盤<rt>ばん</rt></ruby> (Bor)</strong> = <strong>DILARANG pakai sarung tangan (<ruby>手袋禁止<rt>てぶくろきんし</rt></ruby>)</strong> karena bisa terlilit!',
+        rules: [
+          { label: 'ダイヤルゲージ (図6-4〜6-6)', formula: '比較測定 (bukan 直接) • プランジャ平行 • シリンダゲージ = リングゲージ基準', example: 'てこ式 = ブロックゲージ基準' },
+          { label: '限界ゲージ (図6-7, 図6-8)', formula: '通り側 (GO) masuk + 止り側 (NO-GO) berhenti = 合格!', example: 'プラグ=外径測定面 | リング=内径測定面' },
+          { label: '工作機械 (図9-1〜9-4)', formula: '旋盤 = 工作物回転 | フライス盤 = 工具回転 | ボール盤 = 手袋禁止!', example: 'Jebakan ujian: ボール盤 dilarang sarung tangan' }
+        ],
+        vocab: [
+          { jp: '<ruby>比較測定<rt>ひかくそくてい</rt></ruby> / <ruby>平行<rt>へいこう</rt></ruby>', id: 'Pengukuran perbandingan / Sejajar' },
+          { jp: '<ruby>通り側<rt>とおりがわ</rt></ruby> / <ruby>止り側<rt>とまりがわ</rt></ruby>', id: 'Sisi GO (harus masuk) / Sisi NO-GO (harus berhenti)' },
+          { jp: '<ruby>旋盤<rt>せんばん</rt></ruby> / フライス<ruby>盤<rt>ばん</rt></ruby> / ボール<ruby>盤<rt>ばん</rt></ruby>', id: 'Mesin Bubut / Mesin Frais / Mesin Bor' }
+        ],
+        simType: 'gauge_machine',
+        examples: [
+          {
+            question: 'Soal Resmi Buku (練習問題 6-4 ① — A Benar / B Salah): 「<strong>ダイヤルゲージは<ruby>直接測定<rt>ちょくせつそくてい</rt></ruby>をする<ruby>測定器<rt>そくていき</rt></ruby>に<ruby>分類<rt>ぶんるい</rt></ruby>できる。</strong>」<br><span class="text-xs text-slate-400">(Arti: Dial gauge dapat diklasifikasikan sebagai alat ukur langsung.)</span>',
+            steps: [
+              'Ingat fungsi dial gauge (図6-4, p.72): ia membandingkan selisih tinggi terhadap ブロックゲージ (gauge block).',
+              'Jadi dial gauge adalah <strong><ruby>比較測定<rt>ひかくそくてい</rt></ruby> (ukur banding)</strong>, BUKAN 直接測定 → <strong>B (Salah)</strong>.'
+            ],
+            answer: 'B (Salah — Dial gauge adalah 比較測定)'
+          },
+          {
+            question: 'Soal Resmi Buku (練習問題 6-6 ② — A Benar / B Salah): 「<strong><ruby>限界ゲージ<rt>げんかい</rt></ruby>の<ruby>通り側<rt>とおりがわ</rt></ruby>が<ruby>通<rt>とお</rt></ruby>れば、<ruby>必<rt>かなら</rt></ruby>ず<ruby>合格<rt>ごうかく</rt></ruby>と<ruby>判定<rt>はんてい</rt></ruby>できる。</strong>」<br><span class="text-xs text-slate-400">(Arti: Jika sisi GO / 通り側 pada limit gauge bisa masuk, pasti dapat dinyatakan lulus.)</span>',
+            steps: [
+              'Bayangkan lubang yang terlalu kebesaran — sisi GO (通り側) pasti masuk, TAPI sisi NO-GO (止り側) juga ikut masuk (NG!).',
+              'Syarat lulus harus KEDUANYA terpenuhi: 通り側 masuk DAN 止り側 berhenti → <strong>B (Salah)</strong>.'
+            ],
+            answer: 'B (Salah — 止り側 juga harus dicek berhenti!)'
+          }
+        ],
+        drills: [
+          {
+            q: '[Soal Buku 練習問題 6-4 ①] 「ダイヤルゲージは<ruby>直接測定<rt>ちょくせつそくてい</rt></ruby>をする<ruby>測定器<rt>そくていき</rt></ruby>に<ruby>分類<rt>ぶんるい</rt></ruby>できる。」',
+            svgType: 'gauge_machine',
+            svgVal: 'dial',
+            hint: 'Dial gauge membandingkan selisih dari ブロックゲージ, jadi disebut 比較測定!',
+            options: ['A — Benar (正しい)', 'B — Salah (間違っている)'],
+            correct: 1,
+            explain: '<strong>B (Salah)</strong>. Dial gauge adalah alat <strong>比較測定 (ukur banding)</strong>, bukan 直接測定.'
+          },
+          {
+            q: '[Soal Buku 練習問題 6-6 ②] 「<ruby>限界ゲージ<rt>げんかい</rt></ruby>の<ruby>通り側<rt>とおりがわ</rt></ruby>が<ruby>通<rt>とお</rt></ruby>れば、<ruby>必<rt>かなら</rt></ruby>ず<ruby>合格<rt>ごうかく</rt></ruby>と<ruby>判定<rt>はんてい</rt></ruby>できる。」',
+            svgType: 'gauge_machine',
+            svgVal: 'limit',
+            hint: 'Cek dua syarat 合格 pada diagram: 通り側 masuk DAN 止り側 berhenti!',
+            options: ['A — Benar (正しい)', 'B — Salah (間違っている)'],
+            correct: 1,
+            explain: '<strong>B (Salah)</strong>. Wajib cek kedua sisi: <strong>通り側 masuk DAN 止り側 berhenti</strong> barulah 合格.'
+          },
+          {
+            q: '[Soal Buku 練習問題 9-4 ①] 「<ruby>旋盤<rt>せんばん</rt></ruby>は<ruby>工作物<rt>こうさくぶつ</rt></ruby>を<ruby>回転<rt>かいてん</rt></ruby>させて<ruby>削<rt>けず</rt></ruby>る<ruby>機械<rt>きかい</rt></ruby>である。」<br><span class="text-xs text-slate-400">(Mesin bubut / 旋盤 adalah mesin yang menyayat dengan memutar benda kerja.)</span>',
+            svgType: 'gauge_machine',
+            svgVal: 'machines',
+            hint: 'Lihat diagram mesin: di 旋盤, benda kerja (工作物) yang berputar, sedangkan pisau diam menggeser.',
+            options: ['A — Benar (正しい)', 'B — Salah (間違っている)'],
+            correct: 0,
+            explain: '<strong>A (Benar)</strong>. 旋盤 (bubut) memutar benda kerja (工作物), sedangkan フライス盤 (frais) memutar pisau (工具).'
+          },
+          {
+            q: '[Soal Buku 練習問題 8-2 ③] 「ボール<ruby>盤<rt>ばん</rt></ruby>を<ruby>使<rt>つか</rt></ruby>うときは<ruby>手袋<rt>てぶくろ</rt></ruby>を<ruby>着用<rt>ちゃくよう</rt></ruby>する。」<br><span class="text-xs text-slate-400">(Saat menggunakan mesin bor / ボール盤, kita memakai sarung tangan.)</span>',
+            svgType: 'gauge_machine',
+            svgVal: 'signs',
+            hint: 'Bahaya terlilit mata bor yang berputar cepat (<ruby>巻き込まれ<rt>まきこまれ</rt></ruby>)!',
+            options: ['A — Benar (正しい)', 'B — Salah (間違っている)'],
+            correct: 1,
+            explain: '<strong>B (Salah)</strong>. Saat mengoperasikan ボール盤 (mesin bor), <strong>DILARANG memakai sarung tangan</strong> karena sangat berbahaya bisa terlilit (<ruby>巻き込まれ<rt>まきこまれ</rt></ruby>).'
           }
         ]
       }
@@ -1126,7 +1405,12 @@
         pythB: 4,
         qc7Tab: 'pareto',
         seizuTab: 'lines',
-        symTab: 'dim'
+        symTab: 'dim',
+        mgmtTab: 'heinrich',
+        gmTab: 'dial',
+        basicTab: 'power',
+        basicN: 4,
+        basicRoot: 25
       }
     };
 
@@ -1308,6 +1592,27 @@
       // Visual spin duration inversely proportional to n (clamped for smooth animation)
       const dur = Math.max(0.25, Math.min(4.0, 900 / Math.max(100, n))).toFixed(2);
       const radius = Math.max(22, Math.min(58, (dm / 120) * 58));
+      return `
+        <svg viewBox="0 0 260 180" class="w-full max-w-[260px] mx-auto h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Visualisasi Putaran Spindel">
+          <!-- Rotating workpiece -->
+          <g class="chuck-spin" style="animation-duration: ${dur}s;">
+            <circle cx="90" cy="90" r="${radius}" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5" />
+            <line x1="90" y1="${90 - radius}" x2="90" y2="${90 + radius}" stroke="#38bdf8" stroke-width="1.2" opacity="0.5" />
+            <line x1="${90 - radius}" y1="90" x2="${90 + radius}" y2="90" stroke="#38bdf8" stroke-width="1.2" opacity="0.5" />
+            <circle cx="90" cy="90" r="6" fill="#38bdf8" />
+            <circle cx="${90 + radius - 6}" cy="90" r="3.5" fill="#fbbf24" />
+          </g>
+          <!-- Cutting Tool Tip -->
+          <polygon points="${90 + radius + 4},90 ${90 + radius + 28},78 ${90 + radius + 28},102" fill="#f59e0b" />
+          <rect x="${90 + radius + 28}" y="82" width="44" height="16" rx="2" fill="#475569" />
+          <!-- Labels -->
+          <text x="90" y="166" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="middle">Dm = ${dm} mm</text>
+          <text x="195" y="55" fill="#fbbf24" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="middle">Pisau</text>
+          <text x="195" y="128" fill="#38bdf8" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="middle">${n} min⁻¹</text>
+        </svg>
+      `;
+    }
+
     function renderShape2DSVG(type, a, b, h) {
       let inner = '';
       if (type === 'persegi') {
@@ -1648,23 +1953,284 @@
       `;
     }
 
+    function renderMgmtElecSVG(tab) {
+      if (tab === 'qcds') {
+        return `
+          <svg viewBox="0 0 380 185" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Diagram Struktur QCDS">
+            <text x="190" y="22" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">図3-1 QCDS の構造 (Struktur QCDS)</text>
+            <rect x="105" y="34" width="170" height="36" rx="8" fill="#0ea5e9" fill-opacity="0.22" stroke="#38bdf8" stroke-width="2" />
+            <text x="190" y="57" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">Q: 品質 (Quality / Kualitas)</text>
+            <rect x="42" y="80" width="140" height="36" rx="8" fill="#f59e0b" fill-opacity="0.2" stroke="#fbbf24" stroke-width="1.8" />
+            <text x="112" y="103" fill="#fde68a" font-size="11.5" font-weight="700" text-anchor="middle">C: コスト (Cost)</text>
+            <rect x="198" y="80" width="140" height="36" rx="8" fill="#8b5cf6" fill-opacity="0.2" stroke="#a78bfa" stroke-width="1.8" />
+            <text x="268" y="103" fill="#ddd6fe" font-size="11.5" font-weight="700" text-anchor="middle">D: 納期 (Delivery)</text>
+            <rect x="26" y="128" width="328" height="40" rx="8" fill="#10b981" fill-opacity="0.24" stroke="#34d399" stroke-width="2.2" />
+            <text x="190" y="153" fill="#6ee7b7" font-size="12.5" font-weight="700" text-anchor="middle">S: 安全 (Safety) — Fondasi Paling Bawah!</text>
+          </svg>
+        `;
+      }
+      if (tab === 'pdca') {
+        return `
+          <svg viewBox="0 0 380 185" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Diagram Siklus PDCA">
+            <text x="190" y="20" fill="#34d399" font-size="11" font-weight="700" text-anchor="middle">図3-2 PDCA サイクル (Diputar Berulang)</text>
+            <circle cx="190" cy="102" r="56" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="5,4" />
+            <rect x="135" y="30" width="110" height="30" rx="8" fill="#0ea5e9" fill-opacity="0.25" stroke="#38bdf8" stroke-width="1.8" />
+            <text x="190" y="49" fill="#e0f2fe" font-size="11" font-weight="700" text-anchor="middle">P: PLAN (計画)</text>
+            <rect x="256" y="87" width="106" height="30" rx="8" fill="#10b981" fill-opacity="0.25" stroke="#34d399" stroke-width="1.8" />
+            <text x="309" y="106" fill="#d1fae5" font-size="11" font-weight="700" text-anchor="middle">D: DO (実行)</text>
+            <rect x="135" y="144" width="110" height="30" rx="8" fill="#f59e0b" fill-opacity="0.25" stroke="#fbbf24" stroke-width="1.8" />
+            <text x="190" y="163" fill="#fef3c7" font-size="11" font-weight="700" text-anchor="middle">C: CHECK (評価)</text>
+            <rect x="18" y="87" width="106" height="30" rx="8" fill="#f43f5e" fill-opacity="0.25" stroke="#fb7185" stroke-width="1.8" />
+            <text x="71" y="106" fill="#ffe4e6" font-size="11" font-weight="700" text-anchor="middle">A: ACT (改善)</text>
+            <text x="190" y="106" fill="#94a3b8" font-size="10.5" font-weight="700" text-anchor="middle">P→D→C→A</text>
+          </svg>
+        `;
+      }
+      if (tab === 'circuit') {
+        return `
+          <svg viewBox="0 0 380 185" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Diagram Rangkaian Listrik dan Hukum Ohm">
+            <text x="190" y="20" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="middle">図10-1 電流計(直列)・電圧計(並列) &amp; V = I × R</text>
+            <!-- Main loop -->
+            <rect x="52" y="48" width="276" height="92" rx="4" fill="none" stroke="#94a3b8" stroke-width="2" />
+            <!-- Power source on left -->
+            <rect x="34" y="76" width="36" height="36" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8" />
+            <text x="52" y="98" fill="#38bdf8" font-size="10" font-weight="700" text-anchor="middle">電源</text>
+            <!-- Ammeter A in series on top -->
+            <circle cx="150" cy="48" r="16" fill="#0f172a" stroke="#34d399" stroke-width="2.2" />
+            <text x="150" y="53" fill="#34d399" font-size="13" font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">A</text>
+            <text x="150" y="77" fill="#34d399" font-size="9.5" text-anchor="middle">電流計 (直列/Seri)</text>
+            <!-- Resistor R on right -->
+            <rect x="242" y="37" width="52" height="22" rx="4" fill="#1e293b" stroke="#fbbf24" stroke-width="2" />
+            <text x="268" y="52" fill="#fbbf24" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">R 抵抗</text>
+            <!-- Voltmeter V in parallel across R -->
+            <line x1="230" y1="48" x2="230" y2="96" stroke="#a78bfa" stroke-width="1.8" />
+            <line x1="306" y1="48" x2="306" y2="96" stroke="#a78bfa" stroke-width="1.8" />
+            <line x1="230" y1="96" x2="306" y2="96" stroke="#a78bfa" stroke-width="1.8" />
+            <circle cx="268" cy="96" r="15" fill="#0f172a" stroke="#a78bfa" stroke-width="2.2" />
+            <text x="268" y="101" fill="#a78bfa" font-size="13" font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">V</text>
+            <text x="268" y="126" fill="#c4b5fd" font-size="9.5" text-anchor="middle">電圧計 (並列/Paralel)</text>
+            <text x="190" y="168" fill="#e2e8f0" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">オームの法則: V (電圧) = I (電流) × R (抵抗)</text>
+          </svg>
+        `;
+      }
+      // heinrich
       return `
-        <svg viewBox="0 0 260 180" class="w-full max-w-[260px] mx-auto h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Visualisasi Putaran Spindel">
-          <!-- Rotating workpiece -->
-          <g class="chuck-spin" style="animation-duration: ${dur}s;">
-            <circle cx="90" cy="90" r="${radius}" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5" />
-            <line x1="90" y1="${90 - radius}" x2="90" y2="${90 + radius}" stroke="#38bdf8" stroke-width="1.2" opacity="0.5" />
-            <line x1="${90 - radius}" y1="90" x2="${90 + radius}" y2="90" stroke="#38bdf8" stroke-width="1.2" opacity="0.5" />
-            <circle cx="90" cy="90" r="6" fill="#38bdf8" />
-            <circle cx="${90 + radius - 6}" cy="90" r="3.5" fill="#fbbf24" />
-          </g>
-          <!-- Cutting Tool Tip -->
-          <polygon points="${90 + radius + 4},90 ${90 + radius + 28},78 ${90 + radius + 28},102" fill="#f59e0b" />
-          <rect x="${90 + radius + 28}" y="82" width="44" height="16" rx="2" fill="#475569" />
-          <!-- Labels -->
-          <text x="90" y="166" fill="#94a3b8" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="middle">Dm = ${dm} mm</text>
-          <text x="195" y="55" fill="#fbbf24" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="middle">Pisau</text>
-          <text x="195" y="128" fill="#38bdf8" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="middle">${n} min⁻¹</text>
+        <svg viewBox="0 0 380 185" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Piramida Hukum Heinrich 1:29:300">
+          <text x="190" y="20" fill="#fb7185" font-size="11" font-weight="700" text-anchor="middle">ハインリッヒの法則 (Hukum Heinrich 1 : 29 : 300)</text>
+          <polygon points="190,32 145,74 235,74" fill="#f43f5e" fill-opacity="0.35" stroke="#fb7185" stroke-width="2" />
+          <text x="190" y="65" fill="#fff" font-size="12" font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">1</text>
+          <text x="250" y="62" fill="#fda4af" font-size="10.5">1 重大事故 (Besar)</text>
+
+          <polygon points="145,74 102,118 278,118 235,74" fill="#f59e0b" fill-opacity="0.28" stroke="#fbbf24" stroke-width="2" />
+          <text x="190" y="103" fill="#fff" font-size="13" font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">29</text>
+          <text x="278" y="102" fill="#fde68a" font-size="10.5">29 小さな事故</text>
+
+          <polygon points="102,118 56,166 324,166 278,118" fill="#0ea5e9" fill-opacity="0.24" stroke="#38bdf8" stroke-width="2" />
+          <text x="190" y="148" fill="#fff" font-size="14" font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">300 ヒヤリ・ハット</text>
+        </svg>
+      `;
+    }
+
+    function renderGaugeMachineSVG(tab) {
+      if (tab === 'limit') {
+        return `
+          <svg viewBox="0 0 380 185" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Diagram Limit Gauge GO dan NO-GO">
+            <text x="190" y="22" fill="#34d399" font-size="11" font-weight="700" text-anchor="middle">図6-7 限界プラグゲージ (通り側 GO + 止り側 NO-GO)</text>
+            <!-- Gauge bar -->
+            <rect x="44" y="64" width="76" height="36" rx="4" fill="#10b981" fill-opacity="0.28" stroke="#34d399" stroke-width="2" />
+            <text x="82" y="86" fill="#6ee7b7" font-size="11" font-weight="700" text-anchor="middle">通り側 (GO)</text>
+            <rect x="120" y="72" width="140" height="20" rx="3" fill="#1e293b" stroke="#64748b" stroke-width="1.5" />
+            <text x="190" y="86" fill="#cbd5e1" font-size="10" text-anchor="middle">Pegangan (柄)</text>
+            <rect x="260" y="60" width="76" height="44" rx="4" fill="#f43f5e" fill-opacity="0.28" stroke="#fb7185" stroke-width="2" />
+            <text x="298" y="86" fill="#fda4af" font-size="11" font-weight="700" text-anchor="middle">止り側 (NO-GO)</text>
+            <!-- Rules -->
+            <text x="102" y="128" fill="#34d399" font-size="10.5" font-weight="700" text-anchor="middle">✓ HARUS MASUK</text>
+            <text x="278" y="128" fill="#fb7185" font-size="10.5" font-weight="700" text-anchor="middle">✕ HARUS BERHENTI</text>
+            <text x="190" y="160" fill="#fde68a" font-size="10.5" text-anchor="middle">Syarat 合格 (Lulus): KEDUANYA terpenuhi!</text>
+          </svg>
+        `;
+      }
+      if (tab === 'machines') {
+        return `
+          <svg viewBox="0 0 380 185" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Perbandingan Mesin Bubut Frais dan Bor">
+            <text x="190" y="20" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">第9章 Perbandingan 3 Mesin Utama (工作機械)</text>
+            <rect x="14" y="34" width="112" height="134" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6" />
+            <text x="70" y="56" fill="#38bdf8" font-size="11.5" font-weight="700" text-anchor="middle">旋盤 (Bubut)</text>
+            <circle cx="70" cy="92" r="20" fill="#0ea5e9" fill-opacity="0.2" stroke="#38bdf8" stroke-width="2" />
+            <text x="70" y="96" fill="#fff" font-size="9.5" text-anchor="middle">工作物 ↻</text>
+            <text x="70" y="132" fill="#cbd5e1" font-size="9.5" text-anchor="middle">Benda BERPUTAR</text>
+            <text x="70" y="148" fill="#94a3b8" font-size="9" text-anchor="middle">Pisau menggeser</text>
+
+            <rect x="134" y="34" width="112" height="134" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.6" />
+            <text x="190" y="56" fill="#34d399" font-size="11.5" font-weight="700" text-anchor="middle">フライス盤 (Frais)</text>
+            <polygon points="178,74 202,74 196,108 184,108" fill="#10b981" fill-opacity="0.25" stroke="#34d399" stroke-width="2" />
+            <text x="190" y="95" fill="#fff" font-size="9.5" text-anchor="middle">工具 ↻</text>
+            <text x="190" y="132" fill="#cbd5e1" font-size="9.5" text-anchor="middle">Pisau BERPUTAR</text>
+            <text x="190" y="148" fill="#94a3b8" font-size="9" text-anchor="middle">Meja bergerak</text>
+
+            <rect x="254" y="34" width="112" height="134" rx="8" fill="#0f172a" stroke="#fb7185" stroke-width="1.6" />
+            <text x="310" y="56" fill="#fb7185" font-size="11.5" font-weight="700" text-anchor="middle">ボール盤 (Bor)</text>
+            <polygon points="304,72 316,72 310,112" fill="#f43f5e" fill-opacity="0.3" stroke="#fb7185" stroke-width="2" />
+            <text x="310" y="132" fill="#fda4af" font-size="9.5" font-weight="700" text-anchor="middle">手袋着用禁止!</text>
+            <text x="310" y="148" fill="#94a3b8" font-size="9" text-anchor="middle">Awas terlilit!</text>
+          </svg>
+        `;
+      }
+      if (tab === 'signs') {
+        return `
+          <svg viewBox="0 0 380 185" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Rambu Keselamatan Pabrik Jepang">
+            <text x="190" y="20" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="middle">表2-2〜2-5 安全についての表示 (Rambu Keselamatan)</text>
+            <!-- Red prohibition -->
+            <circle cx="62" cy="84" r="28" fill="#f43f5e" fill-opacity="0.18" stroke="#f43f5e" stroke-width="4" />
+            <line x1="42" y1="64" x2="82" y2="104" stroke="#f43f5e" stroke-width="4" />
+            <text x="62" y="132" fill="#fda4af" font-size="10.5" font-weight="700" text-anchor="middle">禁止 (Larangan)</text>
+            <text x="62" y="148" fill="#94a3b8" font-size="9" text-anchor="middle">Lingkaran Merah</text>
+            <!-- Yellow caution -->
+            <polygon points="154,54 124,110 184,110" fill="#f59e0b" fill-opacity="0.22" stroke="#fbbf24" stroke-width="3.5" />
+            <text x="154" y="100" fill="#fbbf24" font-size="22" font-weight="800" text-anchor="middle">!</text>
+            <text x="154" y="132" fill="#fde68a" font-size="10.5" font-weight="700" text-anchor="middle">注意 (Peringatan)</text>
+            <text x="154" y="148" fill="#94a3b8" font-size="9" text-anchor="middle">Segitiga Kuning</text>
+            <!-- Red diamond GHS -->
+            <polygon points="242,54 270,84 242,114 214,84" fill="#f43f5e" fill-opacity="0.2" stroke="#fb7185" stroke-width="3.2" />
+            <text x="242" y="89" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">化学</text>
+            <text x="242" y="132" fill="#fda4af" font-size="10.5" font-weight="700" text-anchor="middle">有害性 (Kimia)</text>
+            <text x="242" y="148" fill="#94a3b8" font-size="9" text-anchor="middle">Belah Ketupat</text>
+            <!-- Green safe -->
+            <rect x="298" y="58" width="56" height="52" rx="6" fill="#10b981" fill-opacity="0.25" stroke="#34d399" stroke-width="3" />
+            <text x="326" y="89" fill="#6ee7b7" font-size="11" font-weight="700" text-anchor="middle">避難</text>
+            <text x="326" y="132" fill="#6ee7b7" font-size="10.5" font-weight="700" text-anchor="middle">避難 (Evakuasi)</text>
+            <text x="326" y="148" fill="#94a3b8" font-size="9" text-anchor="middle">Kotak Hijau</text>
+          </svg>
+        `;
+      }
+      // dial gauge
+      return `
+        <svg viewBox="0 0 380 185" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Diagram Dial Gauge 比較測定">
+          <text x="190" y="20" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">図6-4 ダイヤルゲージ (比較測定 — BUKAN 直接測定)</text>
+          <!-- Dial face -->
+          <circle cx="115" cy="76" r="34" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5" />
+          <line x1="115" y1="76" x2="132" y2="54" stroke="#fbbf24" stroke-width="2.5" />
+          <circle cx="115" cy="76" r="4" fill="#38bdf8" />
+          <!-- Plunger straight down -->
+          <rect x="110" y="110" width="10" height="36" fill="#94a3b8" />
+          <circle cx="115" cy="148" r="4" fill="#fbbf24" />
+          <!-- Workpiece -->
+          <rect x="70" y="152" width="90" height="20" rx="2" fill="#1e293b" stroke="#34d399" stroke-width="1.8" />
+          <text x="115" y="166" fill="#6ee7b7" font-size="9.5" text-anchor="middle">Benda Kerja</text>
+          <!-- Callouts -->
+          <rect x="180" y="42" width="184" height="122" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+          <text x="194" y="64" fill="#38bdf8" font-size="10.5" font-weight="700">1. 比較測定 (Ukur Banding)</text>
+          <text x="194" y="82" fill="#cbd5e1" font-size="10">Acuan 0 = ブロックゲージ</text>
+          <text x="194" y="106" fill="#fbbf24" font-size="10.5" font-weight="700">2. プランジャは「平行」</text>
+          <text x="194" y="124" fill="#cbd5e1" font-size="10">Batang sejajar arah ukur!</text>
+          <text x="194" y="148" fill="#34d399" font-size="9.5">シリンダゲージ = リングゲージ基準</text>
+        </svg>
+      `;
+    }
+
+    function renderBasicMathSVG(tab, nVal, rootVal) {
+      const n = Math.max(1, Math.min(10, Number(nVal) || 4));
+      const rt = Number(rootVal) || 25;
+      if (tab === 'units') {
+        return `
+          <svg viewBox="0 0 380 185" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Perbedaan Satuan m, m2, m3">
+            <text x="190" y="20" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">Beda m (Polos) vs m² (Persegi) vs m³ (Kubik)</text>
+            <!-- 1D line -->
+            <rect x="14" y="34" width="108" height="136" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+            <text x="68" y="54" fill="#38bdf8" font-size="13" font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">m / cm</text>
+            <line x1="30" y1="92" x2="106" y2="92" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" />
+            <text x="68" y="126" fill="#e2e8f0" font-size="10" font-weight="700" text-anchor="middle">1 Arah (Garis)</text>
+            <text x="68" y="144" fill="#94a3b8" font-size="9.5" text-anchor="middle">Panjang tali</text>
+            <!-- 2D square -->
+            <rect x="136" y="34" width="108" height="136" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.5" />
+            <text x="190" y="54" fill="#34d399" font-size="13" font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">m² / cm²</text>
+            <rect x="166" y="68" width="48" height="42" rx="3" fill="#10b981" fill-opacity="0.28" stroke="#34d399" stroke-width="2" />
+            <text x="190" y="126" fill="#e2e8f0" font-size="10" font-weight="700" text-anchor="middle">2 Arah (Persegi)</text>
+            <text x="190" y="144" fill="#94a3b8" font-size="9.5" text-anchor="middle">Luas ubin lantai</text>
+            <!-- 3D cube -->
+            <rect x="258" y="34" width="108" height="136" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5" />
+            <text x="312" y="54" fill="#fbbf24" font-size="13" font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">m³ / cm³</text>
+            <rect x="288" y="76" width="36" height="34" fill="#f59e0b" fill-opacity="0.25" stroke="#fbbf24" stroke-width="2" />
+            <polygon points="288,76 302,64 338,64 324,76" fill="#f59e0b" fill-opacity="0.18" stroke="#fbbf24" stroke-width="1.6" />
+            <polygon points="324,76 338,64 338,98 324,110" fill="#f59e0b" fill-opacity="0.12" stroke="#fbbf24" stroke-width="1.6" />
+            <text x="312" y="126" fill="#e2e8f0" font-size="10" font-weight="700" text-anchor="middle">3 Arah (Kubik)</text>
+            <text x="312" y="144" fill="#94a3b8" font-size="9.5" text-anchor="middle">Isi air / Volume</text>
+          </svg>
+        `;
+      }
+      if (tab === 'root') {
+        const ans = Math.round(Math.sqrt(rt));
+        return `
+          <svg viewBox="0 0 380 185" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Visualisasi Akar Kuadrat">
+            <text x="190" y="22" fill="#a78bfa" font-size="11" font-weight="700" text-anchor="middle">Akar (√) = Kebalikan dari Pangkat 2 (²)</text>
+            <rect x="34" y="42" width="120" height="72" rx="10" fill="#8b5cf6" fill-opacity="0.2" stroke="#a78bfa" stroke-width="2" />
+            <text x="94" y="86" fill="#fff" font-size="26" font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">√${rt}</text>
+            <text x="190" y="84" fill="#34d399" font-size="24" font-weight="700" text-anchor="middle">=</text>
+            <rect x="226" y="42" width="120" height="72" rx="10" fill="#10b981" fill-opacity="0.22" stroke="#34d399" stroke-width="2" />
+            <text x="286" y="86" fill="#6ee7b7" font-size="28" font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">${ans}</text>
+            <text x="190" y="144" fill="#e2e8f0" font-size="12" font-family="JetBrains Mono, monospace" text-anchor="middle">Karena ${ans} × ${ans} = ${rt} (angka kembar!)</text>
+            <text x="190" y="166" fill="#94a3b8" font-size="10" text-anchor="middle">Super sering dipakai di Pythagoras (M9)</text>
+          </svg>
+        `;
+      }
+      if (tab === 'decimal') {
+        return `
+          <svg viewBox="0 0 380 185" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Perbandingan Koma Desimal dan Minus">
+            <text x="190" y="20" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="middle">Trik Koma: Samakan Panjang Belakang Koma!</text>
+            <text x="24" y="54" fill="#38bdf8" font-size="12" font-family="JetBrains Mono, monospace" font-weight="700">0,5  = 0,50</text>
+            <rect x="128" y="40" width="220" height="20" rx="4" fill="#1e293b" stroke="#334155" />
+            <rect x="128" y="40" width="110" height="20" rx="4" fill="#0ea5e9" />
+            <text x="246" y="54" fill="#e0f2fe" font-size="10">50 bagian (BESAR!)</text>
+
+            <text x="24" y="92" fill="#fbbf24" font-size="12" font-family="JetBrains Mono, monospace" font-weight="700">0,05 = 0,05</text>
+            <rect x="128" y="78" width="220" height="20" rx="4" fill="#1e293b" stroke="#334155" />
+            <rect x="128" y="78" width="14" height="20" rx="4" fill="#f59e0b" />
+            <text x="150" y="92" fill="#fde68a" font-size="10">5 bagian saja (10× lebih kecil!)</text>
+
+            <rect x="24" y="116" width="332" height="52" rx="8" fill="#0f172a" stroke="#f43f5e" stroke-width="1.5" />
+            <text x="190" y="138" fill="#fda4af" font-size="11" font-weight="700" text-anchor="middle">Tanda Minus (−) di Pabrik = KURANG dari target</text>
+            <text x="190" y="156" fill="#cbd5e1" font-size="10.5" font-family="JetBrains Mono, monospace" text-anchor="middle">50 − 0,02 = 49,98 mm  (kurang 0,02 mm)</text>
+          </svg>
+        `;
+      }
+      if (tab === 'order') {
+        return `
+          <svg viewBox="0 0 380 185" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Urutan Hitung Matematika">
+            <text x="190" y="20" fill="#34d399" font-size="11" font-weight="700" text-anchor="middle">Tangga Urutan Hitung (Kerjakan Dari Paling Atas!)</text>
+            <rect x="44" y="32" width="292" height="28" rx="6" fill="#f43f5e" fill-opacity="0.22" stroke="#fb7185" stroke-width="1.6" />
+            <text x="190" y="50" fill="#ffe4e6" font-size="11" font-weight="700" text-anchor="middle">1. Dalam Kurung ( ... ) DULU</text>
+
+            <rect x="44" y="68" width="292" height="28" rx="6" fill="#f59e0b" fill-opacity="0.22" stroke="#fbbf24" stroke-width="1.6" />
+            <text x="190" y="86" fill="#fef3c7" font-size="11" font-weight="700" text-anchor="middle">2. Pangkat (² / ³) &amp; Akar (√)</text>
+
+            <rect x="44" y="104" width="292" height="28" rx="6" fill="#0ea5e9" fill-opacity="0.22" stroke="#38bdf8" stroke-width="1.6" />
+            <text x="190" y="122" fill="#e0f2fe" font-size="11" font-weight="700" text-anchor="middle">3. Kali (×) &amp; Bagi (÷)</text>
+
+            <rect x="44" y="140" width="292" height="28" rx="6" fill="#10b981" fill-opacity="0.22" stroke="#34d399" stroke-width="1.6" />
+            <text x="190" y="158" fill="#d1fae5" font-size="11" font-weight="700" text-anchor="middle">4. Tambah (+) &amp; Kurang (−) TERAKHIR</text>
+          </svg>
+        `;
+      }
+      // power (n^2 visual grid + n^3 formula)
+      const gridSize = 96;
+      const cell = gridSize / n;
+      let cells = '';
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          cells += `<rect x="${26 + c * cell}" y="${48 + r * cell}" width="${Math.max(2, cell - 1.5)}" height="${Math.max(2, cell - 1.5)}" rx="1.5" fill="#0ea5e9" fill-opacity="0.35" stroke="#38bdf8" stroke-width="1" />`;
+        }
+      }
+      return `
+        <svg viewBox="0 0 380 185" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800" role="img" aria-label="Visualisasi Pangkat 2 dan Pangkat 3">
+          <text x="190" y="22" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">Pangkat = Dikali Dirinya Sendiri (Bukan ×2 atau ×3!)</text>
+          ${cells}
+          <text x="74" y="164" fill="#38bdf8" font-size="11" font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">${n} × ${n} = ${n * n} kotak</text>
+          <rect x="148" y="44" width="214" height="54" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6" />
+          <text x="255" y="66" fill="#38bdf8" font-size="13" font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">${n}² = ${n} × ${n} = ${n * n}</text>
+          <text x="255" y="86" fill="#fda4af" font-size="10" text-anchor="middle">AWAS: BUKAN ${n} × 2 = ${n * 2}!</text>
+          <rect x="148" y="108" width="214" height="54" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="1.6" />
+          <text x="255" y="130" fill="#fbbf24" font-size="13" font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">${n}³ = ${n}×${n}×${n} = ${n * n * n}</text>
+          <text x="255" y="150" fill="#cbd5e1" font-size="10" text-anchor="middle">Dikali dirinya sendiri 3 kali!</text>
         </svg>
       `;
     }
@@ -1673,6 +2239,58 @@
     // 4. INTERACTIVE SIMULATOR BUILDERS (PER MODULE)
     // =========================================================================
     function buildSimulatorHTML(mod) {
+      if (mod.simType === 'basic_math') {
+        const t = state.sim.basicTab;
+        const n = state.sim.basicN;
+        const rt = state.sim.basicRoot;
+        const tabs = [
+          { id: 'power', lbl: '1. Pangkat (² & ³)', desc: 'Angka kecil di atas (² atau ³) artinya angka itu dikali dirinya sendiri sebanyak 2 atau 3 kali. Geser slider untuk lihat kotak luasnya!' },
+          { id: 'units', lbl: '2. Satuan m / m² / m³', desc: 'Polos (m/cm) = panjang garis. Persegi (m²/cm²) = luas lantai/permukaan. Kubik (m³/cm³) = isi/volume kotak 3D.' },
+          { id: 'root', lbl: '3. Akar (√)', desc: 'Simbol akar (√) adalah kebalikan dari pangkat 2: mencari angka kembar yang jika dikalikan menghasilkan angka di dalam akar.' },
+          { id: 'decimal', lbl: '4. Koma & Minus', desc: 'Supaya tidak tertipu 0,5 vs 0,05, samakan jumlah angka di belakang koma (0,50 vs 0,05). Tanda minus (−) di pabrik artinya kurang dari target.' },
+          { id: 'order', lbl: '5. Urutan Hitung', desc: 'Aturan wajib agar jawaban selalu benar: kerjakan dalam kurung ( ) dulu, lalu pangkat/akar, lalu kali/bagi (× ÷), terakhir baru tambah/kurang (+ −).' }
+        ];
+        const activeInfo = tabs.find((x) => x.id === t) || tabs[0];
+        let extraCtrl = '';
+        if (t === 'power') {
+          extraCtrl = `
+            <div class="pt-2">
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-300">Coba geser angka (n)</span>
+                <span id="basicNVal" class="font-mono text-sky-300 font-bold">n = ${n}</span>
+              </div>
+              <input id="simBasicN" type="range" min="1" max="10" step="1" value="${n}" class="w-full" />
+            </div>
+          `;
+        } else if (t === 'root') {
+          const roots = [9, 16, 25, 36, 49, 64, 81, 100, 169];
+          extraCtrl = `
+            <div class="pt-2">
+              <div class="text-xs text-slate-400 mb-1.5">Klik angka akar yang sering keluar di tes:</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${roots.map((rv) => `<button type="button" data-root-val="${rv}" class="root-preset rounded-lg border px-2 py-1 font-mono text-xs font-semibold transition ${rt === rv ? 'border-violet-400 bg-violet-500/25 text-violet-200' : 'border-slate-700 bg-slate-900 text-slate-300 hover:border-violet-400/60'}">√${rv}</button>`).join('')}
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="rounded-2xl border border-emerald-500/30 bg-slate-900 p-4 sm:p-5">
+            <h4 class="text-sm font-bold text-emerald-300 mb-3">🎛️ Simulator Sangu Nol Matematika (Klik 5 Tab Ini Satu-Satu!)</h4>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              ${tabs.map((tb) => `<button type="button" data-basic-tab="${tb.id}" class="basic-tab rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${t === tb.id ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200' : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-slate-200'}">${tb.lbl}</button>`).join('')}
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4 items-center">
+              <div id="basicSvgWrap">${renderBasicMathSVG(t, n, rt)}</div>
+              <div class="rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-2">
+                <div class="text-sm font-bold text-emerald-300">${activeInfo.lbl}</div>
+                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${activeInfo.desc}</p>
+                ${extraCtrl}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
       if (mod.simType === 'mikron') {
         const mm = state.sim.mmVal;
         const um = Math.round(mm * 1000);
@@ -2086,6 +2704,58 @@
         `;
       }
 
+      if (mod.simType === 'mgmt_elec') {
+        const t = state.sim.mgmtTab;
+        const tabs = [
+          { id: 'heinrich', lbl: 'ハインリッヒ (1:29:300)', desc: 'Di balik 1 kecelakaan berat (重大事故), terdapat 29 kecelakaan kecil dan 300 kejadian nyaris celaka (ヒヤリ・ハット). Hilangkan nyaris celaka agar kecelakaan berat tidak terjadi!' },
+          { id: 'qcds', lbl: 'QCDS の構造 (図3-1)', desc: 'Fondasi paling bawah adalah 安全 (Safety). Tanpa keselamatan kerja, Cost (コスト), Delivery (納期), dan Quality (品質) tidak bisa dicapai.' },
+          { id: 'pdca', lbl: 'PDCA サイクル (図3-2)', desc: 'Siklus perbaikan terus-menerus: PLAN (計画) → DO (実行) → CHECK (評価) → ACT (改善). Diputar berulang kali untuk menjaga kualitas produk.' },
+          { id: 'circuit', lbl: 'Listrik & V=I×R (図10-1)', desc: 'Hukum Ohm: V (電圧) = I (電流) × R (抵抗). Amperemeter 電流計 (A) dipasang SERI (直列), Voltmeter 電圧計 (V) dipasang PARALEL (並列) terhadap beban.' }
+        ];
+        const activeInfo = tabs.find((x) => x.id === t) || tabs[0];
+        return `
+          <div class="rounded-2xl border border-emerald-500/30 bg-slate-900 p-4 sm:p-5">
+            <h4 class="text-sm font-bold text-emerald-300 mb-3">🎛️ Penjelajah Diagram Keselamatan, QCDS, PDCA &amp; Listrik (Klik Tab)</h4>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              ${tabs.map((tb) => `<button type="button" data-mgmt-tab="${tb.id}" class="mgmt-tab rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${t === tb.id ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200' : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-slate-200'}">${tb.lbl}</button>`).join('')}
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4 items-center">
+              <div>${renderMgmtElecSVG(t)}</div>
+              <div class="rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-2">
+                <div class="text-sm font-bold text-emerald-300">${activeInfo.lbl}</div>
+                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${activeInfo.desc}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (mod.simType === 'gauge_machine') {
+        const t = state.sim.gmTab;
+        const tabs = [
+          { id: 'dial', lbl: 'ダイヤルゲージ (図6-4)', desc: 'Dial gauge adalah alat 比較測定 (ukur banding), BUKAN 直接測定! Plunger harus sejajar (平行) arah ukur. Acuan: Dial & てこ式 = ブロックゲージ; シリンダゲージ = リングゲージ.' },
+          { id: 'limit', lbl: '限界ゲージ (図6-7)', desc: 'Limit gauge punya 2 sisi: 通り側 (GO) harus masuk, DAN 止り側 (NO-GO) harus berhenti. Jika hanya 通り側 masuk, BELUM tentu lulus (合格)!' },
+          { id: 'machines', lbl: '工作機械 (図9-1〜9-4)', desc: '旋盤 (Bubut) memutar benda kerja (工作物); フライス盤 (Frais) memutar pisau (工具); ボール盤 (Bor) melubangi benda dan WAJIB TANPA SARUNG TANGAN (手袋禁止)!' },
+          { id: 'signs', lbl: '安全表示 (表2-2〜2-5)', desc: 'Lingkaran merah bersilang = 禁止 (Larangan), Segitiga kuning = 注意 (Peringatan), Belah ketupat merah = 有害性 (Kimia berbahaya), Hijau = 避難 (Evakuasi).' }
+        ];
+        const activeInfo = tabs.find((x) => x.id === t) || tabs[0];
+        return `
+          <div class="rounded-2xl border border-amber-500/30 bg-slate-900 p-4 sm:p-5">
+            <h4 class="text-sm font-bold text-amber-300 mb-3">🎛️ Penjelajah Diagram Alat Ukur, Mesin &amp; Rambu (Klik Tab)</h4>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              ${tabs.map((tb) => `<button type="button" data-gm-tab="${tb.id}" class="gm-tab rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${t === tb.id ? 'border-amber-400 bg-amber-500/20 text-amber-200' : 'border-slate-700 bg-slate-950 text-slate-400 hover:text-slate-200'}">${tb.lbl}</button>`).join('')}
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4 items-center">
+              <div>${renderGaugeMachineSVG(t)}</div>
+              <div class="rounded-xl bg-slate-950 border border-slate-800 p-4 space-y-2">
+                <div class="text-sm font-bold text-amber-300">${activeInfo.lbl}</div>
+                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${activeInfo.desc}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
       // Module 6: Cutting Speed
       const dm = state.sim.cutDm;
       const n = state.sim.cutN;
@@ -2160,7 +2830,7 @@
       }).join('');
 
       // 2) Active Module Header
-      document.getElementById('moduleBadge').textContent = `Modul ${mod.num} dari ${MODULES.length}`;
+      document.getElementById('moduleBadge').textContent = mod.num === 0 ? `Modul 0 (Sangu Dasar) • 1 dari ${MODULES.length}` : `Modul ${mod.num} • ${state.currentModuleIndex + 1} dari ${MODULES.length}`;
       document.getElementById('moduleJpTag').innerHTML = mod.jpTag;
       document.getElementById('moduleTitle').textContent = mod.title;
       document.getElementById('moduleSubtitle').textContent = mod.subtitle;
@@ -2299,7 +2969,7 @@
           <div class="rounded-2xl border ${passed ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-amber-500/40 bg-amber-500/10'} p-6 text-center">
             <div class="text-4xl mb-2">${passed ? '🏆' : '💪'}</div>
             <h3 class="text-xl font-extrabold text-white">
-              ${passed ? (isLastModule ? 'Selamat! Semua 12 Modul Matematika, Bentuk &amp; Diagram Tuntas!' : `Modul ${mod.num} Dikuasai!`) : 'Hampir Tuntas — Ayo Ulangi Sebentar'}
+              ${passed ? (isLastModule ? 'Selamat! Semua 15 Modul (M0 Sangu Dasar – M14 Diagram) Tuntas!' : `Modul ${mod.num} Dikuasai!`) : 'Hampir Tuntas — Ayo Ulangi Sebentar'}
             </h3>
             <p class="mt-1.5 text-sm text-slate-300">
               Skor kamu: <span class="font-mono font-bold text-white">${d.correctCount} / ${total}</span> benar.
@@ -2311,7 +2981,7 @@
               </button>
               ${passed && !isLastModule ? `
                 <button id="btnNextModule" type="button" class="w-full sm:w-auto rounded-xl bg-sky-500 px-6 py-3 text-sm font-bold text-slate-950 hover:bg-sky-400 transition">
-                  Lanjut ke Modul ${mod.num + 1}: ${MODULES[state.currentModuleIndex + 1].shortTitle} →
+                  Lanjut ke Modul ${MODULES[state.currentModuleIndex + 1].num}: ${MODULES[state.currentModuleIndex + 1].shortTitle} →
                 </button>
               ` : ''}
             </div>
@@ -2320,9 +2990,15 @@
       }
 
       const item = mod.drills[d.qIndex];
-      const svgBlock = item.svgType === 'micro'
-        ? `<div class="my-4">${renderMicrometerSVG(item.svgVal)}</div>`
-        : (item.svgType === 'vernier' ? `<div class="my-4">${renderVernierSVG(item.svgVal)}</div>` : '');
+      let svgBlock = '';
+      if (item.svgType === 'micro') svgBlock = `<div class="my-4">${renderMicrometerSVG(item.svgVal)}</div>`;
+      else if (item.svgType === 'vernier') svgBlock = `<div class="my-4">${renderVernierSVG(item.svgVal)}</div>`;
+      else if (item.svgType === 'qc7') svgBlock = `<div class="my-4 max-w-md mx-auto">${renderQC7SVG(item.svgVal)}</div>`;
+      else if (item.svgType === 'seizu_basic') svgBlock = `<div class="my-4 max-w-md mx-auto">${renderSeizuBasicSVG(item.svgVal)}</div>`;
+      else if (item.svgType === 'seizu_symbols') svgBlock = `<div class="my-4 max-w-md mx-auto">${renderSeizuSymbolsSVG(item.svgVal)}</div>`;
+      else if (item.svgType === 'mgmt_elec') svgBlock = `<div class="my-4 max-w-md mx-auto">${renderMgmtElecSVG(item.svgVal)}</div>`;
+      else if (item.svgType === 'gauge_machine') svgBlock = `<div class="my-4 max-w-md mx-auto">${renderGaugeMachineSVG(item.svgVal)}</div>`;
+      else if (item.svgType === 'basic_math') svgBlock = `<div class="my-4 max-w-md mx-auto">${renderBasicMathSVG(item.svgVal, 3, 25)}</div>`;
 
       return `
         <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
@@ -2728,6 +3404,42 @@
       document.querySelectorAll('.sym-tab').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.sim.symTab = btn.getAttribute('data-sym-tab');
+          renderAll();
+        });
+      });
+      document.querySelectorAll('.mgmt-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.sim.mgmtTab = btn.getAttribute('data-mgmt-tab');
+          renderAll();
+        });
+      });
+      document.querySelectorAll('.gm-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.sim.gmTab = btn.getAttribute('data-gm-tab');
+          renderAll();
+        });
+      });
+
+      // Module 0: Sangu Dasar simulator listeners
+      document.querySelectorAll('.basic-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.sim.basicTab = btn.getAttribute('data-basic-tab');
+          renderAll();
+        });
+      });
+      const simBasicN = document.getElementById('simBasicN');
+      if (simBasicN) {
+        simBasicN.addEventListener('input', () => {
+          state.sim.basicN = Number(simBasicN.value);
+          const nValEl = document.getElementById('basicNVal');
+          if (nValEl) nValEl.textContent = `n = ${state.sim.basicN}`;
+          const wrap = document.getElementById('basicSvgWrap');
+          if (wrap) wrap.innerHTML = renderBasicMathSVG('power', state.sim.basicN, state.sim.basicRoot);
+        });
+      }
+      document.querySelectorAll('.root-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.sim.basicRoot = Number(btn.getAttribute('data-root-val'));
           renderAll();
         });
       });
