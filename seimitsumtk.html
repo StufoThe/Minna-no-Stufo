@@ -95,11 +95,15 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="btnCheatSheet" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-sky-500/60 hover:text-sky-300 transition">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="btnJpMode" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1.5 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/25 transition" title="Ganti Mode Soal Bahasa Jepang">
+          <span>🇯🇵</span>
+          <span id="jpModeLabel">日本語+Arti</span>
+        </button>
+        <button id="btnCheatSheet" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-2.5 sm:px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-sky-500/60 hover:text-sky-300 transition">
           <span>📘</span>
-          <span class="hidden sm:inline">Rumus &amp; Info Ujian</span>
-          <span class="sm:hidden">Rumus</span>
+          <span class="hidden sm:inline">Kamus Soal &amp; Rumus</span>
+          <span class="sm:hidden">Kamus</span>
         </button>
         <button id="btnResetModal" type="button" class="inline-flex items-center rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-400 hover:border-rose-500/50 hover:text-rose-300 transition" title="Ulangi Progres">
           ↺
@@ -171,6 +175,19 @@
               <div>Akar (√): √25 = 5 karena 5×5 = 25</div>
               <div>Koma: 0,5 = 0,50 (besar) | 0,05 (kecil banget!)</div>
               <div>Urutan: (Kurung) → Pangkat → × ÷ → + −</div>
+            </div>
+          </div>
+          <div class="rounded-xl border border-sky-500/35 bg-slate-950/80 p-3.5 sm:col-span-2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1.5">🇯🇵 Dekoder Pola Kalimat Soal Ujian Jepang (Buka 95% Soal Sensei &amp; SSW!)</div>
+            <div class="font-mono text-xs text-slate-200 grid sm:grid-cols-2 gap-x-4 gap-y-1.5">
+              <div><ruby>求<rt>もと</rt></ruby>めなさい / <ruby>計算<rt>けいさん</rt></ruby>しなさい = Carilah / Hitunglah</div>
+              <div><ruby>正<rt>ただ</rt></ruby>しい / <ruby>間違<rt>まちが</rt></ruby>っている = Benar (A) / Salah (B)</div>
+              <div><ruby>以上<rt>いじょう</rt></ruby> (≥) / <ruby>以下<rt>いか</rt></ruby> (≤) / <ruby>未満<rt>みまん</rt></ruby> (&lt;) = Min / Maks / Kurang dari</div>
+              <div><ruby>面積<rt>めんせき</rt></ruby> (Luas) / <ruby>体積<rt>たいせき</rt></ruby> (Volume) / <ruby>円周<rt>えんしゅう</rt></ruby> (Keliling ○)</div>
+              <div><ruby>直径<rt>ちょっけい</rt></ruby> (Diameter d) / <ruby>半径<rt>はんけい</rt></ruby> (Jari-jari r) / <ruby>斜辺<rt>しゃへん</rt></ruby> (Sisi miring c)</div>
+              <div><ruby>底辺<rt>ていへん</rt></ruby> (Alas) / <ruby>高<rt>たか</rt></ruby>さ (Tinggi) / <ruby>一辺<rt>いっぺん</rt></ruby> (Panjang sisi)</div>
+              <div><ruby>上限<rt>じょうげん</rt></ruby> (Batas atas) / <ruby>下限<rt>かげん</rt></ruby> (Batas bawah) / <ruby>合格<rt>ごうかく</rt></ruby> (OK)</div>
+              <div><ruby>二乗<rt>にじょう</rt></ruby> (²) / <ruby>三乗<rt>さんじょう</rt></ruby> (³) / <ruby>平方根<rt>へいほうこん</rt></ruby> (√) / <ruby>半分<rt>はんぶん</rt></ruby> (÷2)</div>
             </div>
           </div>
           <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
@@ -1369,6 +1386,116 @@
     ];
 
     // =========================================================================
+    // 1B. JAPANESE EXAM QUESTION MIRROR (ALL 56 DRILLS ACROSS M0–M14)
+    // =========================================================================
+    const DRILL_JP_DATA = {
+      sangu_dasar: [
+        { qJp: '<strong>6²</strong>（6の<ruby>二乗<rt>にじょう</rt></ruby>）を<ruby>計算<rt>けいさん</rt></ruby>しなさい。', kw: '二乗 (にじょう) = pangkat 2 | 計算しなさい = hitunglah' },
+        { qJp: '<ruby>金属<rt>きんぞく</rt></ruby>の<ruby>箱<rt>はこ</rt></ruby>の<ruby>体積<rt>たいせき</rt></ruby>（たて×よこ×<ruby>高<rt>たか</rt></ruby>さ）を<ruby>表<rt>あらわ</rt></ruby>す<ruby>単位<rt>たんい</rt></ruby>はどれですか。', kw: '体積 (たいせき) = volume/isi | 単位 (たんい) = satuan' },
+        { qJp: '<strong>√64</strong>（64の<ruby>平方根<rt>へいほうこん</rt></ruby>）はいくつですか。', kw: '平方根 (へいほうこん) = akar kuadrat (√) | いくつ = berapa' },
+        { qJp: '<ruby>図面<rt>ずめん</rt></ruby>に <strong>0.5 mm</strong> と <strong>0.05 mm</strong> があります。どちらが<ruby>大<rt>おお</rt></ruby>きいですか。', kw: '図面 (ずめん) = gambar kerja | どちらが大きい = mana yang lebih besar' },
+        { qJp: '<strong>10 + 5 × 2</strong> の<ruby>正<rt>ただ</rt></ruby>しい<ruby>答<rt>こた</rt></ruby>えを<ruby>求<rt>もと</rt></ruby>めなさい。', kw: '正しい答え = jawaban benar | 求めなさい = carilah' }
+      ],
+      mikron: [
+        { qJp: '<strong>0.04 mm</strong> を μm（マイクロメートル）に<ruby>換算<rt>かんざん</rt></ruby>しなさい。', kw: '換算 (かんざん) = konversi satuan' },
+        { qJp: '<ruby>表面<rt>ひょうめん</rt></ruby><ruby>粗<rt>あら</rt></ruby>さが <strong>12 μm</strong> です。mm に<ruby>直<rt>なお</rt></ruby>すといくつですか。', kw: '直す (なおす) = ubah ke satuan lain' },
+        { qJp: '<ruby>棒<rt>ぼう</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さが <strong>3.5 cm</strong> です。<ruby>図面<rt>ずめん</rt></ruby>（mm<ruby>表記<rt>ひょうき</rt></ruby>）ではいくつと<ruby>書<rt>か</rt></ruby>きますか。', kw: '長さ = panjang | 表記 (ひょうき) = penulisan' }
+      ],
+      toleransi: [
+        { qJp: '<ruby>図面寸法<rt>ずめんすんぽう</rt></ruby>が <strong>40.00 ± 0.03 mm</strong> で、<ruby>測定値<rt>そくていち</rt></ruby>が <strong>39.96 mm</strong> でした。<ruby>判定<rt>はんてい</rt></ruby>はどれですか。', kw: '測定値 (そくていち) = hasil ukur | 判定 (はんてい) = keputusan OK/NG' },
+        { qJp: '<ruby>寸法<rt>すんぽう</rt></ruby>が <strong>25.00 +0.04 / +0.01 mm</strong> のとき、<ruby>下限<rt>かげん</rt></ruby>（<ruby>最小許容寸法<rt>さいしょうきょようすんぽう</rt></ruby>）はいくつですか。', kw: '下限 (かげん) = batas bawah' },
+        { qJp: '<strong>60 +0.05 / −0.02 mm</strong> の<ruby>公差幅<rt>こうさはば</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めなさい。', kw: '公差幅 (こうさはば) = lebar toleransi (Atas − Bawah)' },
+        { qJp: '<strong>15.00 +0.00 / −0.04 mm</strong> のとき、<ruby>合格<rt>ごうかく</rt></ruby>（OK）となる<ruby>測定値<rt>そくていち</rt></ruby>はどれですか。', kw: '合格 (ごうかく) = lulus / OK' }
+      ],
+      mikrometer: [
+        { qJp: '<ruby>下<rt>した</rt></ruby>のマイクロメータの<ruby>目盛<rt>めも</rt></ruby>りを<ruby>読<rt>よ</rt></ruby>み<ruby>取<rt>と</rt></ruby>りなさい。', kw: '目盛り (めもり) = skala | 読み取る = membaca angka ukur' },
+        { qJp: '<ruby>下<rt>した</rt></ruby>のマイクロメータの<ruby>測定値<rt>そくていち</rt></ruby>（mm）を<ruby>選<rt>えら</rt></ruby>びなさい。', kw: '測定値 = hasil pengukuran | 選びなさい = pilihlah' },
+        { qJp: '<ruby>下<rt>した</rt></ruby>のマイクロメータの<ruby>目盛<rt>めも</rt></ruby>りはいくつを<ruby>示<rt>しめ</rt></ruby>していますか。', kw: '示す (しめす) = menunjukkan' }
+      ],
+      nogisu: [
+        { qJp: '<ruby>下<rt>した</rt></ruby>のノギスの<ruby>目盛<rt>めも</rt></ruby>りを<ruby>読<rt>よ</rt></ruby>み<ruby>取<rt>と</rt></ruby>りなさい。', kw: 'ノギス = jangka sorong | 目盛り = skala' },
+        { qJp: '<ruby>下<rt>した</rt></ruby>のノギスの<ruby>測定値<rt>そくていち</rt></ruby>（mm）はいくつですか。', kw: '測定値 = hasil pengukuran' },
+        { qJp: '「ノギスを<ruby>使<rt>つか</rt></ruby>うと、<ruby>内径<rt>ないけい</rt></ruby>を<ruby>測<rt>はか</rt></ruby>ることはできない。」この<ruby>文<rt>ぶん</rt></ruby>は<ruby>正<rt>ただ</rt></ruby>しいですか。', kw: '内径 (ないけい) = diameter dalam | 測る = mengukur' }
+      ],
+      offset_qc: [
+        { qJp: '<ruby>目標<rt>もくひょう</rt></ruby>が <strong>30.000 mm</strong>、<ruby>実測値<rt>じっそくち</rt></ruby>が <strong>29.985 mm</strong> のとき、<ruby>補正値<rt>ほせいち</rt></ruby>（オフセット）はいくつですか。', kw: '目標 = target | 実測値 = ukur aktual | 補正値 = offset' },
+        { qJp: '400<ruby>個<rt>こ</rt></ruby>のうち6<ruby>個<rt>こ</rt></ruby>が<ruby>不良品<rt>ふりょうひん</rt></ruby>でした。<ruby>不良率<rt>ふりょうりつ</rt></ruby>は何％ですか。', kw: '不良品 = barang cacat (NG) | 不良率 = rasio cacat (%)' },
+        { qJp: '<ruby>不良率<rt>ふりょうりつ</rt></ruby>が <strong>3.5%</strong> のとき、<ruby>歩留<rt>ぶど</rt></ruby>まり（<ruby>良品率<rt>りょうひんりつ</rt></ruby>）は何％ですか。', kw: '歩留まり (ぶどまり) = yield / rasio barang baik (100% − 不良率)' }
+      ],
+      cutting: [
+        { qJp: '<ruby>直径<rt>ちょっけい</rt></ruby> Dm = 100 mm、<ruby>回転数<rt>かいてんすう</rt></ruby> n = 200 min⁻¹ のとき、<ruby>切削速度<rt>せっさくそくど</rt></ruby> vc（m/min）を<ruby>求<rt>もと</rt></ruby>めなさい。（π = 3.14）', kw: '回転数 = putaran spindel | 切削速度 = kecepatan potong (vc)' },
+        { qJp: '<ruby>回転数<rt>かいてんすう</rt></ruby> n = 1,000 min⁻¹、<ruby>送<rt>おく</rt></ruby>り f = 0.2 mm/rev のとき、1<ruby>分間<rt>ぷんかん</rt></ruby>の<ruby>切削長<rt>せっさくちょう</rt></ruby>さ l（mm/min）はいくつですか。', kw: '送り (おくり) = pemakanan f | 1分間 = dalam 1 menit' },
+        { qJp: '<ruby>加工長<rt>かこうちょう</rt></ruby> lm = 100 mm、<ruby>送<rt>おく</rt></ruby>り<ruby>速度<rt>そくど</rt></ruby> l = 200 mm/min のとき、<ruby>加工時間<rt>かこうじかん</rt></ruby> Tc は何<ruby>秒<rt>びょう</rt></ruby>ですか。', kw: '加工時間 = waktu pemotongan | 秒 (びょう) = detik' }
+      ],
+      bangun_datar: [
+        { qJp: '<ruby>底辺<rt>ていへん</rt></ruby> 12 cm、<ruby>高<rt>たか</rt></ruby>さ 5 cm の<ruby>三角形<rt>さんかくけい</rt></ruby>の<ruby>面積<rt>めんせき</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めなさい。', kw: '底辺 = alas | 高さ = tinggi | 三角形の面積 = luas segitiga' },
+        { qJp: '<ruby>半径<rt>はんけい</rt></ruby> r = 10 cm の<ruby>円<rt>えん</rt></ruby>の<ruby>面積<rt>めんせき</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めなさい。（<ruby>円周率<rt>えんしゅうりつ</rt></ruby> π = 3.14）', kw: '半径 = jari-jari | 円の面積 = luas lingkaran | 円周率 = π (3,14)' },
+        { qJp: '<ruby>直径<rt>ちょっけい</rt></ruby> d = 10 cm の<ruby>円<rt>えん</rt></ruby>の<ruby>円周<rt>えんしゅう</rt></ruby>（<ruby>周囲<rt>しゅうい</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さ）を<ruby>求<rt>もと</rt></ruby>めなさい。（π = 3.14）', kw: '直径 = diameter | 円周 (えんしゅう) = keliling lingkaran' },
+        { qJp: '<ruby>上底<rt>じょうてい</rt></ruby> 8 cm、<ruby>下底<rt>かてい</rt></ruby> 12 cm、<ruby>高<rt>たか</rt></ruby>さ 4 cm の<ruby>台形<rt>だいけい</rt></ruby>の<ruby>面積<rt>めんせき</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めなさい。', kw: '上底/下底 = sisi atas/bawah | 台形 (だいけい) = trapesium' }
+      ],
+      bangun_ruang: [
+        { qJp: 'たて 10 cm、よこ 4 cm、<ruby>高<rt>たか</rt></ruby>さ 3 cm の<ruby>直方体<rt>ちょくほうたい</rt></ruby>の<ruby>体積<rt>たいせき</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めなさい。', kw: '直方体 (ちょくほうたい) = balok | 体積 = volume' },
+        { qJp: '1<ruby>辺<rt>ぺん</rt></ruby>が 3 cm の<ruby>立方体<rt>りっぽうたい</rt></ruby>の<ruby>表面積<rt>ひょうめんせき</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めなさい。', kw: '立方体 (りっぽうたい) = kubus | 表面積 = luas permukaan' },
+        { qJp: '<ruby>底面積<rt>ていめんせき</rt></ruby>が 30 cm²、<ruby>高<rt>たか</rt></ruby>さが 6 cm の<ruby>円錐<rt>えんすい</rt></ruby>の<ruby>体積<rt>たいせき</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めなさい。', kw: '底面積 = luas alas | 円錐 (えんすい) = kerucut (÷3!)' },
+        { qJp: '<ruby>半径<rt>はんけい</rt></ruby> 10 cm、<ruby>高<rt>たか</rt></ruby>さ 2 cm の<ruby>円柱<rt>えんちゅう</rt></ruby>の<ruby>体積<rt>たいせき</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めなさい。（π = 3.14）', kw: '円柱 (えんちゅう) = tabung | 体積 = volume' }
+      ],
+      pythagoras_sudut: [
+        { qJp: '<ruby>直角三角形<rt>ちょっかくさんかくけい</rt></ruby>で、a = 30 mm、b = 40 mm のとき、<ruby>斜辺<rt>しゃへん</rt></ruby> c の<ruby>長<rt>なが</rt></ruby>さを<ruby>求<rt>もと</rt></ruby>めなさい。', kw: '直角三角形 = segitiga siku-siku | 斜辺 (しゃへん) = sisi miring c' },
+        { qJp: '<ruby>直角三角形<rt>ちょっかくさんかくけい</rt></ruby>で、a = 5 cm、b = 12 cm のとき、<ruby>斜辺<rt>しゃへん</rt></ruby> c は何 cm ですか。', kw: '斜辺 (しゃへん) = sisi miring (pola 5-12-13!)' },
+        { qJp: '<ruby>三角形<rt>さんかくけい</rt></ruby>の2つの<ruby>角度<rt>かくど</rt></ruby>が 40° と 65° のとき、<ruby>残<rt>のこ</rt></ruby>りの<ruby>角度<rt>かくど</rt></ruby>は何度ですか。', kw: '角度 = sudut | 残り = sisa (total sudut = 180°)' },
+        { qJp: '<ruby>体積<rt>たいせき</rt></ruby> 100 cm³、<ruby>比重<rt>ひじゅう</rt></ruby>（<ruby>密度<rt>みつど</rt></ruby>）2.7 g/cm³ のアルミの<ruby>重<rt>おも</rt></ruby>さは何 g ですか。', kw: '比重/密度 = massa jenis | 重さ = berat (Volume × Massa jenis)' }
+      ],
+      qc7_diagram: [
+        { qJp: '[練習問題 3-2 ②] 「データの<ruby>個数<rt>こすう</rt></ruby>を<ruby>棒<rt>ぼう</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さで<ruby>表<rt>あらわ</rt></ruby>して、データのばらつきの<ruby>状態<rt>じょうたい</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>す。」これはどの<ruby>図<rt>ず</rt></ruby>ですか。', kw: '棒の長さ = panjang batang | ばらつき = sebaran data' },
+        { qJp: '「<ruby>魚<rt>さかな</rt></ruby>の<ruby>骨<rt>ほね</rt></ruby>のような<ruby>形<rt>かたち</rt></ruby>に<ruby>整理<rt>せいり</rt></ruby>し、4Mの<ruby>視点<rt>してん</rt></ruby>から<ruby>原因<rt>げんいん</rt></ruby>を<ruby>掘<rt>ほ</rt></ruby>り<ruby>下<rt>さ</rt></ruby>げる<ruby>図<rt>ず</rt></ruby>」はどれですか。', kw: '魚の骨 = tulang ikan | 原因 (げんいん) = penyebab' },
+        { qJp: '「<ruby>上限管理線<rt>じょうげんかんりせん</rt></ruby>、<ruby>下限管理線<rt>かげんかんりせん</rt></ruby>を<ruby>設定<rt>せってい</rt></ruby>し、<ruby>異常<rt>いじょう</rt></ruby>を<ruby>早期<rt>そうき</rt></ruby>に<ruby>発見<rt>はっけん</rt></ruby>する<ruby>時系列<rt>じけいれつ</rt></ruby>グラフ」はどれですか。', kw: '上限/下限管理線 = garis batas kendali atas/bawah' },
+        { qJp: '[練習問題 3-2 ①] 「2つの<ruby>異<rt>こと</rt></ruby>なる<ruby>変数<rt>へんすう</rt></ruby>の<ruby>関係<rt>かんけい</rt></ruby>を、<ruby>分<rt>わ</rt></ruby>かりやすく<ruby>見<rt>み</rt></ruby>せる」のはどれですか。', kw: '2つの異なる変数 = 2 variabel berbeda | 関係 = korelasi' }
+      ],
+      seizu_dasar: [
+        { qJp: '[練習問題 7-1 ②] 「<ruby>細<rt>ほそ</rt></ruby>い<ruby>実線<rt>じっせん</rt></ruby>は、<ruby>対象物<rt>たいしょうぶつ</rt></ruby>の<ruby>見<rt>み</rt></ruby>える<ruby>部分<rt>ぶぶん</rt></ruby>の<ruby>形状<rt>けいじょう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す。」', kw: '細い実線 = garis lurus tipis | 見える部分 = bagian terlihat (seharusnya 太い!)' },
+        { qJp: '[練習問題 7-1 ①] 「<ruby>尺度<rt>しゃくど</rt></ruby>の 2:1 とは、<ruby>実物<rt>じつぶつ</rt></ruby>を<ruby>半分<rt>はんぶん</rt></ruby>の<ruby>大<rt>おお</rt></ruby>きさで<ruby>作図<rt>さくず</rt></ruby>することである。」', kw: '尺度 = skala | 半分 = setengah (2:1 adalah 2× besar!)' },
+        { qJp: '[練習問題 7-2 ①] 「<ruby>日本<rt>にほん</rt></ruby>の<ruby>機械製図<rt>きかいせいず</rt></ruby>は<ruby>第一角法<rt>だいいちかくほう</rt></ruby>で<ruby>描<rt>か</rt></ruby>く。」', kw: '第一角法 = sudut ke-1 (Jepang pakai 第三角法!)' },
+        { qJp: '[練習問題 7-2 ②] 「<ruby>断面図<rt>だんめんず</rt></ruby>を<ruby>描<rt>か</rt></ruby>くときは、すべての<ruby>部品<rt>ぶひん</rt></ruby>を<ruby>断面<rt>だんめん</rt></ruby>にする<ruby>必要<rt>ひつよう</rt></ruby>がある。」', kw: '断面図 = gambar potongan | すべて = semua (jebakan!)' }
+      ],
+      seizu_simbol: [
+        { qJp: '[練習問題 7-3 ①] 「<ruby>寸法<rt>すんぽう</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>すときは、mm の<ruby>記号<rt>きごう</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>である。」', kw: '寸法 = ukuran | 必要 = wajib (mm TIDAK ditulis!)' },
+        { qJp: '[練習問題 7-4 ①] 「<ruby>半径<rt>はんけい</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>記号<rt>きごう</rt></ruby>は <strong>φ</strong> である。」', kw: '半径 = jari-jari (R) | φ = diameter (直径)' },
+        { qJp: '[練習問題 7-4 ②] 「<ruby>板厚<rt>いたあつ</rt></ruby>を<ruby>表<rt>あらわ</rt></ruby>す<ruby>記号<rt>きごう</rt></ruby>は <strong>↧</strong> である。」', kw: '板厚 = tebal pelat (t) | ↧ = kedalaman lubang' },
+        { qJp: '[練習問題 7-5 ①] 「<ruby>平面度<rt>へいめんど</rt></ruby>は<ruby>幾何公差<rt>きかこうさ</rt></ruby>の<ruby>一種<rt>いっしゅ</rt></ruby>である。」', kw: '平面度 = kerataan (▱) | 幾何公差 = toleransi geometris' }
+      ],
+      diagram_qcds_pdca: [
+        { qJp: '[練習問題 8-1 ②] 「<ruby>小<rt>ちい</rt></ruby>さな<ruby>事故<rt>じこ</rt></ruby>や『ヒヤリ・ハット』が<ruby>多<rt>おお</rt></ruby>く<ruby>発生<rt>はっせい</rt></ruby>すると、<ruby>重大事故<rt>じゅうだいじこ</rt></ruby>につながる<ruby>法則<rt>ほうそく</rt></ruby>をハインリッヒの<ruby>法則<rt>ほうそく</rt></ruby>という。」', kw: 'ヒヤリ・ハット = nyaris celaka | 重大事故 = kecelakaan berat' },
+        { qJp: '[練習問題 8-7 ②] 「お<ruby>客様<rt>きゃくさま</rt></ruby>に<ruby>喜<rt>よろこ</rt></ruby>んでいただく<ruby>製品<rt>せいひん</rt></ruby>をつくるために、PDCAサイクルを<ruby>何度<rt>なんど</rt></ruby>も<ruby>回<rt>まわ</rt></ruby>すことが<ruby>大切<rt>たいせつ</rt></ruby>である。」', kw: '何度も回す = memutar berulang kali | 大切 = penting' },
+        { qJp: '[練習問題 10-1] 「オームの<ruby>法則<rt>ほうそく</rt></ruby> (V = I × R) では、R は<ruby>抵抗<rt>ていこう</rt></ruby>、V は<ruby>電圧<rt>でんあつ</rt></ruby>、I は<ruby>電流<rt>でんりゅう</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>す。」', kw: '抵抗 = R | 電圧 = V | 電流 = I' },
+        { qJp: '[図10-1] <ruby>下<rt>した</rt></ruby>の<ruby>回路図<rt>かいろず</rt></ruby>について、<ruby>電流計<rt>でんりゅうけい</rt></ruby>(A) と<ruby>電圧計<rt>でんあつけい</rt></ruby>(V) のつなぎ<ruby>方<rt>かた</rt></ruby>として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', kw: '電流計(A) = 直列 (seri) | 電圧計(V) = 並列 (paralel)' }
+      ],
+      diagram_gauge_mesin: [
+        { qJp: '[練習問題 6-4 ①] 「ダイヤルゲージは<ruby>直接測定<rt>ちょくせつそくてい</rt></ruby>をする<ruby>測定器<rt>そくていき</rt></ruby>に<ruby>分類<rt>ぶんるい</rt></ruby>できる。」', kw: '直接測定 = ukur langsung (Dial gauge adalah 比較測定!)' },
+        { qJp: '[練習問題 6-6 ②] 「<ruby>限界ゲージ<rt>げんかい</rt></ruby>の<ruby>通り側<rt>とおりがわ</rt></ruby>が<ruby>通<rt>とお</rt></ruby>れば、<ruby>必<rt>かなら</rt></ruby>ず<ruby>合格<rt>ごうかく</rt></ruby>と<ruby>判定<rt>はんてい</rt></ruby>できる。」', kw: '通り側 = sisi GO | 必ず合格 = pasti lulus (salah, cek 止り側 juga!)' },
+        { qJp: '[練習問題 9-4 ①] 「<ruby>旋盤<rt>せんばん</rt></ruby>は<ruby>工作物<rt>こうさくぶつ</rt></ruby>を<ruby>回転<rt>かいてん</rt></ruby>させて<ruby>削<rt>けず</rt></ruby>る<ruby>機械<rt>きかい</rt></ruby>である。」', kw: '旋盤 = bubut | 工作物を回転 = memutar benda kerja' },
+        { qJp: '[練習問題 8-2 ③] 「ボール<ruby>盤<rt>ばん</rt></ruby>を<ruby>使<rt>つか</rt></ruby>うときは<ruby>手袋<rt>てぶくろ</rt></ruby>を<ruby>着用<rt>ちゃくよう</rt></ruby>する。」', kw: 'ボール盤 = mesin bor | 手袋着用 = memakai sarung tangan (DILARANG!)' }
+      ]
+    };
+
+    function speakJapanese(htmlText) {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const clean = String(htmlText || '')
+          .replace(/<rt>[\s\S]*?<\/rt>/gi, '')
+          .replace(/<[^>]+>/g, ' ')
+          .replace(/\[[^\]]+\]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+        if (!clean) return;
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = 'ja-JP';
+        utter.rate = 0.9;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    // =========================================================================
     // 2. APPLICATION STATE (PERSISTED SAFELY IN LOCALSTORAGE)
     // =========================================================================
     const STORAGE_KEY = 'seimitsu_math_mastery_v1';
@@ -1376,12 +1503,14 @@
     const state = {
       currentModuleIndex: 0,
       currentStage: 'learn', // 'learn' | 'example' | 'drill'
+      jpMode: 'bilingual', // 'bilingual' (JP + active-recall Indo) | 'full_jp' (Simulasi Ujian Asli)
       completedModules: [],
       drill: {
         qIndex: 0,
         selected: null,
         answered: false,
         showHint: false,
+        showTrans: false,
         correctCount: 0,
         finished: false
       },
@@ -1454,6 +1583,7 @@
         selected: null,
         answered: false,
         showHint: false,
+        showTrans: false,
         correctCount: 0,
         finished: false
       };
@@ -2802,6 +2932,19 @@
     function renderAll() {
       const mod = MODULES[state.currentModuleIndex];
 
+      // 0) Sync Japanese Mode toggle button
+      const jpBtn = document.getElementById('btnJpMode');
+      const jpLbl = document.getElementById('jpModeLabel');
+      if (jpBtn && jpLbl) {
+        if (state.jpMode === 'full_jp') {
+          jpLbl.textContent = 'Full 日本語';
+          jpBtn.className = 'inline-flex items-center gap-1.5 rounded-lg border border-rose-400/60 bg-rose-500/20 px-2.5 py-1.5 text-xs font-semibold text-rose-200 hover:bg-rose-500/30 transition';
+        } else {
+          jpLbl.textContent = '日本語+Arti';
+          jpBtn.className = 'inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1.5 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/25 transition';
+        }
+      }
+
       // 1) Progress Rail
       const doneCount = state.completedModules.length;
       const pct = Math.round((doneCount / MODULES.length) * 100);
@@ -3002,14 +3145,46 @@
 
       return `
         <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
-          <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
-            <span class="font-mono font-semibold text-sky-400">SOAL ${d.qIndex + 1} / ${mod.drills.length}</span>
-            <button id="btnToggleHint" type="button" class="rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-300 hover:bg-amber-500/20 transition">
-              ${d.showHint ? 'Sembunyikan Petunjuk' : '💡 Tampilkan Petunjuk Langkah'}
-            </button>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="font-mono font-semibold text-sky-400">SOAL ${d.qIndex + 1} / ${mod.drills.length}</span>
+              <span class="rounded-md border px-2 py-0.5 text-[11px] font-semibold ${state.jpMode === 'full_jp' ? 'border-rose-500/40 bg-rose-500/15 text-rose-200' : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'}">${state.jpMode === 'full_jp' ? '🇯🇵 Simulasi Ujian Asli' : '🇯🇵 Latihan Dekoder'}</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="btnSpeakJp" type="button" class="rounded-lg border border-sky-500/30 bg-sky-500/10 px-2.5 py-1 text-xs font-medium text-sky-300 hover:bg-sky-500/20 transition">
+                🔊 Baca Jepang
+              </button>
+              <button id="btnToggleHint" type="button" class="rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-300 hover:bg-amber-500/20 transition">
+                ${d.showHint ? 'Tutup Petunjuk' : '💡 Petunjuk'}
+              </button>
+            </div>
           </div>
 
-          <p class="text-base sm:text-lg font-semibold text-white leading-relaxed">${item.q}</p>
+          ${(() => {
+            const jpEntry = (DRILL_JP_DATA[mod.id] && DRILL_JP_DATA[mod.id][d.qIndex]) ? DRILL_JP_DATA[mod.id][d.qIndex] : null;
+            const jpQuestion = jpEntry ? jpEntry.qJp : item.q;
+            const jpKw = jpEntry ? jpEntry.kw : '';
+            const revealIndo = (state.jpMode === 'bilingual' && d.showTrans) || d.answered;
+            return `
+              <div class="rounded-xl border border-slate-700/80 bg-slate-950/90 p-3.5 sm:p-4">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">🇯🇵 Soal Bahasa Jepang (Format Ujian Sensei / SSW)</div>
+                <p class="text-base sm:text-lg font-semibold text-white leading-relaxed">${jpQuestion}</p>
+                ${state.jpMode === 'bilingual' && !d.answered ? `
+                  <div class="mt-2.5 flex items-center gap-2">
+                    <button id="btnToggleTrans" type="button" class="rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-medium text-slate-300 hover:border-emerald-400/60 hover:text-emerald-200 transition">
+                      ${d.showTrans ? '🙈 Sembunyikan Arti Indo' : '👁️ Cek Arti Indo &amp; Kata Kunci (Coba Baca Jepang Dulu!)'}
+                    </button>
+                  </div>
+                ` : ''}
+                ${revealIndo ? `
+                  <div class="mt-3 rounded-lg border border-emerald-500/25 bg-emerald-500/10 p-2.5 text-xs sm:text-sm space-y-1">
+                    ${jpKw ? `<div class="font-mono text-emerald-300 font-semibold">🔑 Kata Kunci: ${jpKw}</div>` : ''}
+                    <div class="text-slate-200"><span class="text-slate-400">Arti Indo:</span> ${item.q}</div>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          })()}
           ${svgBlock}
 
           ${d.showHint ? `
@@ -3119,6 +3294,21 @@
           renderAll();
         });
       }
+      const btnToggleTrans = document.getElementById('btnToggleTrans');
+      if (btnToggleTrans) {
+        btnToggleTrans.addEventListener('click', () => {
+          state.drill.showTrans = !state.drill.showTrans;
+          renderAll();
+        });
+      }
+      const btnSpeakJp = document.getElementById('btnSpeakJp');
+      if (btnSpeakJp) {
+        btnSpeakJp.addEventListener('click', () => {
+          const jpEntry = (DRILL_JP_DATA[mod.id] && DRILL_JP_DATA[mod.id][state.drill.qIndex]) ? DRILL_JP_DATA[mod.id][state.drill.qIndex] : null;
+          const textToSpeak = jpEntry ? jpEntry.qJp : mod.drills[state.drill.qIndex].q;
+          speakJapanese(textToSpeak);
+        });
+      }
 
       document.querySelectorAll('.drill-opt').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -3140,6 +3330,7 @@
             state.drill.selected = null;
             state.drill.answered = false;
             state.drill.showHint = false;
+            state.drill.showTrans = false;
           } else {
             state.drill.finished = true;
             const passed = state.drill.correctCount >= Math.ceil(mod.drills.length * 0.65);
@@ -3455,6 +3646,14 @@
       const openModal = (el) => { el.classList.remove('hidden'); el.classList.add('flex'); };
       const closeModal = (el) => { el.classList.add('hidden'); el.classList.remove('flex'); };
 
+      const btnJpMode = document.getElementById('btnJpMode');
+      if (btnJpMode) {
+        btnJpMode.addEventListener('click', () => {
+          state.jpMode = state.jpMode === 'bilingual' ? 'full_jp' : 'bilingual';
+          state.drill.showTrans = false;
+          renderAll();
+        });
+      }
       document.getElementById('btnCheatSheet').addEventListener('click', () => openModal(cheatModal));
       document.getElementById('btnCloseCheat').addEventListener('click', () => closeModal(cheatModal));
       document.getElementById('btnCloseCheatBottom').addEventListener('click', () => closeModal(cheatModal));
