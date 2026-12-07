@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>God-Tier Hack Otak Sensei — Spesialis Benar/Salah (○/✕ &amp; X/Y)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #020617;
+      color: #e2e8f0;
+    }
+    .jp {
+      font-family: 'Noto Sans JP', 'Inter', sans-serif;
+      line-height: 2.15;
+    }
+    ruby { ruby-position: over; }
+    ruby rt {
+      font-size: 0.56em;
+      color: #94a3b8;
+      font-weight: 500;
+      user-select: none;
+    }
+    body.f-selective ruby.f-easy rt { display: none; }
+    body.f-off ruby rt { display: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .fade-in { animation: fadeIn 0.18s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .xray-subj {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border-bottom: 2px solid rgba(56, 189, 248, 0.6);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+    .xray-verb {
+      background: rgba(167, 139, 250, 0.18);
+      color: #d8b4fe;
+      border-bottom: 2px solid rgba(167, 139, 250, 0.65);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+    .xray-trap {
+      background: rgba(244, 63, 94, 0.2);
+      color: #fda4af;
+      border-bottom: 2px solid rgba(244, 63, 94, 0.75);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body class="f-selective min-h-screen bg-slate-950 text-slate-200 antialiased selection:bg-sky-500/30 selection:text-sky-200">
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-rose-500/15 text-sm font-bold text-rose-400 ring-1 ring-rose-500/35">透</span>
+          <h1 class="truncate text-base font-extrabold tracking-tight text-white sm:text-lg">God-Tier Hack Benar/Salah</h1>
+        </div>
+        <p class="truncate text-xs text-slate-400">Analisis 3 Ujian Sensei (48 Soal) · <span class="text-sky-400 font-semibold">Sinar-X Kalimat Jepang</span></p>
+      </div>
+
+      <button
+        id="furiganaToggleBtn"
+        type="button"
+        class="shrink-0 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-sky-500/60 hover:text-white active:scale-95"
+      >
+        Furigana: <span id="furiganaModeLabel" class="font-semibold text-sky-400">Selektif</span>
+      </button>
+    </div>
+
+    <!-- 4-Step Linear Stepper -->
+    <nav aria-label="Tahap Belajar" class="border-t border-slate-800/70 bg-slate-900/60">
+      <div class="no-scrollbar mx-auto flex max-w-4xl items-center gap-1.5 overflow-x-auto px-4 py-2">
+        <button type="button" data-step="1" class="step-tab flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold transition">
+          <span class="step-num flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold">1</span>
+          <span>Otak Sensei</span>
+        </button>
+        <span class="text-slate-600">→</span>
+        <button type="button" data-step="2" class="step-tab flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold transition">
+          <span class="step-num flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold">2</span>
+          <span>Kata Pembunuh</span>
+        </button>
+        <span class="text-slate-600">→</span>
+        <button type="button" data-step="3" class="step-tab flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold transition">
+          <span class="step-num flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold">3</span>
+          <span>Sinar-X 48 Soal</span>
+        </button>
+        <span class="text-slate-600">→</span>
+        <button type="button" data-step="4" class="step-tab flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold transition">
+          <span class="step-num flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold">4</span>
+          <span>Arena Kebal 100</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-4xl px-4 pb-24 pt-5">
+    <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-full border border-slate-700 bg-slate-900/95 px-4 py-2 text-xs font-medium text-slate-100 opacity-0 shadow-xl transition-opacity duration-200"></div>
+
+    <!-- ===================================================================== -->
+    <!-- STEP 1: OTAK SENSEI (4 RAHASIA BESAR + RUMUS 3 DETIK)                 -->
+    <!-- ===================================================================== -->
+    <section id="step-1" class="step-panel fade-in space-y-5">
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+        <span class="inline-flex items-center rounded-full bg-rose-500/15 px-2.5 py-0.5 text-xs font-semibold text-rose-300 ring-1 ring-rose-500/30">Tahap 1 dari 4 · Bongkar Pola Pikir Sensei</span>
+        <h2 class="mt-1.5 text-xl font-extrabold text-white">Kenapa Soal Benar/Salah Sering Menjebak Otak?</h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-slate-300">
+          Dari 3 lembar ujian Sensei (<strong class="text-white">Ujian 002 QC</strong>, <strong class="text-white">Ujian K3/5S</strong>, dan <strong class="text-white">Ujian 004 ISO/Kimia</strong>), kamu bukan tidak paham materinya — kamu terjebak oleh <strong class="text-rose-300">kata kerja &amp; ekor kalimat Jepang</strong> yang membuat kalimat positif ternyata maksudnya negatif (atau sebaliknya).
+        </p>
+
+        <!-- 3-Second Brain Hack Formula -->
+        <div class="mt-4 rounded-xl border border-sky-500/30 bg-sky-500/10 p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-sky-300">⚡ Rumus Scan 3 Detik (Cara Mengelabui Otak Sendiri)</div>
+          <div class="mt-2.5 grid gap-2.5 sm:grid-cols-3">
+            <div class="rounded-lg bg-slate-950/80 p-3">
+              <div class="text-xs font-bold text-sky-300">Detik 1 · Kunci Subjek</div>
+              <p class="mt-1 text-xs text-slate-300">Baca kata sebelum <span class="font-bold text-white">「とは / は」</span>. Langsung ingat pasangannya di kepala (misal: ISO 9001 = Kualitas).</p>
+            </div>
+            <div class="rounded-lg bg-slate-950/80 p-3">
+              <div class="text-xs font-bold text-purple-300">Detik 2 · Cek Kata Tengah</div>
+              <p class="mt-1 text-xs text-slate-300">Cari kata arah/aksi: <span class="font-bold text-white">小さいほど</span> (makin kecil), <span class="font-bold text-white">より大きい</span> (lebih besar), <span class="font-bold text-white">取り除かれる</span> (dihilangkan).</p>
+            </div>
+            <div class="rounded-lg bg-slate-950/80 p-3">
+              <div class="text-xs font-bold text-rose-300">Detik 3 · Cek Ekor Racun</div>
+              <p class="mt-1 text-xs text-slate-300">Kalau di akhir ada <span class="font-bold text-white">〜ずに使ってもよい / 必要がありません / 問題ありません</span> → 99% <strong class="text-rose-300">SALAH</strong>!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="hackCardsList" class="grid gap-3.5"></div>
+
+      <div class="flex justify-end pt-1">
+        <button type="button" data-goto="2" class="goto-btn rounded-xl bg-sky-500 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-sky-400 active:scale-95">
+          Lanjut ke Tahap 2: Kuasai 24 Kata Pembunuh →
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- STEP 2: 24 KATA PEMBUNUH + PETA KEMBARAN                              -->
+    <!-- ===================================================================== -->
+    <section id="step-2" class="step-panel hidden fade-in space-y-5">
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center rounded-full bg-purple-500/15 px-2.5 py-0.5 text-xs font-semibold text-purple-300 ring-1 ring-purple-500/30">Tahap 2 dari 4 · Obat Buta Kalimat Jepang</span>
+            <h2 class="mt-1 text-xl font-extrabold text-white">24 Kata Pembunuh &amp; Peta Kembaran Sensei</h2>
+            <p class="mt-1 text-xs text-slate-400">Bukan sekadar kata benda — ini kumpulan kata kerja, ekor kalimat, dan pasangan kembaran yang paling sering membuat arti kalimat jadi terbalik.</p>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2 text-xs">
+            Hafal: <span id="killerProgress" class="font-bold text-emerald-400">0/24</span>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap gap-2">
+          <button type="button" data-sub2="killers" class="sub2-btn rounded-lg px-3.5 py-2 text-xs font-bold transition">1. 24 Kata Pembunuh Kalimat</button>
+          <button type="button" data-sub2="twins" class="sub2-btn rounded-lg px-3.5 py-2 text-xs font-bold transition">2. Peta Kembaran (Anti-Tukar Sensei)</button>
+        </div>
+      </div>
+
+      <!-- Subtab 2A: 24 Silent Killers -->
+      <div id="sub2-killers" class="sub2-panel space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-2.5">
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-kcat="all" class="kcat-btn rounded-lg px-3 py-1 text-xs font-semibold transition">Semua (24)</button>
+            <button type="button" data-kcat="poison" class="kcat-btn rounded-lg px-3 py-1 text-xs font-semibold transition">☠️ Ekor Racun (6)</button>
+            <button type="button" data-kcat="logic" class="kcat-btn rounded-lg px-3 py-1 text-xs font-semibold transition">⚖️ Arah &amp; Logika (6)</button>
+            <button type="button" data-kcat="verb" class="kcat-btn rounded-lg px-3 py-1 text-xs font-semibold transition">🔧 Kata Kerja/Asing (12)</button>
+          </div>
+          <button type="button" id="killerBlindBtn" class="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-300 hover:bg-amber-500/20">
+            Mode Hafal: <span id="killerBlindLabel">Arti Terbuka</span>
+          </button>
+        </div>
+
+        <div id="killerGrid" class="grid gap-3 sm:grid-cols-2"></div>
+      </div>
+
+      <!-- Subtab 2B: Twin Traps Map -->
+      <div id="sub2-twins" class="sub2-panel hidden space-y-3.5">
+        <div id="twinsContainer" class="grid gap-3.5"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <button type="button" data-goto="1" class="goto-btn rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm font-semibold text-slate-300 hover:bg-slate-800">← Kembali</button>
+        <button type="button" data-goto="3" class="goto-btn rounded-xl bg-sky-500 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-sky-400 active:scale-95">
+          Lanjut ke Tahap 3: Sinar-X 48 Soal Asli →
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- STEP 3: SINAR-X 48 SOAL ASLI                                          -->
+    <!-- ===================================================================== -->
+    <section id="step-3" class="step-panel hidden fade-in space-y-5">
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center rounded-full bg-sky-500/15 px-2.5 py-0.5 text-xs font-semibold text-sky-300 ring-1 ring-sky-500/30">Tahap 3 dari 4 · Bedah Kalimat Per Potongan</span>
+            <h2 class="mt-1 text-xl font-extrabold text-white">Sinar-X 48 Soal Benar/Salah Asli</h2>
+            <p class="mt-1 text-xs text-slate-400">
+              Warna pada kalimat Jepang: <span class="xray-subj">Subjek Inti</span> · <span class="xray-verb">Kata Kunci/Aksi</span> · <span class="xray-trap">Sinyal Jebakan</span>. Ketuk tombol <strong class="text-white">Bedah Kalimat</strong> di tiap kartu untuk melihat arti potongan katanya.
+            </p>
+          </div>
+          <button type="button" id="toggleAllXrayBtn" class="shrink-0 rounded-lg border border-sky-500/40 bg-sky-500/10 px-3 py-1.5 text-xs font-semibold text-sky-300 hover:bg-sky-500/20">
+            Buka Semua Bedahan
+          </button>
+        </div>
+
+        <div id="xrayFilters" class="mt-4 flex flex-wrap gap-2">
+          <button type="button" data-xfilter="missed" class="xfilter-btn rounded-lg px-3 py-1.5 text-xs font-semibold transition"></button>
+          <button type="button" data-xfilter="all" class="xfilter-btn rounded-lg px-3 py-1.5 text-xs font-semibold transition"></button>
+          <button type="button" data-xfilter="004" class="xfilter-btn rounded-lg px-3 py-1.5 text-xs font-semibold transition">Ujian 004 · ISO/Kimia (15)</button>
+          <button type="button" data-xfilter="k3" class="xfilter-btn rounded-lg px-3 py-1.5 text-xs font-semibold transition">Ujian K3 · 5S/HouRenSou (18)</button>
+          <button type="button" data-xfilter="002" class="xfilter-btn rounded-lg px-3 py-1.5 text-xs font-semibold transition">Ujian 002 · QC Dasar (15)</button>
+        </div>
+      </div>
+
+      <div id="xrayList" class="space-y-3"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <button type="button" data-goto="2" class="goto-btn rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm font-semibold text-slate-300 hover:bg-slate-800">← Kembali</button>
+        <button type="button" data-goto="4" class="goto-btn rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400 active:scale-95">
+          Siap! Masuk Tahap 4: Arena Kebal 100 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- STEP 4: ARENA KEBAL 100                                               -->
+    <!-- ===================================================================== -->
+    <section id="step-4" class="step-panel hidden fade-in space-y-5">
+      <div id="arenaSetup" class="space-y-4">
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-300 ring-1 ring-emerald-500/30">Tahap 4 dari 4 · Latih Refleks Otak</span>
+              <h2 class="mt-1 text-xl font-extrabold text-white">Arena Kebal Soal Benar/Salah</h2>
+              <p class="mt-1 text-xs text-slate-400">Latih otakmu mengenali pola Sensei dalam hitungan detik. Aktifkan mode simbol <strong class="text-amber-300">X / Y</strong> biar tidak kaget seperti di Ujian 004!</p>
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-950 px-4 py-2.5 text-right">
+              <div class="text-[11px] text-slate-400">Skor Terbaik</div>
+              <div id="bestScoreEl" class="text-xl font-extrabold text-emerald-400">—</div>
+            </div>
+          </div>
+
+          <!-- Symbol Mode Toggle (Inoculate against Sensei's X/Y prank!) -->
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2.5">
+            <div class="text-xs text-amber-200">
+              <strong class="text-amber-300">Mode Simbol Jawaban:</strong>
+              <span id="symbolModeDesc">Standar (○ = Benar, ✕ = Salah)</span>
+            </div>
+            <button type="button" id="toggleSymbolModeBtn" class="rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950 transition hover:bg-amber-400 active:scale-95">
+              Aktifkan Prank X/Y Sensei
+            </button>
+          </div>
+        </div>
+
+        <div class="grid gap-3.5 sm:grid-cols-2">
+          <button type="button" id="btnModeMissed" class="group flex flex-col justify-between rounded-2xl border border-rose-500/35 bg-slate-900 p-5 text-left transition hover:border-rose-400 hover:bg-slate-800/80">
+            <div>
+              <span class="rounded-md bg-rose-500/15 px-2 py-0.5 text-[11px] font-bold text-rose-300">WAJIB PERTAMA</span>
+              <h3 class="mt-2 text-base font-bold text-white" id="modeMissedTitle">Tuntaskan Soal yang Pernah Salah</h3>
+              <p class="mt-1 text-xs text-slate-400">Gabungan seluruh soal Benar/Salah yang kemarin kamu salah di 3 ujian.</p>
+            </div>
+            <div class="mt-4 text-xs font-bold text-rose-300">Mulai sekarang →</div>
+          </button>
+
+          <button type="button" id="btnModeKillers" class="group flex flex-col justify-between rounded-2xl border border-purple-500/35 bg-slate-900 p-5 text-left transition hover:border-purple-400 hover:bg-slate-800/80">
+            <div>
+              <span class="rounded-md bg-purple-500/15 px-2 py-0.5 text-[11px] font-bold text-purple-300">ANTI-BUTA KALIMAT</span>
+              <h3 class="mt-2 text-base font-bold text-white">Drill Cepat 24 Kata Pembunuh</h3>
+              <p class="mt-1 text-xs text-slate-400">Latih refleks arti kata kerja, arah, dan ekor racun agar 100% paham kalimat Jepang.</p>
+            </div>
+            <div class="mt-4 text-xs font-bold text-purple-300">Mulai 12 soal acak →</div>
+          </button>
+
+          <button type="button" id="btnModeMutant" class="group flex flex-col justify-between rounded-2xl border border-amber-500/35 bg-slate-900 p-5 text-left transition hover:border-amber-400 hover:bg-slate-800/80">
+            <div>
+              <span class="rounded-md bg-amber-500/15 px-2 py-0.5 text-[11px] font-bold text-amber-300">GOD-TIER ANTI-KAGET</span>
+              <h3 class="mt-2 text-base font-bold text-white">Generator Mutasi Otak Sensei</h3>
+              <p class="mt-1 text-xs text-slate-400">15 soal baru hasil mutasi (tukar kembaran, balik ekor kalimat, ubah angka/arah) tiap kali mulai!</p>
+            </div>
+            <div class="mt-4 text-xs font-bold text-amber-300">Buat 15 soal baru →</div>
+          </button>
+
+          <button type="button" id="btnModeAll48" class="group flex flex-col justify-between rounded-2xl border border-sky-500/35 bg-slate-900 p-5 text-left transition hover:border-sky-400 hover:bg-slate-800/80">
+            <div>
+              <span class="rounded-md bg-sky-500/15 px-2 py-0.5 text-[11px] font-bold text-sky-300">UJIAN MARATON</span>
+              <h3 class="mt-2 text-base font-bold text-white">Simulasi Penuh 48 Soal Asli</h3>
+              <p class="mt-1 text-xs text-slate-400">Semua soal Benar/Salah dari 3 lembar ujian Sensei diacak agar otak benar-benar kebal.</p>
+            </div>
+            <div class="mt-4 text-xs font-bold text-sky-300">Mulai 48 soal →</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Quiz -->
+      <div id="arenaActive" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-900 px-4 py-3">
+          <div class="flex items-center gap-2.5">
+            <span id="qModeBadge" class="rounded-md bg-sky-500/15 px-2.5 py-1 text-xs font-bold text-sky-300">Mode</span>
+            <span id="qCounter" class="text-xs font-semibold text-slate-300">1 / 15</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-xs text-slate-400">Benar: <strong id="qCorrectEl" class="text-emerald-400">0</strong></span>
+            <button type="button" id="quitArenaBtn" class="rounded-lg border border-slate-700 px-2.5 py-1 text-xs font-semibold text-slate-300 hover:bg-slate-800">Keluar</button>
+          </div>
+        </div>
+
+        <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+          <div id="qProgressBar" class="h-full rounded-full bg-sky-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- Symbol Reminder Banner (especially helpful in X/Y prank mode) -->
+        <div id="qSymbolReminder" class="hidden rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-center text-xs font-bold text-amber-200">
+          ⚠️ PERHATIKAN INSTRUKSI SENSEI: Pilih <span class="text-emerald-300">X = BENAR</span> · Pilih <span class="text-rose-300">Y = SALAH</span>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-slate-900 p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="qTag" class="rounded-md bg-slate-800 px-2.5 py-0.5 text-[11px] font-semibold text-slate-300">Tag</span>
+            <button type="button" id="qXrayHintBtn" class="rounded-lg border border-purple-500/40 bg-purple-500/10 px-2.5 py-1 text-[11px] font-bold text-purple-300 hover:bg-purple-500/20">
+              🔦 Nyalakan Sinar-X Kata Asing
+            </button>
+          </div>
+
+          <div id="qTextJP" class="jp mt-4 text-lg font-bold text-white sm:text-xl"></div>
+
+          <!-- Optional X-Ray Hint before answering -->
+          <div id="qXrayHintBox" class="mt-3 hidden rounded-xl border border-purple-500/30 bg-purple-500/10 p-3 text-xs text-purple-100"></div>
+
+          <!-- Answer Buttons -->
+          <div id="qOptions" class="mt-5 grid gap-3"></div>
+
+          <!-- Instant Feedback -->
+          <div id="qFeedback" class="mt-5 hidden rounded-xl border p-4 text-sm"></div>
+
+          <div class="mt-5 flex justify-end">
+            <button type="button" id="qNextBtn" class="hidden rounded-xl bg-sky-500 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-sky-400 active:scale-95">
+              Lanjut →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div id="arenaResult" class="hidden space-y-4">
+        <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6 text-center">
+          <div id="resBadge" class="mx-auto inline-flex rounded-full px-3 py-1 text-xs font-bold"></div>
+          <div id="resScore" class="mt-3 text-5xl font-extrabold text-white">100</div>
+          <p id="resMsg" class="mx-auto mt-2 max-w-md text-sm text-slate-300"></p>
+          <div class="mt-5 flex flex-wrap justify-center gap-3">
+            <button type="button" id="resRetryWrongBtn" class="hidden rounded-xl bg-rose-500 px-4 py-2.5 text-sm font-bold text-white hover:bg-rose-400">Ulangi yang Salah Saja</button>
+            <button type="button" id="resRetryBtn" class="rounded-xl bg-sky-500 px-4 py-2.5 text-sm font-bold text-slate-950 hover:bg-sky-400">Main Lagi</button>
+            <button type="button" id="resBackBtn" class="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700">Pilih Mode Lain</button>
+          </div>
+        </div>
+        <div id="resWrongList" class="space-y-2.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Selective Furigana helpers: h() = technical/N3-N1 (shown in Selective & All), e() = basic N5-N4 (hidden in Selective)
+    const h = (k, r) => `<ruby class="f-hard">${k}<rt>${r}</rt></ruby>`;
+    const e = (k, r) => `<ruby class="f-easy">${k}<rt>${r}</rt></ruby>`;
+    const S = (t) => `<span class="xray-subj">${t}</span>`;
+    const V = (t) => `<span class="xray-verb">${t}</span>`;
+    const T = (t) => `<span class="xray-trap">${t}</span>`;
+
+    // =========================================================================
+    // DATA 1: 4 GOD-TIER HACKS OF SENSEI'S TRUE/FALSE BRAIN
+    // =========================================================================
+    const SENSEI_HACKS = [
+      {
+        title: "Hack 1: Senjata Utama Sensei = Tukar Kembaran Satu Bab",
+        badge: "Terbukti di 3/3 Ujian",
+        color: "rose",
+        desc: "Sensei paling suka mengambil 2 istilah kembaran, lalu menukar definisinya di dalam lembar ujian yang sama.",
+        bullets: [
+          `Ujian 004 (No. 2 &amp; 12): <strong>ISO 9001</strong> (Kualitas) ditukar dengan <strong>ISO 14001</strong> (Lingkungan).`,
+          `Ujian 004 (No. 3 &amp; 9): <strong>リユース</strong> (Reuse) diisi arti Reduce, dan <strong>リサイクル</strong> (Recycle) diisi arti Reuse!`,
+          `Ujian K3 (No. 7 &amp; 12): <strong>連絡</strong> ditukar arti 相談; <strong>定量</strong> (Jumlah) ditukar arti 定品 (Jenis).`
+        ],
+        tip: "Cara Bobol: Hafalkan Peta Kembaran di Tahap 2. Begitu lihat subjeknya, langsung panggil 1 kata kunci miliknya!"
+      },
+      {
+        title: "Hack 2: Ilusi 'Kalimat Positif' yang Ternyata Racun (Auto-Salah)",
+        badge: "Paling Bikin Keliru",
+        color: "amber",
+        desc: "Karena ada kata halus seperti 「〜てもよいです」(boleh) atau 「問題ありません」(tidak masalah), otak mengira itu kalimat benar — padahal di pabrik Jepang itu pelanggaran berat!",
+        bullets: [
+          `「${e("上司","じょうし")}に${e("聞","き")}かずに${e("使","つか")}ってもよい」 = Boleh pakai <strong>tanpa bertanya</strong> ke atasan → <strong>PASTI SALAH</strong>.`,
+          `「${h("作業者","さぎょうしゃ")}は${h("守","まも")}る${h("必要","ひつよう")}がありません」 = Pekerja <strong>tidak perlu</strong> mematuhi hukum K3 → <strong>PASTI SALAH</strong>.`,
+          `「ひらひらした${e("服","ふく")}を${e("着","き")}て…${e("問題","もんだい")}ありません」 = Baju longgar/berkibar <strong>tidak masalah</strong> → <strong>PASTI SALAH</strong>.`
+        ],
+        tip: "Cara Bobol: Jangan tertipu kata sopan! Selalu cek apakah kalimatnya membolehkan hal berbahaya atau meniadakan kewajiban."
+      },
+      {
+        title: "Hack 3: Kata Kerja & Kata Arah Asing (Bikin Arti Terbalik)",
+        badge: "Penyebab Salah Terbanyak",
+        color: "purple",
+        desc: "Kamu sudah tahu kata intinya (PH, 報告, 鉄, 金), tapi tersandung kata penghubung di tengah kalimat.",
+        bullets: [
+          `「PHの${h("値","あたい")}が<strong>${e("小","ちい")}さいほど</strong>、${h("酸性","さんせい")}が${e("強","つよ")}い」 = <strong>Semakin kecil</strong> nilainya, semakin kuat asamnya → <strong>BENAR</strong>.`,
+          `「${h("金","きん")}の${h("比重","ひじゅう")}は、${h("鉄","てつ")}の${h("比重","ひじゅう")}<strong>より${e("大","おお")}きい</strong>」 = Berat jenis emas <strong>lebih besar dari</strong> besi → <strong>BENAR</strong>.`,
+          `「${h("鉄","てつ")}が<strong>さびる</strong>ことは、${h("酸化","さんか")}の<strong>${h("一例","いちれい")}</strong>」 = Besi <strong>berkarat</strong> adalah <strong>salah satu contoh</strong> oksidasi → <strong>BENAR</strong>.`
+        ],
+        tip: "Cara Bobol: Cukup hafalkan 24 Kata Pembunuh di Tahap 2 — semua kalimat Sensei langsung terbaca terang seperti bahasa Indonesia!"
+      },
+      {
+        title: "Hack 4: Jebakan Psikologis 'Prank Simbol X / Y'",
+        badge: "Ditemukan di Ujian 004!",
+        color: "sky",
+        desc: "Di Ujian 002 Sensei pakai ✓/✕. Di Ujian K3 pakai ○/✕. Lalu di Ujian 004, Sensei mendadak ganti instruksi jadi: 「正しい場合は X を、間違っている場合は Y を選びなさい」!",
+        bullets: [
+          `Otak manusia otomatis mengira <strong>X = Salah</strong>! Kalau terburu-buru, jawaban benar malah jadi salah semua.`,
+          `Di Tahap 4 aplikasi ini, kamu bisa menyalakan <strong>Mode Prank X/Y</strong> agar otakmu kebal total.`
+        ],
+        tip: "Cara Bobol: Sebelum kerjakan nomor 1, baca baris paling atas dulu 2 detik: ○/✕, ✓/✕, atau X/Y?"
+      }
+    ];
+
+    // =========================================================================
+    // DATA 2: 24 KATA PEMBUNUH (SILENT KILLERS IN SENSEI'S SENTENCES)
+    // =========================================================================
+    const SILENT_KILLERS = [
+      // POISON ENDINGS (6)
+      { id: "sk1", cat: "poison", jp: `${e("聞","き")}かずに${e("使","つか")}ってもよい`, kana: "きかずにつかってもよい", meaning: "Boleh memakai TANPA bertanya", signal: "AUTO SALAH", example: "K3 No. 2: Pakai mesin tanpa tanya atasan → ✕." },
+      { id: "sk2", cat: "poison", jp: `${h("必要","ひつよう")}はない / ありません`, kana: "ひつようはない", meaning: "Tidak perlu (melakukan kewajiban)", signal: "AUTO SALAH", example: "QC No. 15 & K3 No. 4: Tidak perlu lapor / tidak perlu patuh hukum → ✕." },
+      { id: "sk3", cat: "poison", jp: `${e("問題","もんだい")}ありません`, kana: "もんだいありません", meaning: "Tidak masalah (dipakai untuk hal berbahaya!)", signal: "WASPADA ✕", example: "K3 No. 5: Pakai baju berkibar tidak masalah → ✕." },
+      { id: "sk4", cat: "poison", jp: `〜だけが${h("守","まも")}ればよく`, kana: "〜だけがまもればよく", meaning: "Cukup (pihak ini) SAJA yang mematuhi", signal: "AUTO SALAH", example: "K3 No. 4: Hanya perusahaan saja yang patuh → ✕." },
+      { id: "sk5", cat: "poison", jp: `${h("必","かなら")}ず${e("同","おな")}じになる`, kana: "かならずおなじになる", meaning: "PASTI menjadi sama", signal: "AUTO SALAH", example: "QC No. 8: Cara kerja beda, kualitas pasti sama → ✕." },
+      { id: "sk6", cat: "poison", jp: `ひらひらした${e("服","ふく")}`, kana: "ひらひらしたふく", meaning: "Baju longgar / berkibar-kibar", signal: "BAHAYA MESIN", example: "K3 No. 5: Mudah tersangkut mesin berputar → dilarang!" },
+
+      // LOGIC & DIRECTION (6)
+      { id: "sk7", cat: "logic", jp: `A が${e("小","ちい")}さいほど、B が${e("強","つよ")}い`, kana: "ちいさいほど、つよい", meaning: "SEMAKIN kecil A, SEMAKIN kuat B", signal: "CEK ARAH", example: "004 No. 10: pH makin kecil (1–6), asam makin kuat → BENAR." },
+      { id: "sk8", cat: "logic", jp: `A は B より${e("大","おお")}きい`, kana: "〜よりおおきい", meaning: "A LEBIH BESAR daripada B", signal: "CEK ARAH", example: "004 No. 15: Berat jenis Emas (19.3) > Besi (7.8) → BENAR." },
+      { id: "sk9", cat: "logic", jp: `そのまま${h("繰","く")}り${e("返","かえ")}し${e("使","つか")}う`, kana: "そのままくりかえしつかう", meaning: "Dipakai berulang-ulang APA ADANYA (tanpa diolah)", signal: "DEFINISI REUSE", example: "004 No. 9: Ini arti リユース (Reuse), BUKAN Recycle!" },
+      { id: "sk10", cat: "logic", jp: `${h("発生","はっせい")}を${e("少","すく")}なくする`, kana: "はっせいをすくなくする", meaning: "Mengurangi timbulnya (sampah)", signal: "DEFINISI REDUCE", example: "004 No. 3: Ini arti リデュース (Reduce), BUKAN Reuse!" },
+      { id: "sk11", cat: "logic", jp: `〜に${h("関","かん")}する${h("規格","きかく")}`, kana: "〜にかんするきかく", meaning: "Standar yang berkaitan dengan ...", signal: "POLA ISO", example: "004 No. 2 & 12: Cek kata sebelum に関する (品質 vs 環境)!" },
+      { id: "sk12", cat: "logic", jp: `〜を${h("基準","きじゅん")}にする`, kana: "〜をきじゅんにする", meaning: "Menjadikan ... sebagai patokan/standar", signal: "POLA SAINS", example: "004 No. 7: Berat jenis padat/cair berpatokan pada air 4°C → BENAR." },
+
+      // KEY VERBS & FOREIGN-LOOKING WORDS (12)
+      { id: "sk13", cat: "verb", jp: `${h("進捗","しんちょく")}や${h("結果","けっか")}`, kana: "しんちょくやけっか", meaning: "Progres (kemajuan) dan hasil kerja", signal: "KUNCI 報告", example: "K3 No. 6: Menyampaikan progres/hasil ke atasan = 報告 → BENAR." },
+      { id: "sk14", cat: "verb", jp: `${e("伝","つた")}える`, kana: "つたえる", meaning: "Menyampaikan / memberitahukan", signal: "KATA KERJA", example: "K3 No. 6 & 7: Muncul di definisi 報告 & 連絡." },
+      { id: "sk15", cat: "verb", jp: `${h("従","したが")}います`, kana: "したがいます", meaning: "Mengikuti / mematuhi (instruksi atasan)", signal: "POSITIF ○", example: "K3 No. 3: Stop mesin, lapor, lalu patuhi instruksi atasan → BENAR." },
+      { id: "sk16", cat: "verb", jp: `さびる（${h("錆","さ")}びる）`, kana: "さびる", meaning: "Berkarat (besi kena oksigen)", signal: "KUNCI 酸化", example: "004 No. 5: Besi berkarat adalah contoh oksidasi (酸化) → BENAR." },
+      { id: "sk17", cat: "verb", jp: `${h("一例","いちれい")}である`, kana: "いちれいである", meaning: "Adalah salah satu contoh", signal: "POSITIF ○", example: "004 No. 5: 酸化の一例である = salah satu contoh oksidasi." },
+      { id: "sk18", cat: "verb", jp: `${h("取","と")}り${h("除","のぞ")}かれる`, kana: "とりのぞかれる", meaning: "Dihilangkan / dilepaskan (oksigennya)", signal: "KUNCI 還元", example: "004 No. 11: Reduksi (還元) = oksigen dilepaskan dari zat teroksidasi → BENAR." },
+      { id: "sk19", cat: "verb", jp: `${h("巻","ま")}き${h("込","こ")}まれる`, kana: "まきこまれる", meaning: "Terlilit / tertarik masuk ke dalam mesin", signal: "BAHAYA K3", example: "K3 No. 16: Pakai sarung tangan di mesin bor → bahaya terlilit → BENAR." },
+      { id: "sk20", cat: "verb", jp: `${h("落下物","らっかぶつ")}`, kana: "らっかぶつ", meaning: "Benda yang jatuh dari atas", signal: "KUNCI 安全靴", example: "K3 No. 18: Melindungi kaki dari benda jatuh = 安全靴, bukan kacamata!" },
+      { id: "sk21", cat: "verb", jp: `${h("記載","きさい")}されている`, kana: "きさいされている", meaning: "Tercantum / tertulis di dalamnya", signal: "KUNCI QC図", example: "002 No. 14 & 004 No. 1: Tercantum di QC工程図 → BENAR." },
+      { id: "sk22", cat: "verb", jp: `${h("習得","しゅうとく")}する`, kana: "しゅうとくする", meaning: "Menguasai / mempelajari hingga mahir", signal: "KUNCI OJT", example: "K3 No. 13: OJT = menguasai ilmu & skill lewat kerja nyata → BENAR." },
+      { id: "sk23", cat: "verb", jp: `${e("身","み")}につける`, kana: "みにつける", meaning: "Membiasakan / menanamkan pada diri", signal: "KUNCI 躾", example: "K3 No. 10: Shitsuke (躾) = membiasakan diri mematuhi aturan → BENAR." },
+      { id: "sk24", cat: "verb", jp: `${h("基準","きじゅん")}から${h("外","はず")}れる`, kana: "きじゅんからはずれる", meaning: "Keluar / melenceng dari standar", signal: "ERROR LINI", example: "002 No. 15: Jika keluar standar → WAJIB stop lini & lapor!" }
+    ];
+
+    // =========================================================================
+    // DATA 3: PETA KEMBARAN (ANTI-TUKAR SENSEI)
+    // =========================================================================
+    const TWIN_MAPS = [
+      {
+        title: "1. Kembaran ISO (Ujian 004 No. 2 & 12)",
+        rows: [
+          { k: "ISO 9001", v: `${h("品質","ひんしつ")}マネジメントシステム (Sistem Manajemen <strong>Kualitas</strong>)` },
+          { k: "ISO 14001", v: `${h("環境","かんきょう")}マネジメントシステム (Sistem Manajemen <strong>Lingkungan</strong>)` }
+        ],
+        hack: "Ingat angka lebih kecil (9001) = Kualitas (dasar pabrik). Angka 14001 = Lingkungan (Alam)."
+      },
+      {
+        title: "2. Trio 3R Sampah (Ujian 004 No. 3 & 9)",
+        rows: [
+          { k: "リデュース (Reduce)", v: `ごみの${h("発生","はっせい")}を<strong>${e("少","すく")}なくする</strong> (Mengurangi timbulnya sampah)` },
+          { k: "リユース (Reuse)", v: `使ったものを<strong>そのまま${h("繰","く")}り${e("返","かえ")}し${e("使","つか")}う</strong> (Pakai ulang apa adanya)` },
+          { k: "リサイクル (Recycle)", v: `ごみを${h("資源","しげん")}として<strong>${h("再生","さいせい")}利用する</strong> (Daur ulang jadi bahan baku baru)` }
+        ],
+        hack: "Sensei menukar Reduce ↔ Reuse ↔ Recycle! Cek 3 kata kunci: 少なくする / そのまま繰り返し / 再生."
+      },
+      {
+        title: "3. Trio 報・連・相 / Hou-Ren-Sou (Ujian K3 No. 6 & 7)",
+        rows: [
+          { k: `${h("報告","ほうこく")} (Houkoku)`, v: `${e("仕事","しごと")}の<strong>${h("進捗","しんちょく")}や${h("結果","けっか")}</strong>を伝える (Lapor progres & hasil kerja)` },
+          { k: `${h("連絡","れんらく")} (Renraku)`, v: `${h("事実","じじつ")}や${h("情報","じょうほう")}を関係者に伝える (Berbagi info/fakta/jadwal)` },
+          { k: `${h("相談","そうだん")} (Soudan)`, v: `<strong>トラブルや${e("分","わ")}からないこと</strong>を話し合う (Diskusi/tanya saat ada masalah)` }
+        ],
+        hack: "Di K3 No. 7, 'トラブル・分からないこと' ditempelkan ke 連絡 → SALAH, itu milik 相談!"
+      },
+      {
+        title: "4. Trio 三定 / Santei (Ujian K3 No. 11, 12, 17)",
+        rows: [
+          { k: `${h("定位","ていい")} (Tei-i)`, v: `ものを置く<strong>${e("場所","ばしょ")}</strong>を決める (Menentukan <strong>POSISI / TEMPAT</strong>)` },
+          { k: `${h("定品","ていひん")} (Tei-hin)`, v: `置く<strong>もの / ${h("種類","しゅるい")}</strong>を決める (Menentukan <strong>JENIS BARANG</strong>)` },
+          { k: `${h("定量","ていりょう")} (Tei-ryou)`, v: `置く<strong>${h("量","りょう")} / ${e("数","かず")}</strong>を決める (Menentukan <strong>JUMLAH</strong>)` }
+        ],
+        hack: "Lihat kanjinya: 位 = posisi, 品 = barang/jenis, 量 = jumlah! Di K3 No. 12, 定量 diisi 種類 → SALAH!"
+      },
+      {
+        title: "5. Kembaran 5S & QC Dasar (Ujian K3 No. 8–10 & Ujian 002)",
+        rows: [
+          { k: `${h("整理","せいり")} vs ${h("清掃","せいそう")} vs ${h("清潔","せいけつ")}`, v: `整理 = pisah butuh/tidak · 清掃 = bersih-bersih kotoran · 清潔 = jaga kondisi bersih` },
+          { k: "QCD vs QCDS", v: `QCD = Quality, Cost, <strong>Delivery (${h("納期","のうき")})</strong> · QCDS = QCD + <strong>Safety (${h("安全","あんぜん")})</strong>` },
+          { k: `${h("酸化","さんか")} vs ${h("還元","かんげん")}`, v: `酸化 = mengikat oksigen (besi berkarat) · 還元 = oksigen <strong>${h("取","と")}り${h("除","のぞ")}かれる</strong> (dilepas)` },
+          { k: "pH & Berat Jenis", v: `pH 7 = ${h("中性","ちゅうせい")} · pH makin kecil = makin asam · Emas (${h("金","きん")}) lebih berat dari Besi (${h("鉄","てつ")})` }
+        ],
+        hack: "Kalau muncul 掃除・汚れ・ゴミ (sapu/kotoran), itu pasti 清掃, bukan 清潔!"
+      }
+    ];
+
+    // =========================================================================
+    // DATA 4: ALL 48 TRUE/FALSE QUESTIONS ACROSS ALL 3 EXAMS
+    // =========================================================================
+    const ALL_QUESTIONS = [
+      // --- UJIAN 004: ISO / KIMIA / QC (15 SOAL) ---
+      {
+        id: "004-1", exam: "004", examLabel: "Ujian 004 · No. 1", missed: false, isTrue: true,
+        jpXray: `${S(`QC${h("工程図","こうていず")}には`)}、${h("管理項目","かんりこうもく")}や${h("管理方法","かんりほうほう")}などが${V(`${h("記載","きさい")}されている`)}。`,
+        jpPlain: `QC${h("工程図","こうていず")}には、${h("管理項目","かんりこうもく")}や${h("管理方法","かんりほうほう")}などが${h("記載","きさい")}されている。`,
+        idText: "Di dalam QC Process Chart tercantum item kontrol dan metode kontrol, dll.",
+        chunks: [["QC工程図には", "Di dalam Peta Proses QC"], ["管理項目や管理方法", "item kontrol & metode kontrol"], ["記載されている", "tercantum / tertulis"]],
+        why: "Benar! Soal ini bahkan muncul berulang dari Ujian 002 No. 14."
+      },
+      {
+        id: "004-2", exam: "004", examLabel: "Ujian 004 · No. 2", missed: true, isTrue: false,
+        jpXray: `${S("ISO 9001は")}、${T(`${h("環境","かんきょう")}マネジメントシステム`)}${V(`に${h("関","かん")}する${h("規格","きかく")}`)}である。`,
+        jpPlain: `ISO 9001は、${h("環境","かんきょう")}マネジメントシステムに${h("関","かん")}する${h("規格","きかく")}である。`,
+        idText: "ISO 9001 adalah standar yang berkaitan dengan sistem manajemen lingkungan.",
+        chunks: [["ISO 9001", "Standar Kualitas!"], ["環境 (かんきょう)", "Lingkungan (milik ISO 14001!)"], ["に関する規格", "standar yang berkaitan dengan"]],
+        why: "TUKAR KEMBARAN! ISO 9001 itu Kualitas (品質), sedangkan Lingkungan (環境) adalah ISO 14001."
+      },
+      {
+        id: "004-3", exam: "004", examLabel: "Ujian 004 · No. 3", missed: true, isTrue: false,
+        jpXray: `${S("リユースとは")}、ごみの${T(`${h("発生","はっせい")}を${e("少","すく")}なくする`)}ことである。`,
+        jpPlain: `リユースとは、ごみの${h("発生","はっせい")}を${e("少","すく")}なくすることである。`,
+        idText: "Reuse adalah mengurangi timbulnya sampah.",
+        chunks: [["リユース (Reuse)", "Pakai ulang apa adanya"], ["ごみの発生を少なくする", "mengurangi timbulnya sampah (milik Reduce!)"]],
+        why: "TUKAR KEMBARAN 3R! Mengurangi sampah = リデュース (Reduce), bukan リユース (Reuse)."
+      },
+      {
+        id: "004-4", exam: "004", examLabel: "Ujian 004 · No. 4", missed: false, isTrue: true,
+        jpXray: `${S("PH 7は")}${V(`${h("中性","ちゅうせい")}`)}である。`,
+        jpPlain: `PH 7は${h("中性","ちゅうせい")}である。`,
+        idText: "pH 7 adalah netral.",
+        chunks: [["PH 7", "Nilai pH 7"], ["中性 (ちゅうせい)", "Netral"]],
+        why: "Benar! pH 7 = netral, di bawah 7 = asam (酸性), di atas 7 = basa (アルカリ性)."
+      },
+      {
+        id: "004-5", exam: "004", examLabel: "Ujian 004 · No. 5", missed: true, isTrue: true,
+        jpXray: `${S(`${h("鉄","てつ")}が`)}${V("さびる")}ことは、${S(`${h("酸化","さんか")}`)}の${V(`${h("一例","いちれい")}`)}である。`,
+        jpPlain: `${h("鉄","てつ")}がさびることは、${h("酸化","さんか")}の${h("一例","いちれい")}である。`,
+        idText: "Besi yang berkarat adalah salah satu contoh oksidasi.",
+        chunks: [["鉄 (てつ)", "Besi"], ["さびる", "berkarat"], ["酸化の一例", "salah satu contoh oksidasi"]],
+        why: "BENAR! Kemarin kamu salah karena kata 'さびる' (berkarat) & '一例' (salah satu contoh) terasa asing."
+      },
+      {
+        id: "004-6", exam: "004", examLabel: "Ujian 004 · No. 6", missed: false, isTrue: true,
+        jpXray: `${S("メートル、キログラム、秒は")}、${V(`SI${h("基本単位","きほんたんい")}`)}である。`,
+        jpPlain: `メートル、キログラム、${e("秒","びょう")}は、SI${h("基本単位","きほんたんい")}である。`,
+        idText: "Meter, kilogram, dan detik adalah satuan dasar SI.",
+        chunks: [["メートル・キログラム・秒", "m, kg, detik"], ["SI基本単位", "Satuan dasar SI"]],
+        why: "Benar! m (panjang), kg (massa), s/秒 (waktu) adalah satuan dasar SI."
+      },
+      {
+        id: "004-7", exam: "004", examLabel: "Ujian 004 · No. 7", missed: false, isTrue: true,
+        jpXray: `${S(`${h("固体","こたい")}や${h("液体","えきたい")}の${h("比重","ひじゅう")}は`)}、4℃の${e("水","みず")}を${V(`${h("基準","きじゅん")}にする`)}。`,
+        jpPlain: `${h("固体","こたい")}や${h("液体","えきたい")}の${h("比重","ひじゅう")}は、4℃の${e("水","みず")}を${h("基準","きじゅん")}にする。`,
+        idText: "Berat jenis zat padat dan cair menggunakan air bersuhu 4°C sebagai patokan.",
+        chunks: [["固体・液体", "zat padat & cair"], ["比重 (ひじゅう)", "berat jenis"], ["4℃の水を基準にする", "berpatokan pada air 4°C"]],
+        why: "Benar! Air 4°C memiliki kerapatan 1 g/cm³ sehingga jadi standar berat jenis."
+      },
+      {
+        id: "004-8", exam: "004", examLabel: "Ujian 004 · No. 8", missed: false, isTrue: true,
+        jpXray: `${S(`QC${e("七","なな")}つ${h("道具","どうぐ")}は`)}、${h("工程","こうてい")}の${h("管理","かんり")}や${h("改善","かいぜん")}に${V(`${e("使","つか")}われる`)}。`,
+        jpPlain: `QC${e("七","なな")}つ${h("道具","どうぐ")}は、${h("工程","こうてい")}の${h("管理","かんり")}や${h("改善","かいぜん")}に${e("使","つか")}われる。`,
+        idText: "7 Alat QC digunakan untuk pengelolaan dan perbaikan proses.",
+        chunks: [["QC七つ道具", "7 Alat QC"], ["工程の管理や改善", "pengelolaan & perbaikan proses"], ["使われる", "digunakan"]],
+        why: "Benar! Definisi langsung dari buku materi."
+      },
+      {
+        id: "004-9", exam: "004", examLabel: "Ujian 004 · No. 9", missed: false, isTrue: false,
+        jpXray: `${S("リサイクルとは")}、${e("使","つか")}ったものを${T(`そのまま${h("繰","く")}り${e("返","かえ")}し${e("使","つか")}う`)}ことである。`,
+        jpPlain: `リサイクルとは、${e("使","つか")}ったものをそのまま${h("繰","く")}り${e("返","かえ")}し${e("使","つか")}うことである。`,
+        idText: "Recycle adalah memakai barang bekas berulang-ulang apa adanya.",
+        chunks: [["リサイクル (Recycle)", "Daur ulang jadi bahan baku baru"], ["そのまま繰り返し使う", "dipakai ulang apa adanya (milik Reuse!)"]],
+        why: "TUKAR KEMBARAN 3R! Dipakai ulang apa adanya = リユース (Reuse), bukan リサイクル."
+      },
+      {
+        id: "004-10", exam: "004", examLabel: "Ujian 004 · No. 10", missed: true, isTrue: true,
+        jpXray: `${S(`PHの${h("値","あたい")}`)}が${V(`${e("小","ちい")}さいほど`)}、${S(`${h("酸性","さんせい")}`)}が${V(`${e("強","つよ")}い`)}。`,
+        jpPlain: `PHの${h("値","あたい")}が${e("小","ちい")}さいほど、${h("酸性","さんせい")}が${e("強","つよ")}い。`,
+        idText: "Semakin kecil nilai pH, semakin kuat sifat asamnya.",
+        chunks: [["値 (あたい)", "nilai / angka"], ["小さいほど", "semakin kecil"], ["酸性が強い", "asamnya semakin kuat"]],
+        why: "BENAR! pH 1 jauh lebih asam daripada pH 6. Ingat pola 「〜ほど」 = semakin... semakin..."
+      },
+      {
+        id: "004-11", exam: "004", examLabel: "Ujian 004 · No. 11", missed: false, isTrue: true,
+        jpXray: `${S(`${h("還元","かんげん")}とは`)}、${h("酸化","さんか")}された${h("物質","ぶっしつ")}から${h("酸素","さんそ")}が${V(`${h("取","と")}り${h("除","のぞ")}かれる`)}ことである。`,
+        jpPlain: `${h("還元","かんげん")}とは、${h("酸化","さんか")}された${h("物質","ぶっしつ")}から${h("酸素","さんそ")}が${h("取","と")}り${h("除","のぞ")}かれることである。`,
+        idText: "Reduksi adalah proses dihilangkannya oksigen dari zat yang telah teroksidasi.",
+        chunks: [["還元 (かんげん)", "Reduksi"], ["酸素 (さんそ)", "Oksigen"], ["取り除かれる", "dihilangkan / dilepaskan"]],
+        why: "Benar! Oksidasi = mengikat oksigen, Reduksi = melepas/menghilangkan oksigen."
+      },
+      {
+        id: "004-12", exam: "004", examLabel: "Ujian 004 · No. 12", missed: true, isTrue: false,
+        jpXray: `${S("ISO 14001は")}、${T(`${h("品質","ひんしつ")}マネジメントシステム`)}${V(`に${h("関","かん")}する${h("規格","きかく")}`)}である。`,
+        jpPlain: `ISO 14001は、${h("品質","ひんしつ")}マネジメントシステムに${h("関","かん")}する${h("規格","きかく")}である。`,
+        idText: "ISO 14001 adalah standar yang berkaitan dengan sistem manajemen kualitas.",
+        chunks: [["ISO 14001", "Standar Lingkungan (環境)!"], ["品質 (ひんしつ)", "Kualitas (milik ISO 9001!)"]],
+        why: "TUKAR KEMBARAN dengan No. 2! ISO 14001 = Lingkungan (環境), bukan Kualitas (品質)."
+      },
+      {
+        id: "004-13", exam: "004", examLabel: "Ujian 004 · No. 13", missed: false, isTrue: true,
+        jpXray: `${S(`${h("散布図","さんぷず")}は`)}、${e("二","ふた")}つのデータの${V(`${h("関係","かんけい")}を${e("調","しら")}べる`)}ために${e("使","つか")}われる。`,
+        jpPlain: `${h("散布図","さんぷず")}は、${e("二","ふた")}つのデータの${h("関係","かんけい")}を${e("調","しら")}べるために${e("使","つか")}われる。`,
+        idText: "Diagram pencar (scatter diagram) digunakan untuk memeriksa hubungan antara dua data.",
+        chunks: [["散布図 (さんぷず)", "Diagram pencar"], ["二つのデータの関係", "hubungan 2 data"], ["調べる", "memeriksa / menyelidiki"]],
+        why: "Benar! Fungsi utama 散布図 adalah melihat korelasi/hubungan 2 variabel data."
+      },
+      {
+        id: "004-14", exam: "004", examLabel: "Ujian 004 · No. 14", missed: false, isTrue: false,
+        jpXray: `${S("1メートルは")}${T("100ミリメートル")}である。`,
+        jpPlain: `1メートルは100ミリメートルである。`,
+        idText: "1 meter adalah 100 milimeter.",
+        chunks: [["1メートル", "1 meter = 100 cm = 1.000 mm"], ["100ミリメートル", "Salah (kurang satu nol!)"]],
+        why: "SALAH! 1 m = 1.000 mm (100 cm). Sensei sengaja kurangin satu angka nol."
+      },
+      {
+        id: "004-15", exam: "004", examLabel: "Ujian 004 · No. 15", missed: true, isTrue: true,
+        jpXray: `${S(`${h("金","きん")}の${h("比重","ひじゅう")}は`)}、${S(`${h("鉄","てつ")}の${h("比重","ひじゅう")}`)}${V(`より${e("大","おお")}きい`)}。`,
+        jpPlain: `${h("金","きん")}の${h("比重","ひじゅう")}は、${h("鉄","てつ")}の${h("比重","ひじゅう")}より${e("大","おお")}きい。`,
+        idText: "Berat jenis emas lebih besar daripada berat jenis besi.",
+        chunks: [["金 (きん)", "Emas (berat jenis ~19.3)"], ["鉄 (てつ)", "Besi (berat jenis ~7.87)"], ["より大きい", "lebih besar daripada"]],
+        why: "BENAR! Emas jauh lebih berat/padat dibanding besi pada ukuran yang sama."
+      },
+
+      // --- UJIAN K3 / 5S / HOURENSOU / SANTEI (18 SOAL) ---
+      {
+        id: "k3-1", exam: "k3", examLabel: "Ujian K3 · No. 1", missed: false, isTrue: true,
+        jpXray: `${S(`${h("製造現場","せいぞうげんば")}には`)}、${h("高温","こうおん")}、${h("重量物","じゅうりょうぶつ")}、${h("機械設備","きかいせつび")}、${h("化学物質","かがくぶっしつ")}など、${V(`${e("多","おお")}くの${h("危険","きけん")}があります`)}。`,
+        jpPlain: `${h("製造現場","せいぞうげんば")}には、${h("高温","こうおん")}、${h("重量物","じゅうりょうぶつ")}、${h("機械設備","きかいせつび")}、${h("化学物質","かがくぶっしつ")}など、${e("多","おお")}くの${h("危険","きけん")}があります。`,
+        idText: "Di lokasi manufaktur terdapat banyak bahaya seperti suhu tinggi, benda berat, mesin, dan bahan kimia.",
+        chunks: [["高温 / 重量物", "suhu tinggi / benda berat"], ["化学物質", "bahan kimia"], ["多くの危険があります", "ada banyak bahaya"]],
+        why: "Benar! Fakta umum keselamatan pabrik."
+      },
+      {
+        id: "k3-2", exam: "k3", examLabel: "Ujian K3 · No. 2", missed: false, isTrue: false,
+        jpXray: `${S(`${e("知","し")}らない${h("機械","きかい")}や${h("道具","どうぐ")}でも`)}、${e("使","つか")}い${e("方","かた")}が${e("分","わ")}かれば、${T(`${h("上司","じょうし")}に${e("聞","き")}かずに${e("使","つか")}ってもよいです`)}。`,
+        jpPlain: `${e("知","し")}らない${h("機械","きかい")}や${h("道具","どうぐ")}でも、${e("使","つか")}い${e("方","かた")}が${e("分","わ")}かれば、${h("上司","じょうし")}に${e("聞","き")}かずに${e("使","つか")}ってもよいです。`,
+        idText: "Mesin/alat yang tidak dikenal sekalipun, asal tahu cara pakainya, boleh dipakai tanpa bertanya ke atasan.",
+        chunks: [["知らない機械", "mesin yang tidak dikenal"], ["上司に聞かずに", "TANPA bertanya ke atasan"], ["使ってもよい", "boleh dipakai (RACUN!)"]],
+        why: "EKOR RACUN! Di pabrik Jepang, memakai mesin tanpa izin/bertanya ke atasan = PASTI SALAH."
+      },
+      {
+        id: "k3-3", exam: "k3", examLabel: "Ujian K3 · No. 3", missed: false, isTrue: true,
+        jpXray: `${S(`${h("機械","きかい")}から${h("異常","いじょう")}な${e("音","おと")}や${h("振動","しんどう")}が${h("発生","はっせい")}した${h("場合","ばあい")}は`)}、${h("機械","きかい")}を${e("止","と")}めて${h("上司","じょうし")}に${h("報告","ほうこく")}し、その${h("指示","しじ")}に${V(`${h("従","したが")}います`)}。`,
+        jpPlain: `${h("機械","きかい")}から${h("異常","いじょう")}な${e("音","おと")}や${h("振動","しんどう")}が${h("発生","はっせい")}した${h("場合","ばあい")}は、${h("機械","きかい")}を${e("止","と")}めて${h("上司","じょうし")}に${h("報告","ほうこく")}し、その${h("指示","しじ")}に${h("従","したが")}います。`,
+        idText: "Jika muncul suara/getaran abnormal dari mesin, hentikan mesin, lapor atasan, dan patuhi instruksinya.",
+        chunks: [["異常な音や振動", "suara/getaran abnormal"], ["止めて報告し", "stop lalu lapor"], ["指示に従います", "patuhi instruksi"]],
+        why: "Benar! Prosedur wajib K3: Stop → Lapor → Ikuti instruksi."
+      },
+      {
+        id: "k3-4", exam: "k3", examLabel: "Ujian K3 · No. 4", missed: false, isTrue: false,
+        jpXray: `${S(`${h("労働安全衛生法","ろうどうあんぜんえいせいほう")}は`)}、${T(`${e("会社","かいしゃ")}だけが${h("守","まも")}ればよく`)}、${h("作業者","さぎょうしゃ")}は${T(`${h("守","まも")}る${h("必要","ひつよう")}がありません`)}。`,
+        jpPlain: `${h("労働安全衛生法","ろうどうあんぜんえいせいほう")}は、${e("会社","かいしゃ")}だけが${h("守","まも")}ればよく、${h("作業者","さぎょうしゃ")}は${h("守","まも")}る${h("必要","ひつよう")}がありません。`,
+        idText: "UU Keselamatan & Kesehatan Kerja cukup dipatuhi perusahaan saja, pekerja tidak perlu mematuhinya.",
+        chunks: [["会社だけが守ればよく", "cukup perusahaan saja yang patuh"], ["守る必要がありません", "tidak perlu mematuhi (RACUN!)"]],
+        why: "EKOR RACUN! Baik perusahaan MAUPUN pekerja wajib mematuhi UU K3."
+      },
+      {
+        id: "k3-5", exam: "k3", examLabel: "Ujian K3 · No. 5", missed: false, isTrue: false,
+        jpXray: `${h("安全","あんぜん")}な${h("服装","ふくそう")}であれば、${T(`ひらひらした${e("服","ふく")}`)}を${e("着","き")}て${h("作業","さぎょう")}しても${T(`${e("問題","もんだい")}ありません`)}。`,
+        jpPlain: `${h("安全","あんぜん")}な${h("服装","ふくそう")}であれば、ひらひらした${e("服","ふく")}を${e("着","き")}て${h("作業","さぎょう")}しても${e("問題","もんだい")}ありません。`,
+        idText: "Asalkan pakaian aman, bekerja memakai baju yang berkibar-kibar pun tidak masalah.",
+        chunks: [["ひらひらした服", "baju longgar/berkibar"], ["問題ありません", "tidak masalah (RACUN!)"]],
+        why: "EKOR RACUN! Baju berkibar sangat berbahaya karena bisa tersangkut mesin berputar."
+      },
+      {
+        id: "k3-6", exam: "k3", examLabel: "Ujian K3 · No. 6", missed: true, isTrue: true,
+        jpXray: `${S(`「${h("報告","ほうこく")}」とは`)}、${e("仕事","しごと")}の${V(`${h("進捗","しんちょく")}や${h("結果","けっか")}`)}などを${h("先輩","せんぱい")}や${h("上司","じょうし")}に${V(`${e("伝","つた")}える`)}ことです。`,
+        jpPlain: `「${h("報告","ほうこく")}」とは、${e("仕事","しごと")}の${h("進捗","しんちょく")}や${h("結果","けっか")}などを${h("先輩","せんぱい")}や${h("上司","じょうし")}に${e("伝","つた")}えることです。`,
+        idText: "'Laporan (Houkoku)' adalah menyampaikan progres dan hasil pekerjaan ke senior atau atasan.",
+        chunks: [["報告 (ほうこく)", "Laporan"], ["進捗 (しんちょく)", "progres / kemajuan"], ["伝える", "menyampaikan"]],
+        why: "BENAR! Kemarin kamu salah karena kata '進捗' (progres) belum familiar."
+      },
+      {
+        id: "k3-7", exam: "k3", examLabel: "Ujian K3 · No. 7", missed: true, isTrue: false,
+        jpXray: `${S(`「${h("連絡","れんらく")}」とは`)}、${T(`トラブルが${h("発生","はっせい")}した${h("場合","ばあい")}や、${e("分","わ")}からないこと`)}を${h("先輩","せんぱい")}や${h("上司","じょうし")}に${e("伝","つた")}えることです。`,
+        jpPlain: `「${h("連絡","れんらく")}」とは、トラブルが${h("発生","はっせい")}した${h("場合","ばあい")}や、${e("分","わ")}からないことを${h("先輩","せんぱい")}や${h("上司","じょうし")}に${e("伝","つた")}えることです。`,
+        idText: "'Kontak (Renraku)' adalah menyampaikan saat terjadi masalah atau hal yang tidak dimengerti ke senior/atasan.",
+        chunks: [["連絡 (れんらく)", "Berbagi info/jadwal sederhana"], ["トラブル・分からないこと", "masalah / hal tak dimengerti (milik 相談!)"]],
+        why: "TUKAR KEMBARAN 報連相! Hal yang tidak dimengerti & masalah itu masuk 相談 (Konsultasi), bukan 連絡."
+      },
+      {
+        id: "k3-8", exam: "k3", examLabel: "Ujian K3 · No. 8", missed: false, isTrue: true,
+        jpXray: `${S(`5Sの「${h("整理","せいり")}」とは`)}、${V(`${e("要","い")}るものと${e("要","い")}らないものを${e("分","わ")}けて`)}、${e("要","い")}らないものをなくすことです。`,
+        jpPlain: `5Sの「${h("整理","せいり")}」とは、${e("要","い")}るものと${e("要","い")}らないものを${e("分","わ")}けて、${e("要","い")}らないものをなくすことです。`,
+        idText: "'Seiri' dalam 5S adalah memisahkan barang yang perlu dan tidak perlu, lalu membuang yang tidak perlu.",
+        chunks: [["整理 (せいり)", "Ringkas"], ["要る / 要らない", "perlu / tidak perlu"], ["分けてなくす", "pisahkan lalu singkirkan"]],
+        why: "Benar! Definisi baku 整理."
+      },
+      {
+        id: "k3-9", exam: "k3", examLabel: "Ujian K3 · No. 9", missed: false, isTrue: false,
+        jpXray: `${S(`5Sの「${h("清潔","せいけつ")}」とは`)}、きれいに${T(`${h("掃除","そうじ")}して、${h("汚","よご")}れやゴミをなくす`)}ことです。`,
+        jpPlain: `5Sの「${h("清潔","せいけつ")}」とは、きれいに${h("掃除","そうじ")}して、${h("汚","よご")}れやゴミをなくすことです。`,
+        idText: "'Seiketsu' dalam 5S adalah membersihkan dengan rapi dan menghilangkan kotoran/sampah.",
+        chunks: [["清潔 (せいけつ)", "Merawat / menjaga kondisi bersih"], ["掃除して汚れやゴミをなくす", "menyapu & buang sampah (milik 清掃!)"]],
+        why: "TUKAR KEMBARAN 5S! Menyapu kotoran & sampah = 清掃 (Seisou), bukan 清潔."
+      },
+      {
+        id: "k3-10", exam: "k3", examLabel: "Ujian K3 · No. 10", missed: false, isTrue: true,
+        jpXray: `${S(`5Sの「${h("躾","しつけ")}」とは`)}、ルールを${h("守","まも")}る${h("習慣","しゅうかん")}を${V(`${e("身","み")}につける`)}ことです。`,
+        jpPlain: `5Sの「${h("躾","しつけ")}」とは、ルールを${h("守","まも")}る${h("習慣","しゅうかん")}を${e("身","み")}につけることです。`,
+        idText: "'Shitsuke' dalam 5S adalah menanamkan kebiasaan mematuhi aturan.",
+        chunks: [["躾 (しつけ)", "Rajin / Disiplin"], ["習慣 (しゅうかん)", "kebiasaan"], ["身につける", "menanamkan pada diri"]],
+        why: "Benar! Definisi baku 躾."
+      },
+      {
+        id: "k3-11", exam: "k3", examLabel: "Ujian K3 · No. 11", missed: false, isTrue: true,
+        jpXray: `${S(`${h("三定","さんてい")}の「${h("定位","ていい")}」とは`)}、ものを${e("置","お")}く${V(`${e("場所","ばしょ")}を${e("決","き")}める`)}ことです。`,
+        jpPlain: `${h("三定","さんてい")}の「${h("定位","ていい")}」とは、ものを${e("置","お")}く${e("場所","ばしょ")}を${e("決","き")}めることです。`,
+        idText: "'Tei-i' dalam Santei adalah menentukan tempat untuk meletakkan barang.",
+        chunks: [["定位 (ていい)", "Posisi tetap (位 = posisi)"], ["場所を決める", "menentukan tempat"]],
+        why: "Benar! 位 = posisi/tempat."
+      },
+      {
+        id: "k3-12", exam: "k3", examLabel: "Ujian K3 · No. 12", missed: true, isTrue: false,
+        jpXray: `${S(`${h("三定","さんてい")}の「${h("定量","ていりょう")}」とは`)}、${e("決","き")}めた${e("場所","ばしょ")}に${e("置","お")}くものの${T(`${h("種類","しゅるい")}を${e("決","き")}める`)}ことです。`,
+        jpPlain: `${h("三定","さんてい")}の「${h("定量","ていりょう")}」とは、${e("決","き")}めた${e("場所","ばしょ")}に${e("置","お")}くものの${h("種類","しゅるい")}を${e("決","き")}めることです。`,
+        idText: "'Teiryou' dalam Santei adalah menentukan jenis barang yang diletakkan di tempat yang ditentukan.",
+        chunks: [["定量 (ていりょう)", "JUMLAH tetap (量 = jumlah)"], ["種類を決める", "menentukan JENIS (milik 定品!)"]],
+        why: "TUKAR KEMBARAN 三定! 定量 = menentukan jumlah (量), sedangkan jenis (種類) adalah 定品 (lihat No. 17!)."
+      },
+      {
+        id: "k3-13", exam: "k3", examLabel: "Ujian K3 · No. 13", missed: false, isTrue: true,
+        jpXray: `${S("OJTとは")}、${h("実際","じっさい")}の${e("仕事","しごと")}を${e("通","とお")}して、${h("業務","ぎょうむ")}に${h("必要","ひつよう")}な${h("知識","ちしき")}やスキルを${V(`${h("習得","しゅうとく")}する`)}${h("教育方法","きょういくほうほう")}です。`,
+        jpPlain: `OJTとは、${h("実際","じっさい")}の${e("仕事","しごと")}を${e("通","とお")}して、${h("業務","ぎょうむ")}に${h("必要","ひつよう")}な${h("知識","ちしき")}やスキルを${h("習得","しゅうとく")}する${h("教育方法","きょういくほうほう")}です。`,
+        idText: "OJT adalah metode pelatihan untuk menguasai ilmu dan skill kerja melalui pekerjaan nyata.",
+        chunks: [["実際の仕事を通して", "melalui kerja nyata"], ["知識やスキルを習得する", "menguasai ilmu & skill"]],
+        why: "Benar! OJT = On-the-Job Training."
+      },
+      {
+        id: "k3-14", exam: "k3", examLabel: "Ujian K3 · No. 14", missed: false, isTrue: true,
+        jpXray: `${S(`KYTの${e("第","だい")}1ラウンドでは`)}、${h("職場","しょくば")}にどんな${V(`${h("危険","きけん")}があるかを${e("考","かんが")}えます`)}。`,
+        jpPlain: `KYTの${e("第","だい")}1ラウンドでは、${h("職場","しょくば")}にどんな${h("危険","きけん")}があるかを${e("考","かんが")}えます。`,
+        idText: "Pada ronde 1 KYT, kita memikirkan bahaya apa saja yang ada di tempat kerja.",
+        chunks: [["KYT第1ラウンド", "Ronde 1 KYT (把握現状)"], ["どんな危険があるか", "bahaya apa yang ada"]],
+        why: "Benar! Ronde 1 KYT adalah mengidentifikasi potensi bahaya di tempat kerja."
+      },
+      {
+        id: "k3-15", exam: "k3", examLabel: "Ujian K3 · No. 15", missed: false, isTrue: true,
+        jpXray: `${S(`${h("作業","さぎょう")}に${h("適","てき")}した${h("保護具","ほごぐ")}を`)}${V(`${h("使用","しよう")}しなければなりません`)}。`,
+        jpPlain: `${h("作業","さぎょう")}に${h("適","てき")}した${h("保護具","ほごぐ")}を${h("使用","しよう")}しなければなりません。`,
+        idText: "Harus menggunakan alat pelindung diri (APD) yang sesuai dengan pekerjaan.",
+        chunks: [["適した保護具", "APD yang sesuai"], ["使用しなければなりません", "harus digunakan"]],
+        why: "Benar! Aturan wajib K3."
+      },
+      {
+        id: "k3-16", exam: "k3", examLabel: "Ujian K3 · No. 16", missed: false, isTrue: true,
+        jpXray: `${S(`ボール${h("盤作業","ばんさぎょう")}では`)}、${h("手袋","てぶくろ")}を${h("使用","しよう")}すると、${h("機械","きかい")}に${V(`${h("巻","ま")}き${h("込","こ")}まれる${h("危険","きけん")}`)}があります。`,
+        jpPlain: `ボール${h("盤作業","ばんさぎょう")}では、${h("手袋","てぶくろ")}を${h("使用","しよう")}すると、${h("機械","きかい")}に${h("巻","ま")}き${h("込","こ")}まれる${h("危険","きけん")}があります。`,
+        idText: "Pada pekerjaan mesin bor (ball-ban), memakai sarung tangan berisiko terlilit ke dalam mesin.",
+        chunks: [["ボール盤作業", "pekerjaan mesin bor"], ["手袋", "sarung tangan"], ["巻き込まれる危険", "bahaya terlilit mesin"]],
+        why: "Benar! Mesin berputar (bor/bubut) melarang sarung tangan kain karena bisa melilit tangan."
+      },
+      {
+        id: "k3-17", exam: "k3", examLabel: "Ujian K3 · No. 17", missed: false, isTrue: true,
+        jpXray: `${S(`${h("定品","ていひん")}とは`)}、${e("決","き")}めた${e("場所","ばしょ")}に${V(`${e("置","お")}くものを${e("決","き")}める`)}ことです。`,
+        jpPlain: `${h("定品","ていひん")}とは、${e("決","き")}めた${e("場所","ばしょ")}に${e("置","お")}くものを${e("決","き")}めることです。`,
+        idText: "Teihin adalah menentukan barang apa yang diletakkan di tempat yang sudah ditentukan.",
+        chunks: [["定品 (ていひん)", "Barang tetap (品 = barang)"], ["置くものを決める", "menentukan barangnya"]],
+        why: "Benar! Soal ini sekaligus membocorkan bahwa No. 12 (定量) salah!"
+      },
+      {
+        id: "k3-18", exam: "k3", examLabel: "Ujian K3 · No. 18", missed: false, isTrue: false,
+        jpXray: `${S(`${h("保護","ほご")}メガネは`)}、${T(`${e("足","あし")}への${h("落下物","らっかぶつ")}から${e("足","あし")}を${h("保護","ほご")}`)}するために${h("使用","しよう")}します。`,
+        jpPlain: `${h("保護","ほご")}メガネは、${e("足","あし")}への${h("落下物","らっかぶつ")}から${e("足","あし")}を${h("保護","ほご")}するために${h("使用","しよう")}します。`,
+        idText: "Kacamata pelindung digunakan untuk melindungi kaki dari benda jatuh ke kaki.",
+        chunks: [["保護メガネ", "Kacamata pelindung (untuk MATA!)"], ["足への落下物", "benda jatuh ke KAKI (tugas 安全靴!)"]],
+        why: "TUKAR FUNGSI APD! Melindungi kaki dari benda jatuh itu tugas sepatu safety (安全靴), bukan kacamata."
+      },
+
+      // --- UJIAN 002: QC DASAR (15 SOAL) ---
+      {
+        id: "002-1", exam: "002", examLabel: "Ujian 002 · No. 1", missed: true, isTrue: true,
+        jpXray: `${S(`${h("品質","ひんしつ")}とは`)}、${h("製品","せいひん")}やサービスが${h("顧客","こきゃく")}の${h("期待","きたい")}や${h("要求","ようきゅう")}をどれだけ${V(`${h("満","み")}たしているかを${h("示","しめ")}す`)}ものである。`,
+        jpPlain: `${h("品質","ひんしつ")}とは、${h("製品","せいひん")}やサービスが${h("顧客","こきゃく")}の${h("期待","きたい")}や${h("要求","ようきゅう")}をどれだけ${h("満","み")}たしているかを${h("示","しめ")}すものである。`,
+        idText: "Kualitas adalah ukuran seberapa jauh produk/layanan memenuhi harapan & permintaan pelanggan.",
+        chunks: [["顧客の期待や要求", "harapan & permintaan pelanggan"], ["満たしている", "memenuhi"], ["示すもの", "yang menunjukkan"]],
+        why: "Benar! Definisi resmi 品質 dari buku materi."
+      },
+      {
+        id: "002-2", exam: "002", examLabel: "Ujian 002 · No. 2", missed: true, isTrue: false,
+        jpXray: `${S("QCDとは")}、${h("品質","ひんしつ")}（Quality）、コスト（Cost）、${T(`${h("安全","あんぜん")}（Safety）`)}のことである。`,
+        jpPlain: `QCDとは、${h("品質","ひんしつ")}（Quality）、コスト（Cost）、${h("安全","あんぜん")}（Safety）のことである。`,
+        idText: "QCD adalah Quality, Cost, dan Safety.",
+        chunks: [["QCD", "Quality, Cost, Delivery"], ["安全 (Safety)", "Salah! Safety itu huruf S di QCDS"]],
+        why: "TUKAR HURUF! D di QCD adalah Delivery (納期), bukan Safety."
+      },
+      {
+        id: "002-3", exam: "002", examLabel: "Ujian 002 · No. 3", missed: false, isTrue: true,
+        jpXray: `${S("QCDSは")}、QCDに${V(`${h("安全","あんぜん")}（Safety）を${h("加","くわ")}えた`)}ものである。`,
+        jpPlain: `QCDSは、QCDに${h("安全","あんぜん")}（Safety）を${h("加","くわ")}えたものである。`,
+        idText: "QCDS adalah QCD yang ditambah Safety.",
+        chunks: [["加えたもの", "yang ditambahkan"]],
+        why: "Benar! QCDS = QCD + Safety."
+      },
+      {
+        id: "002-4", exam: "002", examLabel: "Ujian 002 · No. 4", missed: true, isTrue: false,
+        jpXray: `${S(`${h("納期","のうき")}とは`)}、${h("製品","せいひん")}を${h("製造","せいぞう")}するために${T(`かかる${h("費用","ひよう")}`)}のことである。`,
+        jpPlain: `${h("納期","のうき")}とは、${h("製品","せいひん")}を${h("製造","せいぞう")}するためにかかる${h("費用","ひよう")}のことである。`,
+        idText: "Nouki (batas pengiriman) adalah biaya yang dibutuhkan untuk memproduksi produk.",
+        chunks: [["納期 (のうき)", "Batas waktu pengiriman"], ["かかる費用", "biaya yang keluar (milik コスト!)"]],
+        why: "TUKAR DEFINISI! Biaya produksi adalah コスト (Cost), bukan 納期."
+      },
+      {
+        id: "002-5", exam: "002", examLabel: "Ujian 002 · No. 5", missed: false, isTrue: true,
+        jpXray: `${S("コストには")}、${h("原材料費","げんざいりょうひ")}や${h("人件費","じんけんひ")}などが${V(`${h("含","ふく")}まれる`)}。`,
+        jpPlain: `コストには、${h("原材料費","げんざいりょうひ")}や${h("人件費","じんけんひ")}などが${h("含","ふく")}まれる。`,
+        idText: "Di dalam Cost termasuk biaya bahan baku dan biaya tenaga kerja.",
+        chunks: [["原材料費 / 人件費", "biaya bahan baku / tenaga kerja"], ["含まれる", "termasuk di dalamnya"]],
+        why: "Benar! Keduanya komponen utama Cost."
+      },
+      {
+        id: "002-6", exam: "002", examLabel: "Ujian 002 · No. 6", missed: false, isTrue: false,
+        jpXray: `${S("Manとは")}、${h("製品","せいひん")}を${h("製造","せいぞう")}するために${h("使用","しよう")}する${T(`${h("機械","きかい")}や${h("設備","せつび")}`)}のことである。`,
+        jpPlain: `Manとは、${h("製品","せいひん")}を${h("製造","せいぞう")}するために${h("使用","しよう")}する${h("機械","きかい")}や${h("設備","せつび")}のことである。`,
+        idText: "Man adalah mesin dan peralatan untuk memproduksi produk.",
+        chunks: [["Man", "Manusia / Pekerja (作業者)"], ["機械や設備", "mesin & peralatan (milik Machine!)"]],
+        why: "TUKAR KEMBARAN 4M! Mesin & peralatan adalah Machine, bukan Man."
+      },
+      {
+        id: "002-7", exam: "002", examLabel: "Ujian 002 · No. 7", missed: false, isTrue: true,
+        jpXray: `${S("4Mには")}、${V("Man、Machine、Material、Method")}がある。`,
+        jpPlain: `4Mには、Man、Machine、Material、Methodがある。`,
+        idText: "Dalam 4M ada Man, Machine, Material, Method.",
+        chunks: [["4M", "Man, Machine, Material, Method"]],
+        why: "Benar! 4M manufaktur yang baku."
+      },
+      {
+        id: "002-8", exam: "002", examLabel: "Ujian 002 · No. 8", missed: false, isTrue: false,
+        jpXray: `${h("作業方法","さぎょうほうほう")}や${h("手順","てじゅん")}が${V(`${h("異","こと")}なっても`)}、${h("製品","せいひん")}の${h("品質","ひんしつ")}は${T(`${h("必","かなら")}ず${e("同","おな")}じになる`)}。`,
+        jpPlain: `${h("作業方法","さぎょうほうほう")}や${h("手順","てじゅん")}が${h("異","こと")}なっても、${h("製品","せいひん")}の${h("品質","ひんしつ")}は${h("必","かなら")}ず${e("同","おな")}じになる。`,
+        idText: "Meskipun metode & prosedur kerja berbeda, kualitas produk pasti sama.",
+        chunks: [["異なっても", "meskipun berbeda"], ["必ず同じになる", "pasti jadi sama (RACUN!)"]],
+        why: "EKOR RACUN! Cara beda → kualitas pasti bervariasi/tidak stabil."
+      },
+      {
+        id: "002-9", exam: "002", examLabel: "Ujian 002 · No. 9", missed: false, isTrue: true,
+        jpXray: `${S(`${h("三現主義","さんげんしゅぎ")}とは`)}、${V(`${h("現場","げんば")}・${h("現物","げんぶつ")}・${h("現実","げんじつ")}`)}の3つを${e("大切","たいせつ")}にする${e("考","かんが")}え${e("方","かた")}である。`,
+        jpPlain: `${h("三現主義","さんげんしゅぎ")}とは、${h("現場","げんば")}・${h("現物","げんぶつ")}・${h("現実","げんじつ")}の3つを${e("大切","たいせつ")}にする${e("考","かんが")}え${e("方","かた")}である。`,
+        idText: "Sangen Shugi adalah cara berpikir yang mementingkan Genba, Genbutsu, Genjitsu.",
+        chunks: [["現場・現物・現実", "Lokasi, Barang asli, Kenyataan"]],
+        why: "Benar! Definisi baku Prinsip 3 Gen."
+      },
+      {
+        id: "002-10", exam: "002", examLabel: "Ujian 002 · No. 10", missed: false, isTrue: true,
+        jpXray: `${S(`${h("現場","げんば")}とは`)}、${e("問題","もんだい")}が${h("発生","はっせい")}している${V(`${e("場所","ばしょ")}に${e("行","い")}って${h("確認","かくにん")}`)}することである。`,
+        jpPlain: `${h("現場","げんば")}とは、${e("問題","もんだい")}が${h("発生","はっせい")}している${e("場所","ばしょ")}に${e("行","い")}って${h("確認","かくにん")}することである。`,
+        idText: "Genba adalah pergi ke tempat terjadinya masalah dan memeriksanya.",
+        chunks: [["発生している場所", "tempat terjadinya"], ["行って確認する", "pergi langsung untuk mengecek"]],
+        why: "Benar! Definisi baku 現場."
+      },
+      {
+        id: "002-11", exam: "002", examLabel: "Ujian 002 · No. 11", missed: true, isTrue: false,
+        jpXray: `${S("PDCAのPlanは")}、${h("実行","じっこう")}した${h("結果","けっか")}を${T(`${h("評価","ひょうか")}する`)}${h("段階","だんかい")}である。`,
+        jpPlain: `PDCAのPlanは、${h("実行","じっこう")}した${h("結果","けっか")}を${h("評価","ひょうか")}する${h("段階","だんかい")}である。`,
+        idText: "Plan dalam PDCA adalah tahap mengevaluasi hasil pelaksanaan.",
+        chunks: [["Plan", "Tahap perencanaan (計画)"], ["結果を評価する", "mengevaluasi hasil (milik Check!)"]],
+        why: "TUKAR KEMBARAN PDCA! Evaluasi (評価) itu milik Check, bukan Plan."
+      },
+      {
+        id: "002-12", exam: "002", examLabel: "Ujian 002 · No. 12", missed: false, isTrue: true,
+        jpXray: `${S("PDCAのCheckは")}、${h("実行","じっこう")}した${h("結果","けっか")}を${h("目標","もくひょう")}と${V(`${h("比較","ひかく")}して${h("評価","ひょうか")}`)}する${h("段階","だんかい")}である。`,
+        jpPlain: `PDCAのCheckは、${h("実行","じっこう")}した${h("結果","けっか")}を${h("目標","もくひょう")}と${h("比較","ひかく")}して${h("評価","ひょうか")}する${h("段階","だんかい")}である。`,
+        idText: "Check dalam PDCA adalah tahap membandingkan hasil dengan target lalu mengevaluasinya.",
+        chunks: [["目標と比較して評価", "bandingkan dengan target lalu evaluasi"]],
+        why: "Benar! Definisi baku Check."
+      },
+      {
+        id: "002-13", exam: "002", examLabel: "Ujian 002 · No. 13", missed: false, isTrue: true,
+        jpXray: `${S(`${h("作業標準","さぎょうひょうじゅん")}は`)}、${e("誰","だれ")}が${h("作業","さぎょう")}しても${h("安全","あんぜん")}に${V(`${e("同","おな")}じ${h("品質","ひんしつ")}を${h("保","たも")}つ`)}ためのルールである。`,
+        jpPlain: `${h("作業標準","さぎょうひょうじゅん")}は、${e("誰","だれ")}が${h("作業","さぎょう")}しても${h("安全","あんぜん")}に${e("同","おな")}じ${h("品質","ひんしつ")}を${h("保","たも")}つためのルールである。`,
+        idText: "Standar kerja adalah aturan agar siapa pun yang bekerja tetap aman & menjaga kualitas sama.",
+        chunks: [["同じ品質を保つ", "menjaga kualitas tetap sama"]],
+        why: "Benar! Definisi baku 作業標準."
+      },
+      {
+        id: "002-14", exam: "002", examLabel: "Ujian 002 · No. 14", missed: true, isTrue: true,
+        jpXray: `${S(`QC${h("工程図","こうていず")}には`)}、${h("管理方法","かんりほうほう")}や${h("管理頻度","かんりひんど")}などが${V(`${h("記載","きさい")}されている`)}。`,
+        jpPlain: `QC${h("工程図","こうていず")}には、${h("管理方法","かんりほうほう")}や${h("管理頻度","かんりひんど")}などが${h("記載","きさい")}されている。`,
+        idText: "Di dalam QC Process Chart tercantum metode dan frekuensi pengelolaan.",
+        chunks: [["管理方法・管理頻度", "metode & frekuensi pengelolaan"], ["記載されている", "tercantum / tertulis"]],
+        why: "Benar! Sama persis polanya dengan Ujian 004 No. 1."
+      },
+      {
+        id: "002-15", exam: "002", examLabel: "Ujian 002 · No. 15", missed: true, isTrue: false,
+        jpXray: `${h("管理項目","かんりこうもく")}が${V(`${h("基準","きじゅん")}から${h("外","はず")}れた`)}${h("場合","ばあい")}でも、ラインを${h("停止","ていし")}したり${h("上司","じょうし")}に${h("報告","ほうこく")}したりする${T(`${h("必要","ひつよう")}はない`)}。`,
+        jpPlain: `${h("管理項目","かんりこうもく")}が${h("基準","きじゅん")}から${h("外","はず")}れた${h("場合","ばあい")}でも、ラインを${h("停止","ていし")}したり${h("上司","じょうし")}に${h("報告","ほうこく")}したりする${h("必要","ひつよう")}はない。`,
+        idText: "Meski item kontrol keluar dari standar, tidak perlu menghentikan lini atau melapor atasan.",
+        chunks: [["基準から外れた", "keluar dari standar"], ["必要はない", "tidak perlu (RACUN!)"]],
+        why: "EKOR RACUN! Keluar dari standar → WAJIB stop lini & lapor atasan."
+      }
+    ];
+
+    // =========================================================================
+    // GENERATOR: MUTASI OTAK SENSEI (FRESH TRUE/FALSE TRAPS EVERY RUN)
+    // =========================================================================
+    function generateMutantTF() {
+      const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+      const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
+
+      const templates = [
+        pick([
+          {
+            isTrue: true,
+            jpPlain: `ISO 9001は、${h("品質","ひんしつ")}マネジメントシステムに${h("関","かん")}する${h("規格","きかく")}である。`,
+            jpXray: `${S("ISO 9001は")}、${V(`${h("品質","ひんしつ")}マネジメントシステム`)}に${h("関","かん")}する${h("規格","きかく")}である。`,
+            idText: "ISO 9001 adalah standar sistem manajemen kualitas.",
+            why: "Sensei membalik Ujian 004 No. 2 jadi BENAR! Kali ini 9001 dipasang dengan 品質 (Kualitas)."
+          },
+          {
+            isTrue: true,
+            jpPlain: `ISO 14001は、${h("環境","かんきょう")}マネジメントシステムに${h("関","かん")}する${h("規格","きかく")}である。`,
+            jpXray: `${S("ISO 14001は")}、${V(`${h("環境","かんきょう")}マネジメントシステム`)}に${h("関","かん")}する${h("規格","きかく")}である。`,
+            idText: "ISO 14001 adalah standar sistem manajemen lingkungan.",
+            why: "Sensei membalik Ujian 004 No. 12 jadi BENAR! 14001 = 環境 (Lingkungan)."
+          }
+        ]),
+        pick([
+          {
+            isTrue: true,
+            jpPlain: `リユースとは、${e("使","つか")}ったものをそのまま${h("繰","く")}り${e("返","かえ")}し${e("使","つか")}うことである。`,
+            jpXray: `${S("リユースとは")}、${e("使","つか")}ったものを${V(`そのまま${h("繰","く")}り${e("返","かえ")}し${e("使","つか")}う`)}ことである。`,
+            idText: "Reuse adalah memakai barang bekas berulang-ulang apa adanya.",
+            why: "BENAR! そのまま繰り返し使う memang definisi asli リユース (Reuse)."
+          },
+          {
+            isTrue: false,
+            jpPlain: `リデュースとは、${e("使","つか")}ったものをそのまま${h("繰","く")}り${e("返","かえ")}し${e("使","つか")}うことである。`,
+            jpXray: `${S("リデュースとは")}、${e("使","つか")}ったものを${T(`そのまま${h("繰","く")}り${e("返","かえ")}し${e("使","つか")}う`)}ことである。`,
+            idText: "Reduce adalah memakai barang bekas berulang-ulang apa adanya.",
+            why: "TUKAR KEMBARAN 3R! Itu definisi リユース, sedangkan リデュース = ごみの発生を少なくする."
+          }
+        ]),
+        pick([
+          {
+            isTrue: false,
+            jpPlain: `PHの${h("値","あたい")}が${e("大","おお")}きいほど、${h("酸性","さんせい")}が${e("強","つよ")}い。`,
+            jpXray: `${S(`PHの${h("値","あたい")}`)}が${T(`${e("大","おお")}きいほど`)}、${h("酸性","さんせい")}が${e("強","つよ")}い。`,
+            idText: "Semakin besar nilai pH, semakin kuat sifat asamnya.",
+            why: "JEBAKAN ARAH! Makin BESAR pH itu makin basa (アルカリ性). Makin asam = makin KECIL (小さいほど)!"
+          },
+          {
+            isTrue: false,
+            jpPlain: `PH 7は${h("酸性","さんせい")}である。`,
+            jpXray: `${S("PH 7は")}${T(`${h("酸性","さんせい")}`)}である。`,
+            idText: "pH 7 adalah asam.",
+            why: "SALAH! pH 7 itu netral (中性), bukan asam (酸性)."
+          }
+        ]),
+        pick([
+          {
+            isTrue: false,
+            jpPlain: `${h("鉄","てつ")}の${h("比重","ひじゅう")}は、${h("金","きん")}の${h("比重","ひじゅう")}より${e("大","おお")}きい。`,
+            jpXray: `${S(`${h("鉄","てつ")}の${h("比重","ひじゅう")}は`)}、${S(`${h("金","きん")}の${h("比重","ひじゅう")}`)}${T(`より${e("大","おお")}きい`)}。`,
+            idText: "Berat jenis besi lebih besar daripada berat jenis emas.",
+            why: "JEBAKAN BALIK SUBJEK! Emas (~19.3) lebih berat dari Besi (~7.87), jadi Besi lebih KECIL dari Emas → SALAH."
+          },
+          {
+            isTrue: true,
+            jpPlain: `1メートルは1,000ミリメートルである。`,
+            jpXray: `${S("1メートルは")}${V("1,000ミリメートル")}である。`,
+            idText: "1 meter adalah 1.000 milimeter.",
+            why: "BENAR! Kali ini nolnya lengkap 1.000 mm."
+          }
+        ]),
+        pick([
+          {
+            isTrue: false,
+            jpPlain: `${h("酸化","さんか")}とは、${h("物質","ぶっしつ")}から${h("酸素","さんそ")}が${h("取","と")}り${h("除","のぞ")}かれることである。`,
+            jpXray: `${S(`${h("酸化","さんか")}とは`)}、${h("物質","ぶっしつ")}から${h("酸素","さんそ")}が${T(`${h("取","と")}り${h("除","のぞ")}かれる`)}ことである。`,
+            idText: "Oksidasi adalah dihilangkannya oksigen dari suatu zat.",
+            why: "TUKAR KEMBARAN KIMIA! Oksigen dihilangkan (取り除かれる) itu 還元 (Reduksi), bukan 酸化."
+          },
+          {
+            isTrue: false,
+            jpPlain: `${h("鉄","てつ")}がさびることは、${h("還元","かんげん")}の${h("一例","いちれい")}である。`,
+            jpXray: `${S(`${h("鉄","てつ")}がさびることは`)}、${T(`${h("還元","かんげん")}`)}の${h("一例","いちれい")}である。`,
+            idText: "Besi berkarat adalah salah satu contoh reduksi.",
+            why: "TUKAR KEMBARAN! Besi berkarat itu contoh 酸化 (Oksidasi), bukan 還元."
+          }
+        ]),
+        pick([
+          {
+            isTrue: true,
+            jpPlain: `「${h("相談","そうだん")}」とは、トラブルが${h("発生","はっせい")}した${h("場合","ばあい")}や、${e("分","わ")}からないことを${h("先輩","せんぱい")}や${h("上司","じょうし")}に${e("話","はな")}し${e("合","あ")}うことです。`,
+            jpXray: `${S(`「${h("相談","そうだん")}」とは`)}、${V(`トラブルや${e("分","わ")}からないこと`)}を${h("先輩","せんぱい")}や${h("上司","じょうし")}に${e("話","はな")}し${e("合","あ")}うことです。`,
+            idText: "'Konsultasi (Soudan)' adalah mendiskusikan masalah atau hal yang tidak dimengerti ke senior/atasan.",
+            why: "BENAR! Kali ini subjeknya sudah benar 相談 (bukan 連絡 seperti di K3 No. 7)."
+          },
+          {
+            isTrue: false,
+            jpPlain: `「${h("報告","ほうこく")}」とは、${e("分","わ")}からないことを${h("上司","じょうし")}に${e("聞","き")}かずに${e("自分","じぶん")}だけで${e("解決","かいけつ")}することです。`,
+            jpXray: `${S(`「${h("報告","ほうこく")}」とは`)}、${T(`${h("上司","じょうし")}に${e("聞","き")}かずに${e("自分","じぶん")}だけで`)}解決することです。`,
+            idText: "'Laporan' adalah menyelesaikan sendiri hal yang tidak dimengerti tanpa bertanya ke atasan.",
+            why: "EKOR RACUN! 「聞かずに自分だけで」(sendirian tanpa tanya) → PASTI SALAH."
+          }
+        ]),
+        pick([
+          {
+            isTrue: true,
+            jpPlain: `${h("三定","さんてい")}の「${h("定量","ていりょう")}」とは、${e("決","き")}めた${e("場所","ばしょ")}に${e("置","お")}くものの${h("量","りょう")}を${e("決","き")}めることです。`,
+            jpXray: `${S(`${h("三定","さんてい")}の「${h("定量","ていりょう")}」とは`)}、${e("置","お")}くものの${V(`${h("量","りょう")}を${e("決","き")}める`)}ことです。`,
+            idText: "'Teiryou' dalam Santei adalah menentukan jumlah barang yang diletakkan.",
+            why: "BENAR! Kali ini 定量 sudah dipasang dengan 量 (jumlah), bukan 種類."
+          },
+          {
+            isTrue: true,
+            jpPlain: `5Sの「${h("清掃","せいそう")}」とは、きれいに${h("掃除","そうじ")}して、${h("汚","よご")}れやゴミをなくすことです。`,
+            jpXray: `${S(`5Sの「${h("清掃","せいそう")}」とは`)}、きれいに${V(`${h("掃除","そうじ")}して、${h("汚","よご")}れやゴミをなくす`)}ことです。`,
+            idText: "'Seisou' dalam 5S adalah menyapu bersih dan menghilangkan kotoran/sampah.",
+            why: "BENAR! Kali ini subjeknya benar 清掃 (bukan 清潔 seperti K3 No. 9)."
+          }
+        ]),
+        pick([
+          {
+            isTrue: false,
+            jpPlain: `ボール${h("盤作業","ばんさぎょう")}では、${h("安全","あんぜん")}のため${h("必","かなら")}ず${h("手袋","てぶくろ")}を${h("使用","しよう")}しなければなりません。`,
+            jpXray: `${S(`ボール${h("盤作業","ばんさぎょう")}では`)}、${T(`${h("必","かなら")}ず${h("手袋","てぶくろ")}を${h("使用","しよう")}`)}しなければなりません。`,
+            idText: "Pada pekerjaan mesin bor, demi keamanan wajib memakai sarung tangan.",
+            why: "JEBAKAN TERLIHAT POSITIF! Ada kata '安全のため' (demi keamanan), padahal mesin bor DILARANG pakai sarung tangan karena bisa terlilit (巻き込まれる)!"
+          },
+          {
+            isTrue: true,
+            jpPlain: `${h("安全靴","あんぜんぐつ")}は、${e("足","あし")}への${h("落下物","らっかぶつ")}から${e("足","あし")}を${h("保護","ほご")}するために${h("使用","しよう")}します。`,
+            jpXray: `${S(`${h("安全靴","あんぜんぐつ")}は`)}、${V(`${e("足","あし")}への${h("落下物","らっかぶつ")}から${e("足","あし")}を${h("保護","ほご")}`)}するために${h("使用","しよう")}します。`,
+            idText: "Sepatu safety digunakan untuk melindungi kaki dari benda jatuh.",
+            why: "BENAR! Kali ini subjeknya benar 安全靴 (sepatu safety), bukan kacamata."
+          }
+        ]),
+        pick([
+          {
+            isTrue: false,
+            jpPlain: `${h("機械","きかい")}から${h("異常","いじょう")}な${e("音","おと")}がしても、${h("作業","さぎょう")}が${e("終","お")}わるまで${h("機械","きかい")}を${e("止","と")}める${h("必要","ひつよう")}はありません。`,
+            jpXray: `${h("異常","いじょう")}な${e("音","おと")}がしても、${h("機械","きかい")}を${T(`${e("止","と")}める${h("必要","ひつよう")}はありません`)}。`,
+            idText: "Meski mesin mengeluarkan suara abnormal, tidak perlu menghentikan mesin sampai kerja selesai.",
+            why: "EKOR RACUN! 「止める必要はありません」 → PASTI SALAH. Harus segera stop & lapor!"
+          },
+          {
+            isTrue: true,
+            jpPlain: `${h("労働安全衛生法","ろうどうあんぜんえいせいほう")}は、${e("会社","かいしゃ")}だけでなく${h("作業者","さぎょうしゃ")}も${h("守","まも")}る${h("必要","ひつよう")}があります。`,
+            jpXray: `${S(`${h("労働安全衛生法","ろうどうあんぜんえいせいほう")}は`)}、${e("会社","かいしゃ")}だけでなく${V(`${h("作業者","さぎょうしゃ")}も${h("守","まも")}る${h("必要","ひつよう")}があります`)}。`,
+            idText: "UU K3 perlu dipatuhi bukan hanya oleh perusahaan, tetapi juga pekerja.",
+            why: "BENAR! Perhatikan perubahannya: kali ini 「守る必要があります」(PERLU dipatuhi)!"
+          }
+        ]),
+        pick([
+          {
+            isTrue: true,
+            jpPlain: `QCDとは、${h("品質","ひんしつ")}（Quality）、コスト（Cost）、${h("納期","のうき")}（Delivery）のことである。`,
+            jpXray: `${S("QCDとは")}、${h("品質","ひんしつ")}、コスト、${V(`${h("納期","のうき")}（Delivery）`)}のことである。`,
+            idText: "QCD adalah Quality, Cost, dan Delivery.",
+            why: "BENAR! Kali ini D-nya benar Delivery (納期)."
+          },
+          {
+            isTrue: false,
+            jpPlain: `PDCAのCheckは、${h("最初","さいしょ")}に${h("計画","けいかく")}を${e("立","た")}てる${h("段階","だんかい")}である。`,
+            jpXray: `${S("PDCAのCheckは")}、${T(`${h("計画","けいかく")}を${e("立","た")}てる`)}${h("段階","だんかい")}である。`,
+            idText: "Check dalam PDCA adalah tahap awal menyusun rencana.",
+            why: "TUKAR KEMBARAN PDCA! Menyusun rencana (計画を立てる) adalah Plan, bukan Check."
+          }
+        ])
+      ];
+
+      // Add 5 shuffled originals from missed pool to reach 15 fresh mixed questions
+      const extraMissed = shuffle(ALL_QUESTIONS.filter((q) => q.missed)).slice(0, 5).map((q) => ({
+        isTrue: q.isTrue,
+        jpPlain: q.jpPlain,
+        jpXray: q.jpXray,
+        idText: q.idText,
+        why: q.why,
+        tag: `Ulang Jebakan (${q.examLabel})`
+      }));
+
+      return shuffle([
+        ...templates.map((t, i) => ({ ...t, tag: `Mutasi Sensei #${i + 1}` })),
+        ...extraMissed
+      ]);
+    }
+
+    // =========================================================================
+    // STATE & PERSISTENCE
+    // =========================================================================
+    const STORE_KEY = "godtier_sensei_tf_v1";
+    let saved = { memorizedKillers: [], bestScore: null };
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) saved = { ...saved, ...JSON.parse(raw) };
+    } catch (_) {}
+
+    function persist() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (_) {}
+    }
+
+    const state = {
+      step: 1,
+      furigana: "selective",
+      sub2: "killers",
+      killerCat: "all",
+      killerBlind: false,
+      revealedKillers: new Set(),
+      xrayFilter: "missed",
+      openXrays: new Set(),
+      allXrayOpen: false,
+      xyPrankMode: false, // false => ○ / ✕, true => X (Benar) / Y (Salah)
+      quiz: {
+        mode: "missed",
+        label: "",
+        kind: "tf", // "tf" or "killer_mc"
+        items: [],
+        idx: 0,
+        answered: false,
+        correct: 0,
+        wrong: []
+      }
+    };
+
+    // Toast
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("opacity-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("opacity-0"), 1900);
+    }
+
+    // Furigana toggle
+    const fOrder = ["selective", "all", "off"];
+    const fLabel = { selective: "Selektif", all: "Semua", off: "Mati" };
+    function applyFurigana() {
+      document.body.classList.remove("f-selective", "f-all", "f-off");
+      document.body.classList.add(`f-${state.furigana}`);
+      document.getElementById("furiganaModeLabel").textContent = fLabel[state.furigana];
+    }
+    document.getElementById("furiganaToggleBtn").addEventListener("click", () => {
+      state.furigana = fOrder[(fOrder.indexOf(state.furigana) + 1) % fOrder.length];
+      applyFurigana();
+      showToast(`Furigana: ${fLabel[state.furigana]}`);
+    });
+
+    // Stepper
+    function goToStep(num) {
+      state.step = num;
+      document.querySelectorAll(".step-panel").forEach((p) => p.classList.add("hidden"));
+      document.getElementById(`step-${num}`).classList.remove("hidden");
+      document.querySelectorAll(".step-tab").forEach((btn) => {
+        const s = Number(btn.dataset.step);
+        const badge = btn.querySelector(".step-num");
+        if (s === num) {
+          btn.className = "step-tab flex shrink-0 items-center gap-2 rounded-lg bg-sky-500/15 px-3 py-1.5 text-xs font-semibold text-sky-300 ring-1 ring-sky-500/40 transition";
+          badge.className = "step-num flex h-5 w-5 items-center justify-center rounded-full bg-sky-500 text-[11px] font-bold text-slate-950";
+        } else if (s < num) {
+          btn.className = "step-tab flex shrink-0 items-center gap-2 rounded-lg bg-slate-800/70 px-3 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-slate-800 transition";
+          badge.className = "step-num flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/20 text-[11px] font-bold text-emerald-300";
+        } else {
+          btn.className = "step-tab flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-400 hover:bg-slate-800/70 hover:text-slate-200 transition";
+          badge.className = "step-num flex h-5 w-5 items-center justify-center rounded-full bg-slate-800 text-[11px] font-bold text-slate-400";
+        }
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.querySelectorAll(".step-tab").forEach((b) => b.addEventListener("click", () => goToStep(Number(b.dataset.step))));
+    document.querySelectorAll(".goto-btn").forEach((b) => b.addEventListener("click", () => goToStep(Number(b.dataset.goto))));
+
+    // =========================================================================
+    // RENDER STEP 1
+    // =========================================================================
+    function renderHacks() {
+      const cMap = {
+        rose: "border-rose-500/35 bg-rose-500/10 text-rose-300",
+        amber: "border-amber-500/35 bg-amber-500/10 text-amber-300",
+        purple: "border-purple-500/35 bg-purple-500/10 text-purple-300",
+        sky: "border-sky-500/35 bg-sky-500/10 text-sky-300"
+      };
+      document.getElementById("hackCardsList").innerHTML = SENSEI_HACKS.map((hk) => `
+        <article class="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-white">${hk.title}</h3>
+            <span class="rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${cMap[hk.color]}">${hk.badge}</span>
+          </div>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">${hk.desc}</p>
+          <ul class="mt-3 space-y-1.5 rounded-xl bg-slate-950/75 p-3 text-xs leading-relaxed text-slate-300">
+            ${hk.bullets.map((b) => `<li class="jp flex gap-2"><span class="text-slate-500">•</span><span>${b}</span></li>`).join("")}
+          </ul>
+          <div class="mt-3 rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-3 py-2 text-xs font-medium text-emerald-200">
+            ${hk.tip}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // =========================================================================
+    // RENDER STEP 2 (24 KILLERS + TWIN MAPS)
+    // =========================================================================
+    function switchSub2(tab) {
+      state.sub2 = tab;
+      document.querySelectorAll(".sub2-panel").forEach((el) => el.classList.add("hidden"));
+      document.getElementById(`sub2-${tab}`).classList.remove("hidden");
+      document.querySelectorAll(".sub2-btn").forEach((b) => {
+        b.className = b.dataset.sub2 === tab
+          ? "sub2-btn rounded-lg bg-sky-500 px-3.5 py-2 text-xs font-bold text-slate-950 transition"
+          : "sub2-btn rounded-lg bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition";
+      });
+    }
+    document.querySelectorAll(".sub2-btn").forEach((b) => b.addEventListener("click", () => switchSub2(b.dataset.sub2)));
+
+    function renderKillers() {
+      const mem = new Set(saved.memorizedKillers);
+      document.getElementById("killerProgress").textContent = `${mem.size}/${SILENT_KILLERS.length}`;
+
+      document.querySelectorAll(".kcat-btn").forEach((b) => {
+        b.className = b.dataset.kcat === state.killerCat
+          ? "kcat-btn rounded-lg bg-sky-500/20 px-3 py-1 text-xs font-bold text-sky-300 ring-1 ring-sky-500/40 transition"
+          : "kcat-btn rounded-lg bg-slate-800 px-3 py-1 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition";
+      });
+
+      const list = state.killerCat === "all"
+        ? SILENT_KILLERS
+        : SILENT_KILLERS.filter((k) => k.cat === state.killerCat);
+
+      const grid = document.getElementById("killerGrid");
+      grid.innerHTML = list.map((k) => {
+        const isMem = mem.has(k.id);
+        const hide = state.killerBlind && !state.revealedKillers.has(k.id);
+        const sigColor = k.cat === "poison"
+          ? "bg-rose-500/15 text-rose-300"
+          : k.cat === "logic"
+            ? "bg-amber-500/15 text-amber-300"
+            : "bg-purple-500/15 text-purple-300";
+
+        return `
+          <div class="flex flex-col justify-between rounded-2xl border ${isMem ? "border-emerald-500/35 bg-slate-900/70" : "border-slate-800 bg-slate-900"} p-4">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div class="jp text-base font-bold text-white">${k.jp}</div>
+                <span class="shrink-0 rounded-md px-2 py-0.5 text-[10px] font-bold ${sigColor}">${k.signal}</span>
+              </div>
+              <div class="text-xs text-slate-400">${k.kana}</div>
+
+              ${hide ? `
+                <button type="button" data-rev="${k.id}" class="rev-k-btn mt-3 w-full rounded-xl border border-dashed border-amber-500/40 bg-amber-500/5 py-3 text-xs font-semibold text-amber-300 hover:bg-amber-500/10">
+                  Ketuk untuk buka arti
+                </button>
+              ` : `
+                <div class="mt-3 rounded-xl bg-slate-950/80 p-3">
+                  <div class="text-sm font-bold text-sky-300">${k.meaning}</div>
+                  <p class="mt-1 text-xs text-slate-400">⚡ ${k.example}</p>
+                </div>
+              `}
+            </div>
+            <div class="mt-3 flex justify-end">
+              <button type="button" data-memk="${k.id}" class="mem-k-btn rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                isMem ? "bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-500/40" : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+              }">
+                ${isMem ? "✓ Sudah Hafal" : "Tandai Hafal"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".rev-k-btn").forEach((b) => b.addEventListener("click", () => {
+        state.revealedKillers.add(b.dataset.rev);
+        renderKillers();
+      }));
+      grid.querySelectorAll(".mem-k-btn").forEach((b) => b.addEventListener("click", () => {
+        const id = b.dataset.memk;
+        const i = saved.memorizedKillers.indexOf(id);
+        if (i >= 0) saved.memorizedKillers.splice(i, 1);
+        else saved.memorizedKillers.push(id);
+        persist();
+        renderKillers();
+      }));
+    }
+
+    document.querySelectorAll(".kcat-btn").forEach((b) => b.addEventListener("click", () => {
+      state.killerCat = b.dataset.kcat;
+      renderKillers();
+    }));
+
+    document.getElementById("killerBlindBtn").addEventListener("click", () => {
+      state.killerBlind = !state.killerBlind;
+      state.revealedKillers.clear();
+      document.getElementById("killerBlindLabel").textContent = state.killerBlind ? "Arti Ditutup" : "Arti Terbuka";
+      renderKillers();
+    });
+
+    function renderTwins() {
+      document.getElementById("twinsContainer").innerHTML = TWIN_MAPS.map((tm) => `
+        <div class="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+          <h3 class="text-base font-bold text-white">${tm.title}</h3>
+          <div class="mt-3 divide-y divide-slate-800 rounded-xl border border-slate-800 bg-slate-950/75">
+            ${tm.rows.map((r) => `
+              <div class="grid gap-1 px-4 py-2.5 text-sm sm:grid-cols-3 sm:items-center">
+                <div class="jp font-bold text-sky-300">${r.k}</div>
+                <div class="jp text-slate-200 sm:col-span-2">${r.v}</div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="mt-3 rounded-lg bg-amber-500/10 px-3 py-2 text-xs font-medium text-amber-200">🧠 ${tm.hack}</div>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // RENDER STEP 3: SINAR-X 48 SOAL
+    // =========================================================================
+    function renderXrayList() {
+      const missedCount = ALL_QUESTIONS.filter((q) => q.missed).length;
+      document.querySelector('[data-xfilter="missed"]').textContent = `Kemarin Salah (${missedCount})`;
+      document.querySelector('[data-xfilter="all"]').textContent = `Semua (${ALL_QUESTIONS.length})`;
+      document.getElementById("modeMissedTitle").textContent = `Tuntaskan ${missedCount} Soal yang Pernah Salah`;
+
+      document.querySelectorAll(".xfilter-btn").forEach((b) => {
+        b.className = b.dataset.xfilter === state.xrayFilter
+          ? "xfilter-btn rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-bold text-slate-950 transition"
+          : "xfilter-btn rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition";
+      });
+
+      let list = ALL_QUESTIONS;
+      if (state.xrayFilter === "missed") list = ALL_QUESTIONS.filter((q) => q.missed);
+      else if (state.xrayFilter !== "all") list = ALL_QUESTIONS.filter((q) => q.exam === state.xrayFilter);
+
+      const box = document.getElementById("xrayList");
+      box.innerHTML = list.map((q) => {
+        const isOpen = state.allXrayOpen || state.openXrays.has(q.id);
+        return `
+          <article class="rounded-2xl border ${q.missed ? "border-rose-500/35" : "border-slate-800"} bg-slate-900 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="rounded-md bg-slate-800 px-2 py-0.5 text-xs font-bold text-slate-200">${q.examLabel}</span>
+                ${q.missed ? `<span class="rounded-full bg-rose-500/15 px-2 py-0.5 text-[11px] font-bold text-rose-300">❌ Kemarin Salah</span>` : ""}
+              </div>
+              <span class="rounded-md px-2.5 py-0.5 text-xs font-extrabold ${q.isTrue ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/20 text-rose-300"}">
+                ${q.isTrue ? "○ BENAR (X di 004)" : "✕ SALAH (Y di 004)"}
+              </span>
+            </div>
+
+            <div class="jp mt-3 text-base font-bold text-white">${q.jpXray}</div>
+
+            <div class="mt-3 flex items-center justify-between">
+              <button type="button" data-xid="${q.id}" class="xray-toggle-btn rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-semibold text-sky-300 hover:border-sky-500/50">
+                ${isOpen ? "Sembunyikan Bedahan ▲" : "Bedah Kalimat & Otak Sensei ▼"}
+              </button>
+            </div>
+
+            ${isOpen ? `
+              <div class="mt-3 space-y-2.5 rounded-xl border border-slate-800 bg-slate-950/80 p-3.5 text-xs fade-in">
+                <div class="font-semibold text-slate-200">Arti Utuh: <span class="font-normal text-slate-300">${q.idText}</span></div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${q.chunks.map(([jp, id]) => `<span class="rounded-md border border-slate-800 bg-slate-900 px-2 py-1 text-[11px]"><strong class="text-sky-300">${jp}</strong> = <span class="text-slate-300">${id}</span></span>`).join("")}
+                </div>
+                <div class="rounded-lg bg-amber-500/10 px-3 py-2 font-medium text-amber-200">🧠 ${q.why}</div>
+              </div>
+            ` : ""}
+          </article>
+        `;
+      }).join("");
+
+      box.querySelectorAll(".xray-toggle-btn").forEach((b) => b.addEventListener("click", () => {
+        const id = b.dataset.xid;
+        if (state.allXrayOpen) {
+          state.allXrayOpen = false;
+          document.getElementById("toggleAllXrayBtn").textContent = "Buka Semua Bedahan";
+          state.openXrays.clear();
+        } else if (state.openXrays.has(id)) {
+          state.openXrays.delete(id);
+        } else {
+          state.openXrays.add(id);
+        }
+        renderXrayList();
+      }));
+    }
+
+    document.querySelectorAll(".xfilter-btn").forEach((b) => b.addEventListener("click", () => {
+      state.xrayFilter = b.dataset.xfilter;
+      renderXrayList();
+    }));
+
+    document.getElementById("toggleAllXrayBtn").addEventListener("click", () => {
+      state.allXrayOpen = !state.allXrayOpen;
+      document.getElementById("toggleAllXrayBtn").textContent = state.allXrayOpen ? "Tutup Semua Bedahan" : "Buka Semua Bedahan";
+      renderXrayList();
+    });
+
+    // =========================================================================
+    // STEP 4: ARENA KEBAL 100 (WITH X/Y PRANK MODE & X-RAY HINT)
+    // =========================================================================
+    function updateBestScore() {
+      document.getElementById("bestScoreEl").textContent = saved.bestScore !== null ? `${saved.bestScore} / 100` : "Belum ada";
+    }
+
+    function updateSymbolUI() {
+      const desc = document.getElementById("symbolModeDesc");
+      const btn = document.getElementById("toggleSymbolModeBtn");
+      if (state.xyPrankMode) {
+        desc.innerHTML = `<strong class="text-rose-300">PRANK SENSEI AKTIF (X = Benar, Y = Salah)</strong>`;
+        btn.textContent = "Kembali ke Standar (○/✕)";
+      } else {
+        desc.textContent = "Standar (○ = Benar, ✕ = Salah)";
+        btn.textContent = "Aktifkan Prank X/Y Sensei";
+      }
+    }
+
+    document.getElementById("toggleSymbolModeBtn").addEventListener("click", () => {
+      state.xyPrankMode = !state.xyPrankMode;
+      updateSymbolUI();
+      showToast(state.xyPrankMode ? "Mode Prank X/Y Aktif! (X=Benar, Y=Salah)" : "Mode Standar ○/✕ Aktif");
+    });
+
+    function startArena(mode, customItems = null) {
+      const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
+      let kind = "tf";
+      let items = [];
+      let label = "";
+
+      if (customItems) {
+        items = customItems;
+        kind = state.quiz.kind;
+        label = "Ulangi yang Salah";
+      } else if (mode === "missed") {
+        items = shuffle(ALL_QUESTIONS.filter((q) => q.missed));
+        label = `Soal Salahmu (${items.length})`;
+      } else if (mode === "all48") {
+        items = shuffle(ALL_QUESTIONS);
+        label = "Maraton 48 Soal Asli";
+      } else if (mode === "mutant") {
+        items = generateMutantTF();
+        label = "Mutasi Otak Sensei";
+      } else if (mode === "killers") {
+        kind = "killer_mc";
+        const chosen = shuffle(SILENT_KILLERS).slice(0, 12);
+        items = chosen.map((k) => {
+          const distractors = shuffle(SILENT_KILLERS.filter((o) => o.id !== k.id)).slice(0, 3).map((o) => o.meaning);
+          const opts = shuffle([k.meaning, ...distractors]);
+          return {
+            tag: `Kata Pembunuh · ${k.signal}`,
+            jpPlain: k.jp,
+            jpXray: k.jp,
+            kana: k.kana,
+            options: opts,
+            answerIdx: opts.indexOf(k.meaning),
+            idText: k.meaning,
+            why: k.example
+          };
+        });
+        label = "Drill 24 Kata Pembunuh";
+      }
+
+      state.quiz = { mode, label, kind, items, idx: 0, answered: false, correct: 0, wrong: [] };
+      document.getElementById("arenaSetup").classList.add("hidden");
+      document.getElementById("arenaResult").classList.add("hidden");
+      document.getElementById("arenaActive").classList.remove("hidden");
+      renderArenaQuestion();
+    }
+
+    function renderArenaQuestion() {
+      const qz = state.quiz;
+      const q = qz.items[qz.idx];
+      qz.answered = false;
+
+      document.getElementById("qModeBadge").textContent = qz.label;
+      document.getElementById("qCounter").textContent = `${qz.idx + 1} / ${qz.items.length}`;
+      document.getElementById("qCorrectEl").textContent = qz.correct;
+      document.getElementById("qProgressBar").style.width = `${Math.round((qz.idx / qz.items.length) * 100)}%`;
+      document.getElementById("qTag").textContent = q.tag || q.examLabel || "Benar / Salah";
+
+      const symBanner = document.getElementById("qSymbolReminder");
+      if (qz.kind === "tf" && state.xyPrankMode) symBanner.classList.remove("hidden");
+      else symBanner.classList.add("hidden");
+
+      const hintBtn = document.getElementById("qXrayHintBtn");
+      const hintBox = document.getElementById("qXrayHintBox");
+      hintBox.classList.add("hidden");
+      if (qz.kind === "tf") {
+        hintBtn.classList.remove("hidden");
+        hintBtn.textContent = "🔦 Nyalakan Sinar-X Kata Asing";
+      } else {
+        hintBtn.classList.add("hidden");
+      }
+
+      document.getElementById("qTextJP").innerHTML = q.jpPlain;
+      document.getElementById("qFeedback").classList.add("hidden");
+      document.getElementById("qNextBtn").classList.add("hidden");
+
+      const optsEl = document.getElementById("qOptions");
+      if (qz.kind === "tf") {
+        const trueLabel = state.xyPrankMode ? "X" : "○";
+        const falseLabel = state.xyPrankMode ? "Y" : "✕";
+        optsEl.className = "mt-5 grid grid-cols-2 gap-3";
+        optsEl.innerHTML = `
+          <button type="button" data-val="true" class="a-opt-btn flex flex-col items-center justify-center rounded-2xl border border-slate-700 bg-slate-950 py-5 transition hover:border-emerald-500/70 hover:bg-slate-800 active:scale-95">
+            <span class="text-3xl font-extrabold text-white">${trueLabel}</span>
+            <span class="mt-1 text-xs font-semibold text-slate-400">BENAR</span>
+          </button>
+          <button type="button" data-val="false" class="a-opt-btn flex flex-col items-center justify-center rounded-2xl border border-slate-700 bg-slate-950 py-5 transition hover:border-rose-500/70 hover:bg-slate-800 active:scale-95">
+            <span class="text-3xl font-extrabold text-white">${falseLabel}</span>
+            <span class="mt-1 text-xs font-semibold text-slate-400">SALAH</span>
+          </button>
+        `;
+        optsEl.querySelectorAll(".a-opt-btn").forEach((b) => {
+          b.addEventListener("click", () => handleArenaAnswer(b.dataset.val === "true"));
+        });
+      } else {
+        optsEl.className = "mt-5 grid gap-2.5";
+        optsEl.innerHTML = q.options.map((opt, idx) => `
+          <button type="button" data-idx="${idx}" class="a-opt-btn w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3.5 text-left text-sm font-semibold text-slate-100 transition hover:border-sky-500/70 hover:bg-slate-800">
+            ${opt}
+          </button>
+        `).join("");
+        optsEl.querySelectorAll(".a-opt-btn").forEach((b) => {
+          b.addEventListener("click", () => handleArenaAnswer(Number(b.dataset.idx)));
+        });
+      }
+    }
+
+    document.getElementById("qXrayHintBtn").addEventListener("click", () => {
+      const q = state.quiz.items[state.quiz.idx];
+      if (!q) return;
+      document.getElementById("qTextJP").innerHTML = q.jpXray;
+      const box = document.getElementById("qXrayHintBox");
+      if (q.chunks && q.chunks.length) {
+        box.innerHTML = `<div class="font-bold text-purple-300 mb-1">Potongan Kata Kunci:</div>` +
+          q.chunks.map(([jp, id]) => `<span class="mr-2 inline-block"><strong>${jp}</strong> = ${id}</span>`).join("");
+      } else {
+        box.innerHTML = `<div class="font-bold text-purple-300">Sinar-X aktif!</div><div>Perhatikan warna <span class="text-sky-300 font-semibold">biru (subjek)</span>, <span class="text-purple-300 font-semibold">ungu (kata kunci)</span>, dan <span class="text-rose-300 font-semibold">merah (jebakan)</span>.</div>`;
+      }
+      box.classList.remove("hidden");
+    });
+
+    function handleArenaAnswer(val) {
+      const qz = state.quiz;
+      if (qz.answered) return;
+      qz.answered = true;
+      const q = qz.items[qz.idx];
+
+      // Always reveal X-Ray highlighting after answering
+      document.getElementById("qTextJP").innerHTML = q.jpXray;
+
+      const isRight = qz.kind === "tf" ? (val === q.isTrue) : (val === q.answerIdx);
+      if (isRight) qz.correct += 1;
+      else qz.wrong.push(q);
+      document.getElementById("qCorrectEl").textContent = qz.correct;
+
+      document.querySelectorAll(".a-opt-btn").forEach((b) => {
+        b.disabled = true;
+        if (qz.kind === "tf") {
+          const bVal = b.dataset.val === "true";
+          if (bVal === q.isTrue) b.className = "a-opt-btn flex flex-col items-center justify-center rounded-2xl border-2 border-emerald-500 bg-emerald-500/20 py-5";
+          else if (bVal === val && !isRight) b.className = "a-opt-btn flex flex-col items-center justify-center rounded-2xl border-2 border-rose-500 bg-rose-500/20 py-5";
+          else b.className = "a-opt-btn flex flex-col items-center justify-center rounded-2xl border border-slate-800 bg-slate-950/40 py-5 opacity-50";
+        } else {
+          const bIdx = Number(b.dataset.idx);
+          if (bIdx === q.answerIdx) b.className = "a-opt-btn w-full rounded-xl border border-emerald-500 bg-emerald-500/20 px-4 py-3.5 text-left text-sm font-bold text-emerald-200";
+          else if (bIdx === val && !isRight) b.className = "a-opt-btn w-full rounded-xl border border-rose-500 bg-rose-500/20 px-4 py-3.5 text-left text-sm font-bold text-rose-200";
+          else b.className = "a-opt-btn w-full rounded-xl border border-slate-800 bg-slate-950/40 px-4 py-3.5 text-left text-sm text-slate-500";
+        }
+      });
+
+      const fb = document.getElementById("qFeedback");
+      fb.classList.remove("hidden");
+      if (isRight) {
+        fb.className = "mt-5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm text-emerald-100";
+        fb.innerHTML = `<div class="font-bold text-emerald-300">✓ Mantap! Otak Sensei langsung terbaca.</div><p class="mt-1 text-xs text-slate-200">🧠 ${q.why}</p><p class="mt-1 text-[11px] text-slate-400">Arti: ${q.idText}</p>`;
+      } else {
+        fb.className = "mt-5 rounded-xl border border-rose-500/40 bg-rose-500/10 p-4 text-sm text-rose-100";
+        fb.innerHTML = `<div class="font-bold text-rose-300">✕ Kena Jebakan Sensei!</div><p class="mt-1 text-xs text-slate-200">🧠 ${q.why}</p><p class="mt-1 text-[11px] text-slate-400">Arti: ${q.idText}</p>`;
+      }
+
+      const nextBtn = document.getElementById("qNextBtn");
+      nextBtn.textContent = qz.idx + 1 === qz.items.length ? "Lihat Nilai Akhir →" : "Soal Berikutnya →";
+      nextBtn.classList.remove("hidden");
+    }
+
+    function finishArena() {
+      const qz = state.quiz;
+      const score = Math.round((qz.correct / (qz.items.length || 1)) * 100);
+      if (saved.bestScore === null || score > saved.bestScore) {
+        saved.bestScore = score;
+        persist();
+        updateBestScore();
+      }
+
+      document.getElementById("arenaActive").classList.add("hidden");
+      document.getElementById("arenaResult").classList.remove("hidden");
+
+      const badge = document.getElementById("resBadge");
+      const scoreEl = document.getElementById("resScore");
+      const msg = document.getElementById("resMsg");
+      const retryWrong = document.getElementById("resRetryWrongBtn");
+
+      scoreEl.textContent = `${score}`;
+      if (score === 100) {
+        badge.className = "mx-auto inline-flex rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-300 ring-1 ring-emerald-500/40";
+        badge.textContent = "🏆 GOD-TIER · 100% KEBAL OTAK SENSEI!";
+        scoreEl.className = "mt-3 text-5xl font-extrabold text-emerald-400";
+        msg.textContent = "Semua kalimat Jepang & jebakan Sensei berhasil dibobol tanpa cela!";
+        retryWrong.classList.add("hidden");
+      } else {
+        badge.className = "mx-auto inline-flex rounded-full bg-amber-500/20 px-3 py-1 text-xs font-bold text-amber-300 ring-1 ring-amber-500/40";
+        badge.textContent = `${qz.correct} / ${qz.items.length} Benar`;
+        scoreEl.className = "mt-3 text-5xl font-extrabold text-amber-400";
+        msg.textContent = `Masih ada ${qz.wrong.length} soal yang bikin ragu. Ulangi yang salah saja biar langsung nempel di otak!`;
+        retryWrong.classList.remove("hidden");
+      }
+
+      const wrongList = document.getElementById("resWrongList");
+      wrongList.innerHTML = qz.wrong.length === 0 ? "" : `
+        <h3 class="text-sm font-bold text-rose-300">Bedah ${qz.wrong.length} Soal yang Masih Salah:</h3>
+        ${qz.wrong.map((q) => `
+          <div class="rounded-xl border border-rose-500/30 bg-slate-900 p-4">
+            <div class="jp text-sm font-bold text-white">${q.jpXray}</div>
+            <div class="mt-1 text-xs font-semibold text-emerald-300">Arti: ${q.idText}</div>
+            <div class="mt-1 text-xs text-amber-200">🧠 ${q.why}</div>
+          </div>
+        `).join("")}
+      `;
+    }
+
+    document.getElementById("btnModeMissed").addEventListener("click", () => startArena("missed"));
+    document.getElementById("btnModeKillers").addEventListener("click", () => startArena("killers"));
+    document.getElementById("btnModeMutant").addEventListener("click", () => startArena("mutant"));
+    document.getElementById("btnModeAll48").addEventListener("click", () => startArena("all48"));
+
+    document.getElementById("qNextBtn").addEventListener("click", () => {
+      if (state.quiz.idx + 1 >= state.quiz.items.length) finishArena();
+      else {
+        state.quiz.idx += 1;
+        renderArenaQuestion();
+      }
+    });
+    document.getElementById("quitArenaBtn").addEventListener("click", () => {
+      document.getElementById("arenaActive").classList.add("hidden");
+      document.getElementById("arenaSetup").classList.remove("hidden");
+    });
+    document.getElementById("resRetryWrongBtn").addEventListener("click", () => startArena(state.quiz.mode, [...state.quiz.wrong]));
+    document.getElementById("resRetryBtn").addEventListener("click", () => startArena(state.quiz.mode));
+    document.getElementById("resBackBtn").addEventListener("click", () => {
+      document.getElementById("arenaResult").classList.add("hidden");
+      document.getElementById("arenaSetup").classList.remove("hidden");
+    });
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    applyFurigana();
+    renderHacks();
+    switchSub2("killers");
+    renderKillers();
+    renderTwins();
+    renderXrayList();
+    updateBestScore();
+    updateSymbolUI();
+    goToStep(1);
+  </script>
+</body>
+</html>
