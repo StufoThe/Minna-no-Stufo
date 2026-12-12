@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fukushuu Game Bab 1–5 (JP + ID) · 10 Menit Teks Besar</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #020617;
+      color: #f1f5f9;
+    }
+    .jp {
+      font-family: 'Noto Sans JP', 'Inter', sans-serif;
+      line-height: 2.15;
+    }
+    ruby { ruby-position: over; }
+    ruby rt {
+      font-size: 0.56em;
+      color: #94a3b8;
+      font-weight: 500;
+      user-select: none;
+    }
+    body.f-selective ruby.f-easy rt { display: none; }
+    body.f-off ruby rt { display: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .card-pop {
+      animation: cardPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes cardPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .xp-pulse {
+      animation: xpPulse 0.3s ease-out;
+    }
+    @keyframes xpPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+    /* God-Tier Active Recall "Mode Kabut Otak" (Cloze Blur) */
+    .cloze {
+      display: inline-block;
+      border-radius: 7px;
+      padding: 1px 7px;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      font-weight: 700;
+      transition: all 0.16s ease;
+    }
+    body.fog-on .cloze:not(.revealed) {
+      background: #1e293b;
+      color: transparent;
+      text-shadow: 0 0 11px rgba(148, 163, 184, 0.7);
+      border: 1.5px dashed rgba(245, 158, 11, 0.65);
+      cursor: pointer;
+      user-select: none;
+    }
+    body.fog-on .cloze:not(.revealed) rt { opacity: 0; }
+    body.fog-on .cloze:not(.revealed):hover {
+      background: #334155;
+      border-color: #fbbf24;
+      transform: scale(1.03);
+    }
+    body.fog-on .cloze.revealed {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+      border: 1.5px solid rgba(16, 185, 129, 0.5);
+      cursor: pointer;
+    }
+    /* JP-Only Exam Immersion Mode */
+    body.jp-only .id-block:not(.peek-open) { display: none; }
+    .peek-btn { display: none; }
+    body.jp-only .peek-btn { display: inline-flex; }
+  </style>
+</head>
+<body class="f-selective min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200">
+  <!-- Game HUD Sticky Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-2 px-4 py-2.5">
+      <!-- Left: Game Title + Live XP & Streak -->
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-indigo-500 text-base font-extrabold text-slate-950 shadow-lg shadow-sky-500/20">復</span>
+        <div>
+          <h1 class="text-base font-extrabold tracking-tight text-white">Fukushuu Game Bab 1–5</h1>
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span id="xpBadge" class="text-amber-400">⚡ 0 XP</span>
+            <span class="text-slate-600">·</span>
+            <span id="streakBadge" class="text-rose-400">🔥 Combo x0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Compact Game Controls -->
+      <div class="flex flex-wrap items-center gap-1.5">
+        <!-- 10-Min Timer -->
+        <div class="flex items-center rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-0.5">
+          <button id="timerToggleBtn" type="button" class="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-emerald-300 hover:bg-emerald-500/20" title="Mulai / jeda 10 menit">
+            <span id="timerIcon">▶</span>
+            <span id="timerText" class="tabular-nums">10:00</span>
+          </button>
+          <button id="timerResetBtn" type="button" class="rounded-lg px-2 py-1.5 text-xs font-bold text-slate-400 hover:bg-slate-800 hover:text-white" title="Reset 10:00">↺</button>
+        </div>
+
+        <button id="langModeBtn" type="button" class="rounded-xl border border-sky-500/45 bg-sky-500/10 px-3 py-1.5 text-xs font-bold text-sky-300 transition hover:bg-sky-500/20 active:scale-95">
+          <span id="langModeLabel">JP + ID</span>
+        </button>
+
+        <button id="fogToggleBtn" type="button" class="rounded-xl border border-amber-500/45 bg-amber-500/10 px-3 py-1.5 text-xs font-bold text-amber-300 transition hover:bg-amber-500/20 active:scale-95">
+          Kabut: <span id="fogStatusLabel">MATI</span>
+        </button>
+
+        <button id="furiganaBtn" type="button" class="rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-semibold text-slate-200 hover:border-sky-500/60">
+          <span id="furiganaLabel" class="text-sky-400">Selektif</span>
+        </button>
+
+        <button id="soundToggleBtn" type="button" class="rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-bold text-slate-300 hover:border-slate-500" title="Suara efek game">
+          <span id="soundIcon">🔊</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Chapter Stage Selector -->
+    <nav aria-label="Pilih Bab" class="border-t border-slate-800/70 bg-slate-900/70">
+      <div class="no-scrollbar mx-auto flex max-w-3xl items-center gap-1.5 overflow-x-auto px-4 py-2">
+        <button type="button" data-ch="1" class="ch-tab shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-bold transition">Bab 1 · Ujian</button>
+        <button type="button" data-ch="2" class="ch-tab shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-bold transition">Bab 2 · K3 &amp; 5S</button>
+        <button type="button" data-ch="3" class="ch-tab shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-bold transition">Bab 3 · QC &amp; 7 Alat</button>
+        <button type="button" data-ch="4" class="ch-tab shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-bold transition">Bab 4 · Kimia &amp; Listrik</button>
+        <button type="button" data-ch="5" class="ch-tab shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-bold transition">Bab 5 · Inspeksi &amp; Uji</button>
+      </div>
+    </nav>
+
+    <!-- Game HP / Mastery Bar -->
+    <div class="border-t border-slate-800/60 bg-slate-950">
+      <div class="mx-auto flex max-w-3xl items-center gap-3 px-4 py-2">
+        <span class="shrink-0 text-xs font-bold text-slate-300">Nyantol: <strong id="masteryText" class="text-emerald-400">0 / 22</strong></span>
+        <div class="h-2 flex-1 overflow-hidden rounded-full bg-slate-800">
+          <div id="masteryBar" class="h-full rounded-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <button id="viewModeBtn" type="button" class="shrink-0 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-bold text-slate-200 hover:border-sky-500/60">
+          <span id="viewModeLabel">🎮 1 Kartu</span>
+        </button>
+        <button id="onlyNewFilterBtn" type="button" class="shrink-0 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-bold text-slate-300 hover:border-amber-500/50 hover:text-amber-300">
+          <span id="onlyNewLabel">Semua</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-3xl px-4 pb-28 pt-5">
+    <div id="toast" class="pointer-events-none fixed bottom-24 left-1/2 z-50 -translate-x-1/2 rounded-full border border-emerald-500/40 bg-slate-900/95 px-4 py-2 text-sm font-bold text-emerald-300 opacity-0 shadow-2xl transition-opacity duration-200"></div>
+
+    <!-- Compact 1-Line Quick Mission Bar -->
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3">
+      <div class="text-sm font-medium text-amber-100">
+        <strong class="text-amber-300">🎮 Misi 10 Menit:</strong> Ronde 1 baca santai (<span class="font-bold text-white">JP+ID</span>) → Ronde 2 nyalakan <strong class="text-amber-300">Kabut + JP Saja</strong> lalu pecahkan chip buram (+25 XP)!
+      </div>
+      <button id="quickFogBtn" type="button" class="shrink-0 rounded-xl bg-amber-500 px-3.5 py-1.5 text-xs font-extrabold text-slate-950 transition hover:bg-amber-400 active:scale-95">
+        Nyalakan Kabut
+      </button>
+    </div>
+
+    <!-- Chapter Mini Banner -->
+    <div id="chapterIntro" class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-800 bg-slate-900/80 px-5 py-3.5"></div>
+
+    <!-- Cards Container (Renders 1 Big Stage Card in Game Mode, or List in List Mode) -->
+    <div id="cardsContainer" class="space-y-5"></div>
+
+    <!-- Chapter Footer Nav (shown in List mode) -->
+    <div id="listFooterNav" class="mt-6 hidden flex-wrap items-center justify-between gap-3">
+      <button id="prevChBtn" type="button" class="rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-bold text-slate-300 hover:bg-slate-800">← Bab Sebelumnya</button>
+      <button id="nextChBtn" type="button" class="rounded-xl bg-sky-500 px-5 py-3 text-sm font-extrabold text-slate-950 transition hover:bg-sky-400 active:scale-95">Lanjut Bab Berikutnya →</button>
+    </div>
+  </main>
+
+  <!-- Fixed Bottom Arcade Action Bar (Game Mode Only) -->
+  <div id="gameActionBar" class="fixed bottom-0 left-0 right-0 z-30 border-t border-slate-800 bg-slate-950/95 px-4 py-3 backdrop-blur-md">
+    <div class="mx-auto flex max-w-3xl items-center justify-between gap-3">
+      <button id="gamePrevBtn" type="button" class="rounded-2xl border border-slate-700 bg-slate-900 px-4 py-3.5 text-sm font-bold text-slate-200 transition hover:bg-slate-800 active:scale-95 sm:px-5">
+        ← Mundur
+      </button>
+
+      <button id="gameNextMasterBtn" type="button" class="flex-1 rounded-2xl bg-gradient-to-r from-emerald-500 to-sky-500 px-5 py-3.5 text-base font-extrabold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:brightness-110 active:scale-[0.98]">
+        ⚡ PAHAM &amp; LANJUT (+100 XP) →
+      </button>
+
+      <button id="gameSkipBtn" type="button" class="rounded-2xl border border-slate-700 bg-slate-900 px-4 py-3.5 text-sm font-bold text-slate-300 transition hover:bg-slate-800 active:scale-95">
+        Lewati →
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Selective furigana + Cloze Active Recall helpers
+    const h = (k, r) => `<ruby class="f-hard">${k}<rt>${r}</rt></ruby>`;
+    const e = (k, r) => `<ruby class="f-easy">${k}<rt>${r}</rt></ruby>`;
+    const C = (txt) => `<span class="cloze" tabindex="0">${txt}</span>`;
+
+    // =========================================================================
+    // CHAPTER METADATA (100% GROUNDED IN 機械金属加工教材.pdf, BAB 1 - BAB 5)
+    // =========================================================================
+    const CHAPTERS = {
+      1: { title: `Bab 1 · ${h("試験","しけん")}の${h("概要","がいよう")}`, sub: "Target 1 Menit" },
+      2: { title: `Bab 2 · ${h("安全衛生","あんぜんえいせい")}`, sub: "Target 2,5 Menit" },
+      3: { title: `Bab 3 · ${h("品質管理","ひんしつかんり")}`, sub: "Target 2,5 Menit" },
+      4: { title: `Bab 4 · ${h("一般知識","いっぱんちしき")}`, sub: "Target 1,5 Menit" },
+      5: { title: `Bab 5 · ${h("検査","けんさ")}`, sub: "Target 2,5 Menit" }
+    };
+
+    // =========================================================================
+    // 22 BILINGUAL (JP + ID) SUMMARY CARDS — BIG TEXT, PUNCHY & ZERO FLUFF
+    // =========================================================================
+    const CARDS = [
+      // ---------------- BAB 1 (2 CARDS) ----------------
+      {
+        id: "c1-1", ch: 1, tag: "INTI BAB 1", isNew: false,
+        title: "Format Ujian CBT, Batas Lulus & Syarat Usia",
+        jpCore: `${h("学科試験","がっかしけん")}は${C("30問（真偽法）")}で${C("正答率65％以上")}、${h("実技試験","じつぎしけん")}は${C("10問")}で${C("60％以上")}が${h("合格基準","ごうかくきじゅん")}である。`,
+        jpSpeech: "学科試験は30問、真偽法で正答率65パーセント以上、実技試験は10問で60パーセント以上が合格基準である。",
+        jpTerms: [
+          [`${h("技能検定","ぎのうけんてい")}3${h("級","きゅう")}`, "Setara level 3"],
+          [`${h("真偽法","しんぎほう")}`, "Benar/Salah"],
+          [`${h("共有禁止","きょうゆうきんし")}`, "Dilarang sebar soal"]
+        ],
+        summary: `Level setara ${C("技能検定3級")}, ujian ${C("CBT komputer")} dengan ${C("furigana (ルビ)")}.`,
+        points: [
+          `<strong>Teori (学科):</strong> ${C("30 soal")} Benar/Salah · ${C("40 menit")} · lulus ${C("≥ 65%")}.`,
+          `<strong>Praktik (実技):</strong> ${C("10 soal")} PG · ${C("40 menit")} · lulus ${C("≥ 60%")} (Total ${C("80 menit")}).`,
+          `<strong>Usia Minimal:</strong> Umum ${C("17 tahun")}, khusus Indonesia ${C("18 tahun")}.`
+        ],
+        trap: "Dilarang keras share soal ke SNS → hak ujian dicabut & dilapor ke Imigrasi (出入国在留管理庁)."
+      },
+      {
+        id: "c1-2", ch: 1, tag: "ATURAN EMAS", isNew: false,
+        title: "Tips Resmi Modul: Baca Sampai Akhir Kalimat!",
+        jpCore: `${e("日本語","にほんご")}は、${C(`${e("文","ぶん")}の${h("最後","さいご")}まで${h("丁寧","ていねい")}に読まない`)}と、まったく${C(`${h("反対","はんたい")}の意味`)}に${h("理解","りかい")}してしまうことがある。`,
+        jpSpeech: "日本語は、文の最後まで丁寧に読まないと、まったく反対の意味に理解してしまうことがある。",
+        jpTerms: [
+          [`${h("専門的","せんもんてき")}な${e("言葉","ことば")}`, "Istilah teknis"],
+          [`${h("上司","じょうし")}や${h("同僚","どうりょう")}`, "Atasan / rekan kerja"],
+          [`${h("反対","はんたい")}の${e("意味","いみ")}`, "Arti berlawanan"]
+        ],
+        summary: `Kalimat Jepang wajib dibaca ${C("sampai titik akhir (文の最後まで)")} supaya arti tidak ${C("berbalik 180°")}.`,
+        points: [
+          `Baca berulang sampai paham tanpa kamus karena waktu total cuma ${C("80 menit")}.`,
+          `Kalau bingung istilah teknis pabrik, langsung tanya ${C("atasan / rekan (上司・同僚)")}.`
+        ],
+        trap: "Ini persis alasan Strategi Radar ETS (cek EKOR kalimat dulu) selalu ampuh di ujian CBT!"
+      },
+
+      // ---------------- BAB 2 (6 CARDS) ----------------
+      {
+        id: "c2-1", ch: 2, tag: "WAJIB HAFAL", isNew: false,
+        title: `Prinsip Dasar K3 & ${h("労働安全衛生法","ろうどうあんぜんえいせいほう")}`,
+        jpCore: `${h("労働安全衛生法","ろうどうあんぜんえいせいほう")}は、${e("会社","かいしゃ")}も${C(`${h("作業者","さぎょうしゃ")}も守らなければならない`)}。${h("異常","いじょう")}に${e("気","き")}づいたら${h("機械","きかい")}を${e("止","と")}めて${C(`${h("上司","じょうし")}に${h("報告","ほうこく")}`)}する。`,
+        jpSpeech: "労働安全衛生法は、会社も作業者も守らなければならない。異常に気づいたら機械を止めて上司に報告する。",
+        jpTerms: [
+          [`${h("労働災害","ろうどうさいがい")}`, "Kecelakaan kerja"],
+          [`${h("通勤","つうきん")}`, "Perjalanan kerja"],
+          [`${h("産業医","さんぎょうい")}`, "Dokter pabrik"]
+        ],
+        summary: `${C("労働災害")} = cedera/sakit akibat kerja atau perjalanan pulang-pergi (${C("通勤")}).`,
+        points: [
+          `<strong>5 Prinsip:</strong> Patuhi aturan · Jangan sentuh mesin asing · Jangan lempar alat · Ada abnormal → ${C("stop mesin → lapor → patuhi instruksi")}.`,
+          `<strong>UU K3:</strong> Wajib bagi ${C("perusahaan DAN pekerja")} · ada ${C("安全衛生委員会・安全管理者・産業医")}.`
+        ],
+        trap: "'会社だけが守ればよく (cukup perusahaan saja)' → PASTI SALAH!"
+      },
+      {
+        id: "c2-2", ch: 2, tag: "SERING KETUKAR", isNew: false,
+        title: `Salam, ${h("報連相","ほうれんそう")}, 5S & ${h("三定","さんてい")}`,
+        jpCore: `${h("報告","ほうこく")}は${C(`${h("進捗","しんちょく")}や${h("結果","けっか")}`)}、${h("連絡","れんらく")}は${C(`${h("情報","じょうほう")}・スケジュール`)}、${h("相談","そうだん")}は${C(`トラブルや${e("分","わ")}からないこと`)}を${e("伝","つた")}えることである。`,
+        jpSpeech: "報告は進捗や結果、連絡は情報やスケジュール、相談はトラブルや分からないことを伝えることである。",
+        jpTerms: [
+          [`${h("整理","せいり")}・${h("整頓","せいとん")}`, "Buang · Tata rapi"],
+          [`${h("清掃","せいそう")}・${h("清潔","せいけつ")}`, "Sapu · Jaga bersih"],
+          [`${h("定位","ていい")}・${h("定品","ていひん")}・${h("定量","ていりょう")}`, "Tempat · Jenis · Jumlah"]
+        ],
+        summary: `${C("あいさつ")} (「ご安全に」) adalah langkah ${C("paling dasar")} mencegah kecelakaan.`,
+        points: [
+          `<strong>報連相:</strong> ${C("報告")} (progres/hasil) · ${C("連絡")} (info/jadwal) · ${C("相談")} (trouble/tak tahu).`,
+          `<strong>5S:</strong> ${C("整理")} (buang) · ${C("整頓")} (rapi) · ${C("清掃")} (sapu) · ${C("清潔")} (jaga) · ${C("躾")} (kebiasaan).`,
+          `<strong>三定:</strong> ${C("定位")} (tempat) · ${C("定品")} (jenis) · ${C("定量")} (jumlah).`
+        ],
+        trap: "Awas ketukar 連絡 ↔ 相談, 清掃 ↔ 清潔, 定量 ↔ 定品! Kondisi sakit (体調管理) BUKAN 5S."
+      },
+      {
+        id: "c2-3", ch: 2, tag: "WAJIB HAFAL", isNew: false,
+        title: `Pendidikan K3: ${h("特別教育","とくべつきょういく")}, OJT & KYT`,
+        jpCore: `${h("特","とく")}に${h("危険","きけん")}な${h("作業","さぎょう")}は${h("事前","じぜん")}に${C(`${h("特別教育","とくべつきょういく")}`)}を${e("受","う")}けなければならない。OJTは${C(`${h("実際","じっさい")}の${e("仕事","しごと")}を通して`)}スキルを${h("習得","しゅうとく")}させる。`,
+        jpSpeech: "特に危険な作業は事前に特別教育を受けなければならない。OJTは実際の仕事を通してスキルを習得させる。",
+        jpTerms: [
+          [`${h("玉掛","たまが")}け`, "Ikat beban crane"],
+          [`${h("習得","しゅうとく")}する`, "Menguasai skill"],
+          [`${h("唱和","しょうわ")}`, "Teriakkan bersama"]
+        ],
+        summary: `Kerja sangat berbahaya wajib ${C("特別教育")} sebelumnya (forklift, robot, ${C("玉掛け")}).`,
+        points: [
+          `<strong>OJT:</strong> Belajar langsung lewat kerja nyata (${C("Contohkan → Coba → Saran")}).`,
+          `<strong>KYT 4 Ronde:</strong> R1 ${C("Cari bahaya")} · R2 ${C("Pilih terpenting")} · R3 ${C("Solusi")} · R4 ${C("Target tim & 唱和")}.`
+        ],
+        trap: "OJT bukan kursus di kelas, melainkan belajar sambil kerja langsung di lapangan."
+      },
+      {
+        id: "c2-4", ch: 2, tag: "WAJIB HAFAL", isNew: false,
+        title: `APD (${h("保護具","ほごぐ")}) & Aturan Kerja Khusus`,
+        jpCore: `ボール${h("盤作業","ばんさぎょう")}では${h("手袋","てぶくろ")}をすると${C(`${h("巻","ま")}き${h("込","こ")}まれる${h("危険","きけん")}`)}がある。${h("感電","かんでん")}を${h("防","ふせ")}ぐため${C("アース（接地）")}をして${h("漏電","ろうでん")}を${h("防止","ぼうし")}する。`,
+        jpSpeech: "ボール盤作業では手袋をすると巻き込まれる危険がある。感電を防ぐためアース、接地をして漏電を防止する。",
+        jpTerms: [
+          [`${h("落下物","らっかぶつ")}`, "Benda jatuh (安全靴)"],
+          [`${h("非常停止","ひじょうていし")}スイッチ`, "Emergency stop"],
+          [`${h("漏電","ろうでん")}・${h("感電","かんでん")}`, "Bocor listrik · Kesetrum"]
+        ],
+        summary: `Pakai APD sesuai kerja — ${C("DILARANG pakai sarung tangan di mesin bor (ボール盤)")}!`,
+        points: [
+          `<strong>3 APD:</strong> ${C("安全靴")} (kaki) · ${C("安全手袋")} (tangan, bukan mesin putar!) · ${C("保護メガネ")} (mata).`,
+          `<strong>Mesin & Listrik:</strong> Jangan lepas guard · cek ${C("非常停止スイッチ")} · pasang ${C("アース (接地)")}.`,
+          `<strong>Beban & Kimia:</strong> Angkat beban ${C("turunkan pinggang")} · bahan kimia baca ${C("SDS")} + nyalakan ventilasi.`
+        ],
+        trap: "Di pengecoran (鋳造), waspadai 熱射病 (heatstroke) & pakai 防塵マスク saat kerja pasir/gerinda."
+      },
+      {
+        id: "c2-5", ch: 2, tag: "MATERI BARU 🔥", isNew: true,
+        title: `Hukum Heinrich, Risk Assessment, OSHMS & ${h("絶対安全","ぜったいあんぜん")}`,
+        jpCore: `1つの${e("大","おお")}きな${h("事故","じこ")}の${h("陰","かげ")}に${C("29の小さな事故")}と${C("300のヒヤリ・ハット")}がある。「${h("絶対安全","ぜったいあんぜん")}」は${C(`${h("不可能","ふかのう")}（ありえない）`)}と${e("考","かんが")}える。`,
+        jpSpeech: "1つの大きな事故の陰に29の小さな事故と300のヒヤリ・ハットがある。絶対安全は不可能と考える。",
+        jpTerms: [
+          [`ハインリッヒの${h("法則","ほうそく")}`, "1 : 29 : 300"],
+          [`ヒヤリ・ハット`, "Nyaris celaka"],
+          [`${h("絶対安全","ぜったいあんぜん")}`, "Aman mutlak (MUSTAHIL!)"]
+        ],
+        summary: `4 teori K3 baru yang ${C("sangat rawan keluar")} di ujian berikutnya!`,
+        points: [
+          `<strong>Heinrich:</strong> ${C("1")} besar : ${C("29")} kecil : ${C("300")} nyaris celaka (${C("ヒヤリ・ハット")}).`,
+          `<strong>Risk Assessment:</strong> ${C("Cari bahaya → Nilai level → Solusi dari tertinggi → Laksanakan")}.`,
+          `<strong>OSHMS:</strong> Sistem K3 bersiklus PDCA (${C("計画→実行→評価→改善")}).`,
+          `<strong>絶対安全:</strong> ${C("MUSTAHIL (不可能)")} → targetnya ${C("perkecil risiko sekecil mungkin")}.`
+        ],
+        trap: "Jebakan fatal: '絶対安全 (0% risiko) bisa dicapai' → SALAH! Modul tegas menyebut itu 不可能."
+      },
+      {
+        id: "c2-6", ch: 2, tag: "MATERI BARU 🔥", isNew: true,
+        title: `4 Jenis Rambu K3 (${h("安全","あんぜん")}についての${h("表示","ひょうじ")})`,
+        jpCore: `${h("禁止表示","きんしひょうじ")}は${C(`${h("行為","こうい")}を${h("禁","きん")}じる`)}表示、${h("注意表示","ちゅういひょうじ")}は${C(`${h("危険","きけん")}の${h("存在","そんざい")}を知らせる`)}表示。AEDは${C(`${h("電気刺激","でんきしげき")}で${h("心臓","しんぞう")}を戻す`)}機器である。`,
+        jpSpeech: "禁止表示は行為を禁じる表示、注意表示は危険の存在を知らせる表示。AEDは電気刺激で心臓を戻す機器である。",
+        jpTerms: [
+          [`${h("火気厳禁","かきげんきん")}・${h("立入禁止","たちいりきんし")}`, "No api · No masuk"],
+          [`${h("可燃物","かねんぶつ")}・${h("腐食性","ふしょくせい")}`, "Mudah terbakar · Korosif"],
+          [`${h("広域避難場所","こういきひなんばしょ")}`, "Area evakuasi luas"]
+        ],
+        summary: `Merah dicoret = ${C("Larangan")}, Segitiga kuning = ${C("Waspada")}, Belah ketupat merah = ${C("GHS Kimia")}.`,
+        points: [
+          `<strong>禁止表示:</strong> 禁煙, 火気厳禁, 立入禁止, さわるな, 走るな.`,
+          `<strong>注意表示:</strong> 感電注意, 頭上注意, 転落注意, 滑りやすい.`,
+          `<strong>GHS Kimia:</strong> Api (${C("可燃物")}) · Tetes tangan (${C("腐食性")}) · Dada bintang (${C("健康有害性")}) · Ikan mati (${C("水生環境")}) · Seru (${C("毒性・刺激性")}).`,
+          `<strong>Lainnya:</strong> ${C("AED")} = alat kejut jantung · ${C("広域避難場所")} = area terbuka luas saat gempa.`
+        ],
+        trap: "Tanda seru (!) di belah ketupat merah = toksik/iritan kimia; di segitiga kuning = peringatan umum."
+      },
+
+      // ---------------- BAB 3 (5 CARDS) ----------------
+      {
+        id: "c3-1", ch: 3, tag: "MATERI BARU 🔥", isNew: true,
+        title: `Definisi Kualitas & 3 Jenis ${h("品質","ひんしつ")}`,
+        jpCore: `${h("品質","ひんしつ")}とは${C(`${h("顧客","こきゃく")}の${h("期待","きたい")}や${h("要求","ようきゅう")}を満たす`)}もので、${C(`${h("製造側","せいぞうがわ")}の要求を満たすことではない`)}。`,
+        jpSpeech: "品質とは顧客の期待や要求を満たすもので、製造側の要求を満たすことではない。",
+        jpTerms: [
+          [`${h("設計品質","せっけいひんしつ")}（ねらい）`, "Target desain"],
+          [`${h("製造品質","せいぞうひんしつ")}（できばえ）`, "Hasil produksi"],
+          [`${h("物流品質","ぶつりゅうひんしつ")}`, "Kualitas kirim"]
+        ],
+        summary: `Kualitas = memenuhi harapan ${C("pelanggan (顧客)")}, ${C("BUKAN")} pihak pembuat!`,
+        points: [
+          `<strong>設計品質 (${C("ねらい")}):</strong> Kualitas target di tahap desain.`,
+          `<strong>製造品質 (${C("できばえ")}):</strong> Kualitas nyata pada hasil produksi.`,
+          `<strong>物流品質:</strong> Pengiriman tepat produk, jumlah, dan ${h("納期","のうき")}.`
+        ],
+        trap: "Ingat istilah santainya: 設計 = ねらい (target), 製造 = できばえ (hasil jadi)!"
+      },
+      {
+        id: "c3-2", ch: 3, tag: "WAJIB HAFAL", isNew: false,
+        title: `4 Pilar QC: QCDS, 4M, ${h("三現主義","さんげんしゅぎ")} & PDCA`,
+        jpCore: `QCDは${C(`${h("品質","ひんしつ")}・コスト・${h("納期","のうき")}`)}、4Mは${C("Man・Machine・Material・Method")}、${h("三現主義","さんげんしゅぎ")}は${C(`${h("現場","げんば")}・${h("現物","げんぶつ")}・${h("現実","げんじつ")}`)}である。`,
+        jpSpeech: "QCDは品質、コスト、納期。4Mはマン、マシン、マテリアル、メソッド。三現主義は現場、現物、現実である。",
+        jpTerms: [
+          [`${h("原材料費","げんざいりょうひ")}・${h("人件費","じんけんひ")}`, "Bahan · Gaji"],
+          [`${h("納期","のうき")} (Delivery)`, "Batas kirim"],
+          [`${h("計画","けいかく")}・${h("実行","じっこう")}・${h("評価","ひょうか")}・${h("改善","かいぜん")}`, "P · D · C · A"]
+        ],
+        summary: `4 kerangka wajib yang muncul di hampir semua ujian Sensei!`,
+        points: [
+          `<strong>QCDS:</strong> Quality · Cost (${C("bahan + gaji")}) · Delivery (${C("納期")}) · Safety (${C("安全")}).`,
+          `<strong>4M:</strong> ${C("Man")} · ${C("Machine")} · ${C("Material")} · ${C("Method")}.`,
+          `<strong>三現主義:</strong> ${C("現場")} (lokasi) · ${C("現物")} (barang asli) · ${C("現実")} (fakta).`,
+          `<strong>PDCA:</strong> ${C("Plan")} → ${C("Do")} → ${C("Check (評価)")} → ${C("Act (改善)")}.`
+        ],
+        trap: "Money TIDAK ada di 4M! Safety TIDAK ada di 3 huruf QCD! 評価 milik Check, bukan Plan!"
+      },
+      {
+        id: "c3-3", ch: 3, tag: "WAJIB HAFAL", isNew: false,
+        title: `${h("標準化","ひょうじゅんか")}, ${h("作業標準","さぎょうひょうじゅん")} & QC${h("工程図","こうていず")}`,
+        jpCore: `${h("作業標準","さぎょうひょうじゅん")}は${e("誰","だれ")}が作業しても${C(`${h("安全","あんぜん")}に同じ${h("品質","ひんしつ")}を保つ`)}ルール。QC${h("工程図","こうていず")}には${C(`${h("管理項目","かんりこうもく")}・${h("方法","ほうほう")}・${h("頻度","ひんど")}`)}を明記する。`,
+        jpSpeech: "作業標準は誰が作業しても安全に同じ品質を保つルール。QC工程図には管理項目、方法、頻度を明記する。",
+        jpTerms: [
+          [`ばらつきをなくす`, "Hilangkan variasi"],
+          [`${h("管理項目","かんりこうもく")}`, "Apa yg dicek (寸法)"],
+          [`${h("管理方法","かんりほうほう")}`, "Cara/alat (ノギス)"]
+        ],
+        summary: `${C("標準化")} menghilangkan variasi (${C("ばらつき")}) agar kualitas stabil & efisien.`,
+        points: [
+          `<strong>作業標準:</strong> Buku aturan agar siapa pun bekerja tetap aman & kualitas sama.`,
+          `<strong>5 Kolom QC工程図:</strong> ${C("工程名")} · ${C("管理項目")} (apa) · ${C("管理方法")} (alat/cara) · ${C("管理頻度")} (seberapa sering) · ${C("異常時の処置")} (stop & lapor).`
+        ],
+        trap: "Bedakan: 項目 = apa (寸法/重量), 方法 = alat (ノギスで測定), 頻度 = frekuensi (1時間に1回)."
+      },
+      {
+        id: "c3-4", ch: 3, tag: "MATERI BARU 🔥", isNew: true,
+        title: `QC 7つ${h("道具","どうぐ")} (7 Alat QC)`,
+        jpCore: `パレート図は${C(`${h("累積比率","るいせきひりつ")}の折れ線`)}、${h("特性要因図","とくせいよういんず")}は${C(`${e("魚","さかな")}の${h("骨","ほね")}`)}、ヒストグラムは${C("ばらつき")}、${h("散布図","さんぷず")}は${C(`2つの${h("変数","へんすう")}の${h("関係","かんけい")}`)}を示す。`,
+        jpSpeech: "パレート図は累積比率の折れ線、特性要因図は魚の骨、ヒストグラムはばらつき、散布図は2つの変数の関係を示す。",
+        jpTerms: [
+          [`チェックシート`, "Kumpul data (収集)"],
+          [`パレート${e("図","ず")}`, "Urut terbanyak + kumulatif"],
+          [`${h("管理図","かんりず")}`, "Garis 上限・下限"]
+        ],
+        summary: `Cukup hafal ${C("1 kata kunci")} tiap alat dari 7 Alat QC ini!`,
+        points: [
+          `1. <strong>チェックシート:</strong> ${C("Kumpul data (収集)")} · 2. <strong>パレート図:</strong> ${C("Kumulatif (累積比率)")} · 3. <strong>グラフ:</strong> ${C("Tren (傾向)")}.`,
+          `4. <strong>特性要因図:</strong> ${C("Tulang ikan / 4M (魚の骨)")} · 5. <strong>ヒストグラム:</strong> ${C("Sebaran (ばらつき・分布)")}.`,
+          `6. <strong>管理図:</strong> ${C("Batas atas/bawah (上限・下限)")} · 7. <strong>散布図:</strong> ${C("Korelasi 2 data (相関関係)")}.`
+        ],
+        trap: "Paling sering ditukar: パレート図 (kumulatif) vs ヒストグラム (sebaran) vs 散布図 (2 variabel)!"
+      },
+      {
+        id: "c3-5", ch: 3, tag: "MATERI BARU 🔥", isNew: true,
+        title: `Standar: ISO, JIS & 7 Satuan Dasar SI`,
+        jpCore: `ISO 9001は${C(`${h("品質","ひんしつ")}`)}、ISO 14001は${C(`${h("環境","かんきょう")}`)}の規格。JISは${C(`${e("日本","にほん")}の産業規格`)}。SI基本単位は${C("7つ")}ある。`,
+        jpSpeech: "ISO9001は品質、ISO14001は環境の規格。JISは日本の産業規格。SI基本単位は7つある。",
+        jpTerms: [
+          [`m · kg · A · s`, "Panjang · Massa · Arus · Waktu"],
+          [`mol · cd · K`, "Zat · Cahaya · Suhu (Kelvin)"],
+          [`JISマーク`, "Jaminan akurasi Jepang"]
+        ],
+        summary: `${C("ISO")} = standar dunia · ${C("JIS")} = standar Jepang · ${C("SI")} = 7 satuan dasar dunia.`,
+        points: [
+          `<strong>ISO:</strong> ${C("9001 = Kualitas (品質)")} · ${C("14001 = Lingkungan (環境)")}.`,
+          `<strong>JIS:</strong> Alat ukur ber-${C("JISマーク")} menjamin pengukuran akurat & stabil.`,
+          `<strong>7 SI Dasar:</strong> ${C("m, kg, A (アンペア), s (秒), mol, cd, K (ケルビン)")}.`
+        ],
+        trap: "Suhu di SI dasar adalah ケルビン (K), bukan °C! Massa adalah kg, bukan g!"
+      },
+
+      // ---------------- BAB 4 (3 CARDS) ----------------
+      {
+        id: "c4-1", ch: 4, tag: "SERING KETUKAR", isNew: false,
+        title: `Kimia Dasar: pH, ${h("酸化","さんか")}・${h("還元","かんげん")} & ${h("比重","ひじゅう")}`,
+        jpCore: `pH 7が${C(`${h("中性","ちゅうせい")}`)}、値が小さいほど${C(`${h("酸性","さんせい")}が強い`)}。${h("酸化","さんか")}は酸素と${C("結びつく")}、${h("還元","かんげん")}は酸素を${C("失う")}。${h("比重","ひじゅう")}は${C(`4℃の${e("水","みず")}`)}が基準。`,
+        jpSpeech: "pH7が中性、値が小さいほど酸性が強い。酸化は酸素と結びつく、還元は酸素を失う。比重は4度の水が基準。",
+        jpTerms: [
+          [`${h("鉄","てつ")}がさびる`, "Besi berkarat (酸化)"],
+          [`アルミ 2.68 ＜ ${h("鉄","てつ")} 7.87`, "Al lebih ringan dari Besi"],
+          [`${h("金","きん")} 19.32`, "Emas paling berat"]
+        ],
+        summary: `Kuasai arah pH, beda oksidasi/reduksi, dan urutan berat jenis logam!`,
+        points: [
+          `<strong>pH (0–14):</strong> ${C("7 = Netral")} · < 7 = ${C("Asam (makin kecil makin kuat)")} · > 7 = ${C("Basa (makin besar makin kuat)")}.`,
+          `<strong>酸化 vs 還元:</strong> ${C("酸化")} = ikat oksigen (karat/bakar) · ${C("還元")} = ${C("lepas oksigen")}.`,
+          `<strong>比重 (Air 4℃ = 1):</strong> Al (${C("2.68")}) < Besi (${C("7.87")}) < Tembaga (8.82) < Timbal (11.43) < Emas (${C("19.32")}).`
+        ],
+        trap: "Urutan ringan → berat: Al (2.68) → 鉄 (7.87) → 金 (19.32). Emas jauh lebih berat dari Besi!"
+      },
+      {
+        id: "c4-2", ch: 4, tag: "MATERI BARU 🔥", isNew: true,
+        title: `3R & Ekonomi Sirkular (${h("サーキュラーエコノミー","さーきゅらーえこのみー")})`,
+        jpCore: `リデュースはゴミを${C(`${h("減","へ")}らす`)}、リユースは${C(`${h("繰","く")}り返し使う`)}、リサイクルは${C(`${h("資源","しげん")}として${h("再利用","さいりよう")}`)}することである。`,
+        jpSpeech: "リデュースはゴミを減らす、リユースは繰り返し使う、リサイクルは資源として再利用することである。",
+        jpTerms: [
+          [`${h("循環経済","じゅんかんけいざい")}`, "Circular Economy"],
+          [`${h("一方通行","いっぽうつうこう")}`, "Sistem 1 arah (ditinggalkan)"]
+        ],
+        summary: `Bedakan tipisnya 3R + konsep ${C("循環経済 (Ekonomi Sirkular)")}!`,
+        points: [
+          `<strong>リデュース:</strong> ${C("Kurangi sampah")} (my-bag, tolak kemasan berlebih).`,
+          `<strong>リユース:</strong> ${C("Pakai ulang apa adanya")} (flea market, refill, hibah).`,
+          `<strong>リサイクル:</strong> ${C("Olah jadi bahan baku lagi")} (pilah botol PET, kertas).`,
+          `<strong>サーキュラーエコノミー:</strong> Tinggalkan pola 1 arah → ${C("hapus limbah sejak desain, reparasi, pulihkan alam")}.`
+        ],
+        trap: "Flea market & refill = リユース (Reuse), BUKAN リサイクル!"
+      },
+      {
+        id: "c4-3", ch: 4, tag: "MATERI BARU 🔥", isNew: true,
+        title: `Listrik Dasar (${h("電気","でんき")}): DC/AC, ${h("電圧","でんあつ")} & ${h("導電性","どうでんせい")}`,
+        jpCore: `${h("直流","ちょくりゅう")}は${C(`${h("一定","いってい")}の方向`)}、${h("交流","こうりゅう")}は${C(`${h("周期的","しゅうきてき")}に向きを変える`)}。${h("絶縁体","ぜつえんたい")}は電気を${C("通しにくい")}、${h("導電体","どうでんたい")}は${C("通しやすい")}。`,
+        jpSpeech: "直流は一定の方向、交流は周期的に向きを変える。絶縁体は電気を通しにくい、導電体は通しやすい。",
+        jpTerms: [
+          [`${h("商用電圧","しょうようでんあつ")}`, "100V (umum) / 200V"],
+          [`${h("絶縁体","ぜつえんたい")}`, "Isolator (karet, plastik)"],
+          [`${h("導電体","どうでんたい")}`, "Konduktor (logam)"]
+        ],
+        summary: `Materi pendek di akhir Bab 4 yang ${C("belum keluar di ujian lama")}!`,
+        points: [
+          `<strong>直流 (DC) vs 交流 (AC):</strong> ${C("直流")} = 1 arah tetap · ${C("交流")} = arah berubah periodik.`,
+          `<strong>電圧:</strong> Tekanan listrik, satuan ${C("V (ボルト)")}. Jepang umum ${C("100 V (AC)")}, pabrik juga ${C("200 V")}.`,
+          `<strong>導電性:</strong> ${C("絶縁体")} (karet/plastik) vs ${C("導電体")} (logam).`
+        ],
+        trap: "Awas tukar definisi: 直流 vs 交流, dan 絶縁体 (通しにくい) vs 導電体 (通しやすい)!"
+      },
+
+      // ---------------- BAB 5 (6 CARDS) ----------------
+      {
+        id: "c5-1", ch: 5, tag: "MATERI BARU 🔥", isNew: true,
+        title: `Aturan Emas ${h("品質検査","ひんしつけんさ")} & ${h("不適合品","ふてきごうひん")}`,
+        jpCore: `${h("検査基準","けんさきじゅん")}は${C(`${e("自分","じぶん")}の${h("判断","はんだん")}で変えてはいけない`)}。検査せずにデータを${C(`${h("記入","きにゅう")}してはいけない`)}。迷ったら${h("上司","じょうし")}に${h("連絡","れんらく")}する。`,
+        jpSpeech: "検査基準は自分の判断で変えてはいけない。検査せずにデータを記入してはいけない。迷ったら上司に連絡する。",
+        jpTerms: [
+          [`${h("適合品","てきごうひん")}・${h("良品","りょうひん")}`, "Produk lulus"],
+          [`${h("不適合品","ふてきごうひん")}・${h("不良品","ふりょうひん")}`, "Produk cacat"],
+          [`${h("出荷","しゅっか")}できない`, "Dilarang kirim"]
+        ],
+        summary: `Lulus = ${C("適合品/良品")} · Cacat = ${C("不適合品/不良品")} (dilarang dikirim!).`,
+        points: [
+          `<strong>Larangan:</strong> ${C("JANGAN ubah standar sendiri")} · ${C("JANGAN isi data tanpa periksa")}.`,
+          `<strong>Wajib:</strong> Catat hasil ${C("segera setelah periksa")} · Jika ragu atau lihat salah catat masa lalu → ${C("lapor atasan/QA")}.`
+        ],
+        trap: "'Karena cacat banyak, ubah standar agar lulus' atau 'Putuskan lulus sendiri saat ragu' → PASTI SALAH!"
+      },
+      {
+        id: "c5-2", ch: 5, tag: "MATERI BARU 🔥", isNew: true,
+        title: `Jenis Inspeksi: 3 Waktu, ${h("全数","ぜんすう")} vs ${h("抜取","ぬきとり")}, ${h("破壊","はかい")} vs ${h("非破壊","ひはかい")}`,
+        jpCore: `${h("破壊検査","はかいけんさ")}をすると製品が使えなくなるので、${C(`${h("全数検査","ぜんすうけんさ")}で行うことはない`)}（${C(`${h("抜取検査","ぬきとりけんさ")}`)}を行う）。`,
+        jpSpeech: "破壊検査をすると製品が使えなくなるので、全数検査で行うことはない。抜取検査を行う。",
+        jpTerms: [
+          [`${h("受入","うけいれ")}・${h("工程","こうてい")}・${h("出荷","しゅっか")}`, "Masuk · Proses · Kirim"],
+          [`${h("全数","ぜんすう")} vs ${h("抜取","ぬきとり")}`, "100% vs Sampel acak"],
+          [`${h("計量値","けいりょうち")} vs ${h("計数値","けいすうち")}`, "Ukur vs Hitung pcs"]
+        ],
+        summary: `4 pasangan kembaran utama di Bab 5 — hafalkan tiap pasangannya!`,
+        points: [
+          `<strong>3 Waktu:</strong> ${C("受入")} (barang datang) · ${C("工程")} (tengah proses) · ${C("出荷")} (final kirim).`,
+          `<strong>全数 vs 抜取:</strong> ${C("全数")} = 100% (vital/nyawa) · ${C("抜取")} = sampel acak dari ロット.`,
+          `<strong>破壊 vs 非破壊:</strong> ${C("破壊検査")} → ${C("HANYA 抜取検査, TIDAK PERNAH 全数!")}.`,
+          `<strong>計量値 vs 計数値:</strong> ${C("計量値")} = diukur (panjang/berat) · ${C("計数値")} = dihitung (jumlah cacat).`
+        ],
+        trap: "'全数検査で破壊検査を行うことはない' (Tidak pernah uji merusak pada cek 100%) → BENAR!"
+      },
+      {
+        id: "c5-3", ch: 5, tag: "RUMUS WAJIB 🔥", isNew: true,
+        title: `Rumus ${h("不適合品率","ふてきごうひんりつ")} (Persentase Cacat)`,
+        jpCore: `${h("不適合品率","ふてきごうひんりつ")}（%）＝ ${C(`${h("不適合品","ふてきごうひん")}の数 ÷ ${h("生産","せいさん")}した数（またはサンプル数）× 100`)}`,
+        jpSpeech: "不適合品率は、不適合品の数を、生産した数または抜き取ったサンプル数で割って、100を掛ける。",
+        jpTerms: [
+          [`${h("不適合品率","ふてきごうひんりつ")}・${h("不良率","ふりょうりつ")}`, "Persentase cacat"],
+          [`サンプル数`, "Total sampel dicek"]
+        ],
+        summary: `Satu-satunya rumus di Bab 5 — bagi jumlah cacat dengan ${C("TOTAL sampel")}, kali 100!`,
+        points: [
+          `<strong>Contoh 1:</strong> 5 cacat dari 1.000 produksi → 5 ÷ 1.000 × 100 = ${C("0.5%")}.`,
+          `<strong>Contoh 2:</strong> 1 cacat dari 200 sampel (199 baik + 1 cacat) → 1 ÷ 200 × 100 = ${C("0.5%")}.`
+        ],
+        trap: "Jangan dibagi dengan jumlah barang baik (199)! Selalu bagi dengan TOTAL sampel (200)."
+      },
+      {
+        id: "c5-4", ch: 5, tag: "MATERI BARU 🔥", isNew: true,
+        title: `Uji Material: ${h("引張","ひっぱり")}・${h("衝撃","しょうげき")}・${e("曲","ま")}げ・${h("疲労","ひろう")}`,
+        jpCore: `${h("引張試験","ひっぱりしけん")}は${C(`${h("破壊検査","はかいけんさ")}`)}。${h("衝撃試験","しょうげきしけん")}は${C(`${h("じん性","じんせい")}（粘り強さ）`)}、${e("曲","ま")}げ試験は${C(`${h("裂","さ")}けキズ`)}、${h("疲労試験","ひろうしけん")}は${C(`${h("繰","く")}り返し${h("応力","おうりょく")}`)}を調べる。`,
+        jpSpeech: "引張試験は破壊検査。衝撃試験はじん性、粘り強さ。曲げ試験は裂けキズ。疲労試験は繰り返し応力を調べる。",
+        jpTerms: [
+          [`${h("引張強","ひっぱりづよ")}さ・${h("降伏強","こうふくつよ")}さ`, "Kuat tarik & luluh (MPa)"],
+          [`${h("破断伸","はだんの")}び`, "Perpanjangan putus (%)"],
+          [`${h("疲労破壊","ひろうはかい")}`, "Patah lelah mendadak"]
+        ],
+        summary: `Hafal pasangan "Nama Uji ↔ Apa yang Diukur" — sering ditukar Sensei!`,
+        points: [
+          `<strong>引張試験 (${C("破壊検査")}):</strong> Tarik sampai putus → ukur ${C("引張強さ, 降伏強さ, ヤング率, 破断伸び")}.`,
+          `<strong>衝撃試験:</strong> Ayun palu → ukur ${C("keuletan (じん性 / 粘り強さ)")}.`,
+          `<strong>曲げ試験:</strong> Tekuk (SS400 = 180°) → cek ${C("sisi luar tak retak (裂けキズ)")}.`,
+          `<strong>疲労試験:</strong> Gaya ${C("berulang-ulang (繰り返し応力)")} sampai patah.`
+        ],
+        trap: "引張試験 TIDAK mengukur 硬さ (kekerasan)! 曲げ試験 TIDAK mengukur 衝撃値 (nilai impak)!"
+      },
+      {
+        id: "c5-5", ch: 5, tag: "SERING KETUKAR 🔥", isNew: true,
+        title: `5 Simbol ${h("硬","かた")}さ${h("試験","しけん")} (Uji Kekerasan)`,
+        jpCore: `ロックウェルは${C("HR（深さ）")}、ブリネルは${C("HBW（直径・鋳造品）")}、ビッカースは${C("HV（対角線）")}、ヌープは${C("HK（薄膜）")}、ショアは${C("HS（跳ね返り）")}。`,
+        jpSpeech: "ロックウェルはHR、深さ。ブリネルはHBW、直径と鋳造品。ビッカースはHV、対角線。ヌープはHK、薄膜。ショアはHS、跳ね返り。",
+        jpTerms: [
+          [`${h("圧子","あっし")}`, "Penekan / indentor"],
+          [`${h("鋳造品","ちゅうぞうひん")} = HBW`, "Coran tak rata"],
+          [`${h("薄膜","はくまく")} = HK`, "Lapisan tipis"]
+        ],
+        summary: `Lebih mudah dari uji tarik & bekasnya kecil. Hafal ${C("5 simbol huruf")} & cara ukurnya!`,
+        points: [
+          `<strong>ロックウェル (${C("HR")}):</strong> Kedalaman (${C("深さ")}), skala A–K (tanpa I & J).`,
+          `<strong>ブリネル (${C("HBW")}):</strong> Bola → diameter (${C("直径")}), cocok untuk ${C("coran (鋳造品)")}.`,
+          `<strong>ビッカース (${C("HV")}):</strong> Intan limas → ${C("diagonal (対角線)")}.`,
+          `<strong>ヌープ (${C("HK")}):</strong> Belah ketupat → ${C("lapisan tipis (薄膜)")}.`,
+          `<strong>ショア (${C("HS")}):</strong> Jatuhkan palu → ${C("tinggi pantulan (跳ね返り)")}.`
+        ],
+        trap: "Rockwell itu HR (bukan HB)! Lapisan tipis (薄膜) pakai ヌープ (HK), BUKAN ブリネル (HBW)!"
+      },
+      {
+        id: "c5-6", ch: 5, tag: "MATERI BARU 🔥", isNew: true,
+        title: `6 ${h("非破壊検査","ひはかいけんさ")} & ${h("官能検査","かんのうけんさ")}`,
+        jpCore: `${h("内部","ないぶ")}のキズは${C("RT（放射線）")}と${C("UT（超音波）")}。${h("磁気探傷試験","じきたんしょうしけん")}（MT）は${C(`アルミニウム合金などの${h("非磁性体","ひじせいたい")}には使えない`)}。`,
+        jpSpeech: "内部のキズはRT放射線とUT超音波。磁気探傷試験MTはアルミニウム合金などの非磁性体には使えない。",
+        jpTerms: [
+          [`RT · UT`, "Cacat DALAM (X-ray · Ultrasonik)"],
+          [`MT · PT · ET · VT`, "Cacat PERMUKAAN"],
+          [`${h("官能検査","かんのうけんさ")}`, "5 Indera manusia"]
+        ],
+        summary: `Cek cacat tanpa merusak barang: ${C("2 untuk DALAM (内部)")} dan ${C("4 untuk PERMUKAAN (表面)")}!`,
+        points: [
+          `<strong>DALAM (内部):</strong> ${C("RT")} (sinar X/gamma) · ${C("UT")} (ultrasonik & pantulan 反射波).`,
+          `<strong>PERMUKAAN (表面):</strong> ${C("MT")} (magnet+UV) · ${C("PT")} (cairan warna+現像剤) · ${C("ET")} (kumparan AC) · ${C("VT")} (mata/kamera).`,
+          `<strong>官能検査:</strong> ${C("視覚")} (warna/gores) · ${C("聴覚")} (ketukan 打音/baut kendor) · ${C("触覚")} (kekasaran 粗さ).`
+        ],
+        trap: "WAJIB HAFAL: 磁気探傷試験 (MT) TIDAK BISA dipakai pada aluminium/non-magnet (非磁性体)!"
+      }
+    ];
+
+    // =========================================================================
+    // WEB AUDIO SYNTH (SUBTLE GAME SFX — ZERO EXTERNAL AUDIO FILES)
+    // =========================================================================
+    let audioCtx = null;
+    function playTone(freq, dur = 0.09, type = "sine", vol = 0.08) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (_) {}
+    }
+
+    function sfxPop() { playTone(560, 0.07, "triangle", 0.07); }
+    function sfxMaster() {
+      playTone(523.25, 0.08, "sine", 0.08);
+      setTimeout(() => playTone(659.25, 0.1, "sine", 0.08), 65);
+      setTimeout(() => playTone(783.99, 0.14, "sine", 0.09), 130);
+    }
+
+    // =========================================================================
+    // STATE & STORAGE
+    // =========================================================================
+    const STORE_KEY = "fukushuu_bab1_5_godtier_v2";
+    let saved = { mastered: [], xp: 0 };
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) saved = { ...saved, ...JSON.parse(raw) };
+    } catch (_) {}
+
+    function persist() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (_) {}
+    }
+
+    const state = {
+      ch: 1,
+      cardIdx: 0,
+      viewMode: "game", // "game" (1 big card) | "list"
+      furigana: "selective",
+      fog: false,
+      jpOnly: false,
+      onlyNew: false,
+      soundOn: true,
+      streak: 0,
+      seconds: 600,
+      running: false,
+      timerId: null
+    };
+
+    function addXP(amount) {
+      saved.xp = (saved.xp || 0) + amount;
+      persist();
+      const badge = document.getElementById("xpBadge");
+      badge.textContent = `⚡ ${saved.xp} XP`;
+      badge.classList.remove("xp-pulse");
+      void badge.offsetWidth;
+      badge.classList.add("xp-pulse");
+    }
+
+    function updateStreakUI() {
+      document.getElementById("streakBadge").textContent = `🔥 Combo x${state.streak}`;
+    }
+
+    // Toast
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("opacity-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("opacity-0"), 1800);
+    }
+
+    // Safe Japanese Speech Synthesis
+    function speakJP(text) {
+      try {
+        if (!("speechSynthesis" in window)) {
+          showToast("Browser tidak mendukung audio baca.");
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "ja-JP";
+        u.rate = 0.92;
+        window.speechSynthesis.speak(u);
+      } catch (_) {
+        showToast("Audio baca tidak tersedia.");
+      }
+    }
+
+    // Helper: Get active chapter's filtered cards
+    function getChapterCards(ch = state.ch) {
+      let list = CARDS.filter((c) => c.ch === ch);
+      if (state.onlyNew) list = list.filter((c) => c.isNew);
+      return list;
+    }
+
+    // 10-Min Timer
+    function renderTimer() {
+      const m = Math.floor(state.seconds / 60);
+      const s = state.seconds % 60;
+      document.getElementById("timerText").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      document.getElementById("timerIcon").textContent = state.running ? "⏸" : "▶";
+    }
+
+    document.getElementById("timerToggleBtn").addEventListener("click", () => {
+      if (state.running) {
+        clearInterval(state.timerId);
+        state.running = false;
+        showToast("Timer dijeda");
+      } else {
+        clearInterval(state.timerId);
+        state.running = true;
+        sfxPop();
+        showToast("Sprint 10 Menit dimulai! Gaskeun!");
+        state.timerId = setInterval(() => {
+          if (state.seconds > 0) {
+            state.seconds -= 1;
+            renderTimer();
+          } else {
+            clearInterval(state.timerId);
+            state.running = false;
+            renderTimer();
+            sfxMaster();
+            showToast("🏆 10 Menit selesai! Bab 1–5 mantap!");
+          }
+        }, 1000);
+      }
+      renderTimer();
+    });
+
+    document.getElementById("timerResetBtn").addEventListener("click", () => {
+      clearInterval(state.timerId);
+      state.running = false;
+      state.seconds = 600;
+      renderTimer();
+      showToast("Timer direset ke 10:00");
+    });
+
+    // Sound toggle
+    document.getElementById("soundToggleBtn").addEventListener("click", () => {
+      state.soundOn = !state.soundOn;
+      document.getElementById("soundIcon").textContent = state.soundOn ? "🔊" : "🔇";
+      if (state.soundOn) sfxPop();
+      showToast(state.soundOn ? "Efek suara game AKTIF" : "Efek suara dimatikan");
+    });
+
+    // Language Mode Toggle: JP + ID vs JP Saja
+    function applyLangMode() {
+      document.body.classList.toggle("jp-only", state.jpOnly);
+      document.getElementById("langModeLabel").textContent = state.jpOnly ? "JP Saja 🇯🇵" : "JP + ID";
+      if (!state.jpOnly) {
+        document.querySelectorAll(".id-block.peek-open").forEach((el) => el.classList.remove("peek-open"));
+      }
+    }
+
+    document.getElementById("langModeBtn").addEventListener("click", () => {
+      state.jpOnly = !state.jpOnly;
+      applyLangMode();
+      sfxPop();
+      showToast(state.jpOnly ? "Mode JP Saja aktif! Klik 'Intip ID' jika perlu" : "Mode JP + ID aktif");
+    });
+
+    // Mode Kabut Otak (Cloze Active Recall)
+    function applyFog() {
+      document.body.classList.toggle("fog-on", state.fog);
+      document.getElementById("fogStatusLabel").textContent = state.fog ? "AKTIF" : "MATI";
+      document.getElementById("quickFogBtn").textContent = state.fog ? "Matikan Kabut" : "Nyalakan Kabut";
+      if (!state.fog) {
+        document.querySelectorAll(".cloze.revealed").forEach((el) => el.classList.remove("revealed"));
+      }
+    }
+
+    function toggleFog() {
+      state.fog = !state.fog;
+      applyFog();
+      sfxPop();
+      showToast(state.fog ? "Kabut AKTIF! Ketuk chip buram untuk +25 XP!" : "Kabut dimatikan");
+    }
+
+    document.getElementById("fogToggleBtn").addEventListener("click", toggleFog);
+    document.getElementById("quickFogBtn").addEventListener("click", toggleFog);
+
+    // View Mode Toggle (Game 1-Card vs List)
+    document.getElementById("viewModeBtn").addEventListener("click", () => {
+      state.viewMode = state.viewMode === "game" ? "list" : "game";
+      document.getElementById("viewModeLabel").textContent = state.viewMode === "game" ? "🎮 1 Kartu" : "📋 Daftar";
+      sfxPop();
+      renderView();
+    });
+
+    // Event delegation inside cardsContainer
+    document.getElementById("cardsContainer").addEventListener("click", (ev) => {
+      const cloze = ev.target.closest(".cloze");
+      if (cloze && state.fog) {
+        const wasRevealed = cloze.classList.contains("revealed");
+        cloze.classList.toggle("revealed");
+        if (!wasRevealed) {
+          sfxPop();
+          addXP(25);
+        }
+        return;
+      }
+      const speakBtn = ev.target.closest(".speak-btn");
+      if (speakBtn) {
+        const card = CARDS.find((c) => c.id === speakBtn.dataset.sid);
+        if (card) speakJP(card.jpSpeech);
+        return;
+      }
+      const peekBtn = ev.target.closest(".peek-btn");
+      if (peekBtn) {
+        const block = document.getElementById(`idb-${peekBtn.dataset.pid}`);
+        if (block) {
+          const open = block.classList.toggle("peek-open");
+          peekBtn.textContent = open ? "Tutup Arti ID" : "👁 Intip Arti ID";
+        }
+        return;
+      }
+      const masterBtn = ev.target.closest(".master-btn");
+      if (masterBtn) {
+        const id = masterBtn.dataset.mid;
+        const i = saved.mastered.indexOf(id);
+        if (i >= 0) saved.mastered.splice(i, 1);
+        else {
+          saved.mastered.push(id);
+          state.streak += 1;
+          addXP(100);
+          sfxMaster();
+        }
+        persist();
+        updateMasteryUI();
+        updateStreakUI();
+        renderView();
+      }
+    });
+
+    // Furigana toggle
+    const fOrder = ["selective", "all", "off"];
+    const fLabel = { selective: "Selektif", all: "Semua", off: "Mati" };
+    function applyFurigana() {
+      document.body.classList.remove("f-selective", "f-all", "f-off");
+      document.body.classList.add(`f-${state.furigana}`);
+      document.getElementById("furiganaLabel").textContent = fLabel[state.furigana];
+    }
+    document.getElementById("furiganaBtn").addEventListener("click", () => {
+      state.furigana = fOrder[(fOrder.indexOf(state.furigana) + 1) % fOrder.length];
+      applyFurigana();
+      showToast(`Furigana: ${fLabel[state.furigana]}`);
+    });
+
+    // Filter Materi Baru toggle
+    document.getElementById("onlyNewFilterBtn").addEventListener("click", () => {
+      state.onlyNew = !state.onlyNew;
+      state.cardIdx = 0;
+      document.getElementById("onlyNewLabel").textContent = state.onlyNew ? "Baru 🔥" : "Semua";
+      renderView();
+      showToast(state.onlyNew ? "Filter: Khusus Materi Baru 🔥" : "Filter: Semua Materi");
+    });
+
+    // Mastery progress
+    function updateMasteryUI() {
+      const count = saved.mastered.length;
+      const total = CARDS.length;
+      document.getElementById("masteryText").textContent = `${count} / ${total}`;
+      document.getElementById("masteryBar").style.width = `${Math.round((count / total) * 100)}%`;
+      document.getElementById("xpBadge").textContent = `⚡ ${saved.xp || 0} XP`;
+    }
+
+    // Build single card HTML (BIG, COMFORTABLE TYPOGRAPHY!)
+    function buildCardHTML(card, idx, totalInCh, showMasterToggle) {
+      const isMastered = saved.mastered.includes(card.id);
+      const tagClass = card.isNew
+        ? "bg-rose-500/20 text-rose-300 ring-1 ring-rose-500/40"
+        : "bg-sky-500/20 text-sky-300 ring-1 ring-sky-500/40";
+
+      return `
+        <article class="card-pop rounded-3xl border ${isMastered ? "border-emerald-500/45 bg-slate-900/90" : "border-slate-800 bg-slate-900"} p-5 shadow-xl sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex h-7 items-center justify-center rounded-lg bg-slate-800 px-2.5 text-xs font-extrabold text-sky-300">Kartu ${idx + 1} / ${totalInCh}</span>
+              <span class="rounded-full px-3 py-0.5 text-xs font-bold ${tagClass}">${card.tag}</span>
+            </div>
+            ${isMastered ? `<span class="text-xs font-extrabold text-emerald-400">✓ Sudah Nyantol</span>` : ""}
+          </div>
+
+          <h3 class="jp mt-3 text-xl font-extrabold text-white sm:text-2xl">${card.title}</h3>
+
+          <!-- BIG OFFICIAL JAPANESE SENTENCE BOX -->
+          <div class="mt-4 rounded-2xl border border-sky-500/35 bg-sky-950/40 p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-sky-300">🇯🇵 Kalimat Asli Modul</span>
+              <button type="button" data-sid="${card.id}" class="speak-btn rounded-xl border border-sky-500/40 bg-sky-500/20 px-3 py-1.5 text-xs font-extrabold text-sky-200 transition hover:bg-sky-500/35 active:scale-95">
+                🔊 Dengarkan
+              </button>
+            </div>
+            <p class="jp mt-2 text-lg font-bold text-white sm:text-2xl">${card.jpCore}</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              ${card.jpTerms.map(([jp, id]) => `
+                <span class="jp rounded-xl border border-slate-700 bg-slate-950/90 px-3 py-1 text-sm text-slate-100">
+                  <strong class="text-sky-300">${jp}</strong> <span class="id-block text-slate-300">= ${id}</span>
+                </span>
+              `).join("")}
+            </div>
+          </div>
+
+          <!-- BIG INDONESIAN EXPLANATION BLOCK -->
+          <div id="idb-${card.id}" class="id-block mt-4 space-y-3.5">
+            <p class="jp rounded-2xl bg-slate-950/85 px-4 py-3 text-base font-medium leading-relaxed text-slate-100 sm:text-lg">${card.summary}</p>
+            <ul class="space-y-2.5 text-base leading-relaxed text-slate-200 sm:text-lg">
+              ${card.points.map((pt) => `<li class="jp flex gap-2.5"><span class="text-sky-400 font-bold">▸</span><span>${pt}</span></li>`).join("")}
+            </ul>
+            <div class="rounded-2xl border border-amber-500/35 bg-amber-500/10 px-4 py-3 text-sm leading-relaxed text-amber-100 sm:text-base">
+              <strong class="text-amber-300">⚡ Jebakan Ujian:</strong> ${card.trap}
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+            <button type="button" data-pid="${card.id}" class="peek-btn items-center gap-1.5 rounded-xl border border-sky-500/45 bg-sky-500/15 px-4 py-2 text-sm font-bold text-sky-200 hover:bg-sky-500/25">
+              👁 Intip Arti ID
+            </button>
+            ${showMasterToggle ? `
+              <button type="button" data-mid="${card.id}" class="master-btn ml-auto rounded-xl px-4 py-2 text-sm font-bold transition ${
+                isMastered
+                  ? "bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-500/45"
+                  : "bg-slate-800 text-slate-200 hover:bg-slate-700"
+              }">
+                ${isMastered ? "✓ Sudah Nyantol" : "Tandai Nyantol (+100 XP)"}
+              </button>
+            ` : ""}
+          </div>
+        </article>
+      `;
+    }
+
+    // Main Render
+    function renderView() {
+      const ch = state.ch;
+      const meta = CHAPTERS[ch];
+      const list = getChapterCards(ch);
+
+      if (state.cardIdx >= list.length) state.cardIdx = Math.max(0, list.length - 1);
+
+      document.querySelectorAll(".ch-tab").forEach((btn) => {
+        const bCh = Number(btn.dataset.ch);
+        btn.className = bCh === ch
+          ? "ch-tab shrink-0 rounded-xl bg-sky-500 px-3.5 py-1.5 text-xs font-extrabold text-slate-950 transition"
+          : "ch-tab shrink-0 rounded-xl bg-slate-800/80 px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:bg-slate-700 transition";
+      });
+
+      document.getElementById("chapterIntro").innerHTML = `
+        <h2 class="jp text-lg font-extrabold text-white sm:text-xl">${meta.title}</h2>
+        <span class="rounded-full bg-sky-500/15 px-3 py-1 text-xs font-bold text-sky-300">${meta.sub} · ${list.length} Kartu</span>
+      `;
+
+      const container = document.getElementById("cardsContainer");
+      const gameBar = document.getElementById("gameActionBar");
+      const listNav = document.getElementById("listFooterNav");
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="rounded-3xl border border-slate-800 bg-slate-900 p-8 text-center text-base text-slate-300">Tidak ada kartu "Materi Baru 🔥" di Bab ${ch}. Klik tombol filter <strong>Baru 🔥</strong> di atas untuk melihat semua kartu.</div>`;
+        gameBar.classList.add("hidden");
+        listNav.classList.remove("hidden");
+        listNav.classList.add("flex");
+        return;
+      }
+
+      if (state.viewMode === "game") {
+        gameBar.classList.remove("hidden");
+        listNav.classList.add("hidden");
+        listNav.classList.remove("flex");
+
+        const card = list[state.cardIdx];
+        container.innerHTML = buildCardHTML(card, state.cardIdx, list.length, false);
+
+        const isLastCardOfCh = state.cardIdx === list.length - 1;
+        const nextMasterBtn = document.getElementById("gameNextMasterBtn");
+        if (isLastCardOfCh && ch < 5) {
+          nextMasterBtn.textContent = `🏆 TAMAT BAB ${ch} → LANJUT BAB ${ch + 1} (+100 XP)`;
+        } else if (isLastCardOfCh && ch === 5) {
+          nextMasterBtn.textContent = `🔥 TAMAT BAB 5 → RONDE 2 (JP SAJA + KABUT)`;
+        } else {
+          nextMasterBtn.textContent = `⚡ PAHAM & LANJUT (+100 XP) →`;
+        }
+      } else {
+        gameBar.classList.add("hidden");
+        listNav.classList.remove("hidden");
+        listNav.classList.add("flex");
+        container.innerHTML = list.map((c, i) => buildCardHTML(c, i, list.length, true)).join("");
+      }
+
+      const prevChBtn = document.getElementById("prevChBtn");
+      const nextChBtn = document.getElementById("nextChBtn");
+      prevChBtn.disabled = ch === 1;
+      prevChBtn.classList.toggle("opacity-40", ch === 1);
+      nextChBtn.textContent = ch === 5 ? "Ronde 2: Bab 1 (JP Saja + Kabut) ↻" : `Lanjut ke Bab ${ch + 1} →`;
+    }
+
+    // Advance / Go Back in Game Mode
+    function advanceGameCard(markMastered) {
+      const list = getChapterCards(state.ch);
+      if (list.length === 0) return;
+
+      const currentCard = list[state.cardIdx];
+      if (markMastered && currentCard) {
+        if (!saved.mastered.includes(currentCard.id)) {
+          saved.mastered.push(currentCard.id);
+        }
+        state.streak += 1;
+        addXP(100);
+        updateMasteryUI();
+        updateStreakUI();
+        sfxMaster();
+      } else {
+        sfxPop();
+      }
+
+      if (state.cardIdx + 1 < list.length) {
+        state.cardIdx += 1;
+      } else if (state.ch < 5) {
+        showToast(`🏆 Bab ${state.ch} Beres! Lanjut Bab ${state.ch + 1}!`);
+        state.ch += 1;
+        state.cardIdx = 0;
+      } else {
+        state.ch = 1;
+        state.cardIdx = 0;
+        state.jpOnly = true;
+        state.fog = true;
+        applyLangMode();
+        applyFog();
+        showToast("🔥 RONDE 2 DIMULAI! Mode JP Saja + Kabut AKTIF!");
+      }
+
+      renderView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function prevGameCard() {
+      sfxPop();
+      if (state.cardIdx > 0) {
+        state.cardIdx -= 1;
+      } else if (state.ch > 1) {
+        state.ch -= 1;
+        const prevList = getChapterCards(state.ch);
+        state.cardIdx = Math.max(0, prevList.length - 1);
+      }
+      renderView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("gameNextMasterBtn").addEventListener("click", () => advanceGameCard(true));
+    document.getElementById("gameSkipBtn").addEventListener("click", () => advanceGameCard(false));
+    document.getElementById("gamePrevBtn").addEventListener("click", prevGameCard);
+
+    // Chapter tabs
+    document.querySelectorAll(".ch-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.ch = Number(btn.dataset.ch);
+        state.cardIdx = 0;
+        sfxPop();
+        renderView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // List mode prev/next chapter
+    document.getElementById("prevChBtn").addEventListener("click", () => {
+      if (state.ch > 1) {
+        state.ch -= 1;
+        state.cardIdx = 0;
+        renderView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+    document.getElementById("nextChBtn").addEventListener("click", () => {
+      if (state.ch < 5) {
+        state.ch += 1;
+      } else {
+        state.ch = 1;
+        state.jpOnly = true;
+        state.fog = true;
+        applyLangMode();
+        applyFog();
+        showToast("🔥 Ronde 2: Mode JP Saja + Kabut AKTIF!");
+      }
+      state.cardIdx = 0;
+      renderView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Keyboard shortcuts for snappy game navigation
+    document.addEventListener("keydown", (ev) => {
+      if (state.viewMode !== "game") return;
+      if (ev.key === "ArrowRight") advanceGameCard(false);
+      else if (ev.key === "ArrowLeft") prevGameCard();
+    });
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    applyFurigana();
+    applyLangMode();
+    applyFog();
+    renderTimer();
+    updateMasteryUI();
+    updateStreakUI();
+    renderView();
+  </script>
+</body>
+</html>
