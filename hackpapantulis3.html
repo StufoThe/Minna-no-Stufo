@@ -79,7 +79,7 @@
             Papan Tulis Sensei (Murni 100%)
           </h1>
           <p class="truncate text-xs text-slate-400">
-            8 Papan Berurutan • Tanpa Diubah &amp; Tanpa Ditambah
+            9 Papan Berurutan • Tanpa Diubah &amp; Tanpa Ditambah
           </p>
         </div>
       </div>
@@ -95,14 +95,14 @@
       </div>
     </div>
 
-    <!-- 8-Board Linear Track -->
+    <!-- 9-Board Linear Track -->
     <div class="border-t border-slate-800/70 bg-slate-900/50">
       <div class="mx-auto max-w-4xl px-4 py-2.5">
         <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
-          <span id="progressText" class="font-medium text-slate-300">Hapalan Selesai: 0 / 8 Papan</span>
+          <span id="progressText" class="font-medium text-slate-300">Hapalan Selesai: 0 / 9 Papan</span>
           <span id="progressPct" class="font-mono text-sky-400 font-semibold">0%</span>
         </div>
-        <div id="boardRail" class="grid grid-cols-4 sm:grid-cols-8 gap-1.5 sm:gap-2"></div>
+        <div id="boardRail" class="grid grid-cols-3 sm:grid-cols-9 gap-1.5 sm:gap-2"></div>
       </div>
     </div>
   </header>
@@ -113,7 +113,7 @@
     <section class="mb-5 rounded-2xl border border-slate-800 bg-slate-900/80 p-4 sm:p-5">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
         <span id="boardBadge" class="inline-flex items-center rounded-full bg-sky-500/15 border border-sky-400/30 px-3 py-0.5 text-xs font-semibold text-sky-300">
-          Papan 1 dari 8
+          Papan 1 dari 9
         </span>
         <span id="boardDate" class="text-xs font-mono text-slate-400"></span>
       </div>
@@ -141,7 +141,7 @@
 
   <script>
     // =========================================================================
-    // 1. VERBATIM DATA FROM SENSEI'S 8 WHITEBOARDS (ZERO EDITS, ZERO ADDITIONS)
+    // 1. VERBATIM DATA FROM SENSEI'S 9 WHITEBOARDS (ZERO EDITS, ZERO ADDITIONS)
     // Tokens wrapped in {{...}} mark key phrases for Mode 2 (Tutup Kata Kunci).
     // =========================================================================
     const BOARDS = [
@@ -459,6 +459,52 @@
             ]
           }
         ]
+      },
+      {
+        id: 'papan_9',
+        num: 9,
+        shortLabel: 'HACCP',
+        date: 'Papan Baru 3',
+        title: 'HACCP — もくてき ＆ HACCP の 7げんそく',
+        blocks: [
+          {
+            heading: 'HACCP は ＆ もくてき は',
+            prompt: 'HACCP は ? もくてき は ?',
+            tts: 'ハサップ は 食品 を 安全 に 作るために、食品 に どんな きけん が あるか を かくにんし、その きけん を かんり する えいせい かんり の 方法 です。もくてき は 食品 による じこ や しょくちゅうどく を ふせぐために、安全な 食品 を 作ることです。',
+            lines: [
+              'HACCP は {{食品 を 安全 に 作るために}}、食品 に {{どんな きけん が あるか を かくにんし}}、{{その きけん を かんり する えいせい かんり の 方法}} です。',
+              '→ {{もくてき}} は {{食品 による じこ や しょくちゅうどく を ふせぐために}}、{{安全な 食品 を 作ることです}}。'
+            ]
+          },
+          {
+            heading: 'HACCP の 7げんそく (①〜⑦)',
+            prompt: 'HACCP の 7げんそく (①〜⑦) を せつめいしてください',
+            tts: 'ハサップ の ななげんそく。いち、きがいよういん ぶんせき。食品 に どんな きけん が あるか を しらべます。に、じゅうようかんりてん。食品 の きけん を ふせぐために、とくに じゅうような かんり ポイントを きめます。さん、かんり きじゅん の せってい。安全な 食品 を 作るために、まもらなければならないことです。よん、モニタリング。きめた きじゅん を まもっているか、ていきてきに かくにん します。ご、かいぜんそち の せってい。きじゅん を まもれなかったとき、どうするか を きめます。ろく、けんしょう ほうほう の せってい。ハサップ が ただしく おこなわれているか、かくにんします。なな、きろく。げんそく いち から げんそく ろく までに きめた ないよう を ぶんしょう で きろくします。',
+            lines: [
+              '① {{きがいよういん ぶんせき}} = {{食品 に どんな きけん が あるか を しらべます}}。',
+              '② {{じゅうようかんりてん}} = 食品 の きけん を ふせぐために、{{とくに じゅうような カンリ・ポイントを きめます}}。',
+              '③ {{かんり きじゅん の せってい}} = 安全な 食品 を 作るために、{{まもらなければならないことです}}。',
+              '④ {{モニタリング}} = {{きめた きじゅん を まもっているか}}、{{ていてきに かくにん します}}。',
+              '⑤ {{かいぜんそち の せってい}} = {{きじゅん を まもれなかったとき、どうするか を きめます}}。',
+              '⑥ {{けんしょう ほうほう の せってい}} = {{HACCP が ただしく おこなわれているか、かくにんします}}。',
+              '⑦ {{きろく}} = {{げんそく 1 から げんそく 6 までに きめた ないよう を ぶんしょう で きろくします}}。'
+            ]
+          },
+          {
+            heading: 'Catatan Kanan Papan (7 Prinsip HACCP)',
+            prompt: '7 Prinsip HACCP (①〜⑦ dalam Bahasa Indonesia)',
+            tts: 'ハサップ の ななげんそく。いち、きがいよういん ぶんせき。に、じゅうようかんりてん。さん、かんり きじゅん の せってい。よん、モニタリング。ご、かいぜんそち の せってい。ろく、けんしょう ほうほう の せってい。なな、きろく。',
+            lines: [
+              '① {{Analisis bahaya}} (Periksa apa saja yg terdapat pada makanan)',
+              '② {{menentukan Titik Kendali Kritis (CCP)}}',
+              '③ {{Menetapkan Batas Kritis}}',
+              '④ {{Menetapkan Prosedur Pemantauan (monitoring)}}',
+              '⑤ {{Menetapkan Tindakan Koreksi}}',
+              '⑥ {{Menetapkan Prosedur Verifikasi}}',
+              '⑦ {{Pencatatan}}'
+            ]
+          }
+        ]
       }
     ];
 
@@ -583,7 +629,7 @@
       document.getElementById('progressText').textContent = `Hapalan Selesai: ${done} / ${BOARDS.length} Papan`;
       document.getElementById('progressPct').textContent = `${pct}%`;
 
-      // Top 8-board rail
+      // Top 9-board rail
       document.getElementById('boardRail').innerHTML = BOARDS.map((b, idx) => {
         const isCurrent = idx === state.boardIdx;
         const isDone = state.masteredBoards.includes(idx);
